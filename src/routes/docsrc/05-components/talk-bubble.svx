@@ -1,0 +1,173 @@
+---
+title: Talk bubble
+icon: fa-comment-dots
+done: 75
+loc: 05/components/talk-bubble
+published: false
+date: 2024-11-19
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+{#snippet avatar(user)}
+    <div class="avatar image" title="{users[user].email}">
+        <img 
+            src="{users[user].avatar}" 
+            alt="{users[user].email}" 
+            title="{users[user].email}" 
+            style="width:48px;">
+    </div>
+{/snippet}
+
+<div class="grid grid-2 g2">
+<div class="bordered p4 my4">
+
+    <h3>.conversation.chat</h3>
+    <div class="chat conversation" style="--background-them: green;--text-them: white;">
+        <div class="say from-me has-avatar" data-user="{users.vk.email}">
+            {@render avatar('vk')}
+            <span class="username">{users.vk.email}</span>
+            Hello
+        </div>
+
+        <div class="say from-them has-avatar" data-user="{users.bp.email}">
+            {@render avatar('bp')}
+            <span class="username">{users.bp.email}</span>
+            Hello
+        </div>
+
+        <div class="from-me has-avatar" data-user="{users.vk.email}">
+            <span class="username">{users.vk.email}</span>
+            <span class="emoji">👋🏻</span>
+            Hello
+        </div>
+    </div>
+
+</div>
+
+<div class="bordered p4 my4">
+
+    <h3>.conversation.long</h3>
+    <div class="conversation long" style="--background-them: green;--text-them: white;">
+        <div class="say from-me has-avatar" data-user="{users.vk.email}">
+            {@render avatar('vk')}
+            <span class="username">{users.vk.email}</span>
+            Hello
+        </div>
+
+        <div class="say from-them has-avatar" data-user="{users.bp.email}">
+            {@render avatar('bp')}
+            <span class="username">{users.bp.email}</span>
+            Hello
+        </div>
+
+        <div class="from-me has-avatar" data-user="{users.vk.email}">
+            <span class="username">{users.vk.email}</span>
+            <span class="emoji">👋🏻</span>
+            Hello
+        </div>
+    </div>
+
+</div>
+
+<div class="bordered p4 my4">
+
+    <h3>.conversation.full</h3>
+    <div class="conversation full" style="--background-them: green;--text-them: white;">
+        <div class="say from-me has-avatar" data-user="{users.vk.email}">
+            {@render avatar('vk')}
+            <span class="username">{users.vk.email}</span>
+            Hello
+        </div>
+
+        <div class="say from-them has-avatar" data-user="{users.bp.email}">
+            {@render avatar('bp')}
+            <span class="username">{users.bp.email}</span>
+            Hello
+        </div>
+
+        <div class="from-me has-avatar" data-user="{users.vk.email}">
+            <span class="username">{users.vk.email}</span>
+            <span class="emoji">👋🏻</span>
+            Hello
+        </div>
+    </div>
+</div>
+
+<div class="bordered p4 my4">
+
+    <h3>.conversation (default)</h3>
+    <div class="conversation" style="--background-them: green;--text-them: white;">
+        <div class="say from-me has-avatar" data-user="{users.vk.email}">
+            {@render avatar('vk')}
+            <span class="username">{users.vk.email}</span>
+            Hello
+        </div>
+
+        <div class="say from-them has-avatar" data-user="{users.bp.email}">
+            {@render avatar('bp')}
+            <span class="username">{users.bp.email}</span>
+            Hello
+        </div>
+
+        <div class="from-me has-avatar" data-user="{users.vk.email}">
+            <span class="username">{users.vk.email}</span>
+            <span class="emoji">👋🏻</span>
+            Hello
+        </div>
+    </div>
+</div>
+</div>
+
+```html
+{#snippet avatar(user)}
+    <div class="avatar image" title="{users[user].email}">
+        <img 
+            src="{users[user].avatar}" 
+            alt="{users[user].email}" 
+            title="{users[user].email}" 
+            style="width:48px;">
+    </div>
+{/snippet}
+
+<div class="conversation" style="--background-them: green;--text-them: white;">
+    <div class="say from-me has-avatar" data-user="{users.vk.email}">
+        {@render avatar('vk')}
+        <span class="username">{users.vk.email}</span>
+        Hello
+    </div>
+
+    <div class="say from-them has-avatar" data-user="{users.bp.email}">
+        {@render avatar('bp')}
+        <span class="username">{users.bp.email}</span>
+        Hello
+    </div>
+
+    <div class="from-me has-avatar" data-user="{users.vk.email}">
+        <span class="username">{users.vk.email}</span>
+        <span class="emoji">👋🏻</span>
+        Hello
+    </div>
+</div>
+```
+
+
+<script>
+    import Src from '$lib/Src.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+
+    const vk = 'https://www.gravatar.com/avatar/ae7d2d8a9e2e11c12c731639dd58f8a6e2c676bb6f79e257ec9f86e23dfbeb96?s=80'
+    const bp = 'https://www.gravatar.com/avatar/3f0aa77723570f70db11d90415528a13d95294254500e6817af668aa18e7b44e?s=80'
+
+    const users = {
+        vk: {
+            email: 'vk@norsktest.no',
+            avatar: vk
+        },
+        bp: {
+            email: 'bp@norsktest.no',
+            avatar: bp
+        }
+    }
+
+</script>

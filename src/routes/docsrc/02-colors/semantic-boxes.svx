@@ -1,0 +1,99 @@
+---
+title: Semantic boxes
+icon: fa-palette
+done: 25
+loc: 05/colors/semantic-boxes
+published: true
+date: '2024-11-14'
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+## semantic boxes
+
+extra styling
+
+```scss
+    .box {
+        padding: var(--theme-space-md);
+        h2 {
+            margin-top: 0;
+            color: white;
+        }
+    }
+```
+
+
+<div class="grid grid-2 g4">
+
+```html
+<div class="warning panel">
+    <h2>Advarsel</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+        Sed do eiusmod tempor incididunt ut labore et 
+        dolore magna aliqua.</p>
+</div>
+```    
+
+    <div class="warning panel">
+        <h2>Advarsel</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+        Sed do eiusmod tempor incididunt ut labore et 
+        dolore magna aliqua.</p>
+    </div>
+
+```html
+ <div class="info panel">
+    <h2>Info</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+        Sed do eiusmod tempor incididunt ut labore et 
+        dolore magna aliqua.</p>
+</div>
+```    
+
+
+    <div class="info panel">
+        <h2>Info</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+        Sed do eiusmod tempor incididunt ut labore et 
+        dolore magna aliqua.</p>
+    </div>
+
+
+```html
+<div class="success panel">
+    <h2>Suksess</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+        Sed do eiusmod tempor incididunt ut labore et 
+        dolore magna aliqua.</p>
+</div>
+```    
+
+    <div class="success panel">
+        <h2>Suksess</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    </div>
+
+
+```html
+<div class="danger panel">
+    <h2>Feil</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+</div>
+```    
+
+
+    <div class="danger panel">
+        <h2>Feil</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    </div>
+
+
+</div>
+
+
+
+<script>
+    import Src from "$lib/Src.svelte";
+    import DocsHeader from "$lib/DocsHeader.svelte";
+</script>

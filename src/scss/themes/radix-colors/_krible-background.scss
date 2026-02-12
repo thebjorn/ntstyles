@@ -1,0 +1,198 @@
+// hovedfarge 2b: #4c65cd (from #9eb6ff)
+
+:root,
+.light,
+.light-theme {
+    --kbackground-1: #fafaff;
+    --on-kbackground-1: black;
+    --kbackground-2: #e8e8ff;
+    --on-kbackground-2: black;
+    --kbackground-3: #ecf2ff;
+    --on-kbackground-3: black;
+    --kbackground-4: #dee9ff;
+    --on-kbackground-4: black;
+    --kbackground-5: #cedeff;
+    --on-kbackground-5: black;
+    --kbackground-6: #bbd0ff;
+    --on-kbackground-6: black;
+    --kbackground-7: #a4bdff;
+    --on-kbackground-7: black;
+    --kbackground-8: #85a2ff;
+    --on-kbackground-8: black;
+    --kbackground-9: #4c65cd;
+    --on-kbackground-9: white;
+    --kbackground-10: #4057bd;
+    --on-kbackground-10: white;
+    --kbackground-11: #435bc1;
+    --on-kbackground-11: white;
+    --kbackground-12: #000025;
+    --on-kbackground-12: white;
+
+    --kbackground-a1: #00008002;
+    --on-kbackground-a1: black;
+    --kbackground-a2: #0040ff08;
+    --on-kbackground-a2: black;
+    --kbackground-a3: #0051ff13;
+    --on-kbackground-a3: black;
+    --kbackground-a4: #0055ff21;
+    --on-kbackground-a4: black;
+    --kbackground-a5: #0054ff31;
+    --on-kbackground-a5: black;
+    --kbackground-a6: #004fff44;
+    --on-kbackground-a6: black;
+    --kbackground-a7: #0147ff5b;
+    --on-kbackground-a7: black;
+    --kbackground-a8: #013dff7a;
+    --on-kbackground-a8: black;
+    --kbackground-a9: #0024b8b3;
+    --on-kbackground-a9: white;
+    --kbackground-a10: #001fa7bf;
+    --on-kbackground-a10: white;
+    --kbackground-a11: #0021abbc;
+    --on-kbackground-a11: white;
+    --kbackground-a12: #000f52e2;
+    --on-kbackground-a12: white;
+
+    --kbackground-contrast: #fff;
+    --kbackground-surface: #f5f8ffcc;
+    --kbackground-indicator: #4c65cd;
+    --kbackground-track: #4c65cd;
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+    @media (color-gamut: p3) {
+
+        :root,
+        .light,
+        .light-theme {
+            --kbackground-1: oklch(98.65% 0.0066 286.28);
+            --kbackground-2: oklch(93.79% 0.0309 285.79);
+            --kbackground-3: oklch(96.1% 0.0213 269.8);
+            --kbackground-4: oklch(93.5% 0.042 269.8);
+            --kbackground-5: oklch(90.3% 0.0635 269.8);
+            --kbackground-6: oklch(86.3% 0.0886 269.8);
+            --kbackground-7: oklch(80.7% 0.1079 269.8);
+            --kbackground-8: oklch(73% 0.1406 269.8);
+            --kbackground-9: oklch(54.4% 0.1618 269.8);
+            --kbackground-10: oklch(49.7% 0.1618 269.8);
+            --kbackground-11: oklch(51% 0.1618 269.8);
+            --kbackground-12: oklch(31.3% 0.1063 269.8);
+
+            --kbackground-a1: color(display-p3 0.0196 0.0196 0.5098 / 0.008);
+            --kbackground-a2: color(display-p3 0.0196 0.2667 0.8784 / 0.032);
+            --kbackground-a3: color(display-p3 0.0078 0.2824 0.9451 / 0.071);
+            --kbackground-a4: color(display-p3 0.0039 0.2941 0.9373 / 0.122);
+            --kbackground-a5: color(display-p3 0.0039 0.2667 0.9373 / 0.181);
+            --kbackground-a6: color(display-p3 0.0039 0.251 0.9412 / 0.251);
+            --kbackground-a7: color(display-p3 0.0039 0.2235 0.9451 / 0.338);
+            --kbackground-a8: color(display-p3 0.0039 0.1922 0.9412 / 0.455);
+            --kbackground-a9: color(display-p3 0 0.1098 0.6745 / 0.683);
+            --kbackground-a10: color(display-p3 0 0.0902 0.6118 / 0.73);
+            --kbackground-a11: color(display-p3 0 0.098 0.6275 / 0.718);
+            --kbackground-a12: color(display-p3 0 0.0431 0.2941 / 0.875);
+
+            --kbackground-contrast: #fff;
+            --kbackground-surface: color(display-p3 0.9608 0.9725 1 / 0.8);
+            --kbackground-indicator: oklch(54.4% 0.1618 269.8);
+            --kbackground-track: oklch(54.4% 0.1618 269.8);
+        }
+    }
+}
+
+// #94b6ff 2b
+
+.dark,
+.dark-theme {
+    --kbackground-1: #000025;
+    --on-kbackground-1: white;
+    --kbackground-2: #222241;
+    --on-kbackground-2: white;
+    --kbackground-3: #182545;
+    --on-kbackground-3: white;
+    --kbackground-4: #1c305d;
+    --on-kbackground-4: white;
+    --kbackground-5: #253b6f;
+    --on-kbackground-5: white;
+    --kbackground-6: #2e467f;
+    --on-kbackground-6: white;
+    --kbackground-7: #385492;
+    --on-kbackground-7: white;
+    --kbackground-8: #4262ac;
+    --on-kbackground-8: white;
+    --kbackground-9: #94b6ff;
+    --on-kbackground-9: black;
+    --kbackground-10: #8aabf3;
+    --on-kbackground-10: black;
+    --kbackground-11: #93b5fe;
+    --on-kbackground-11: black;
+    --kbackground-12: #d5e2fc;
+    --on-kbackground-12: black;
+
+    --kbackground-a1: #0012f90b;
+    --on-kbackground-a1: black;
+    --kbackground-a2: #1e66f815;
+    --on-kbackground-a2: black;
+    --kbackground-a3: #316dfe38;
+    --on-kbackground-a3: black;
+    --kbackground-a4: #3371fd52;
+    --on-kbackground-a4: black;
+    --kbackground-a5: #447cff65;
+    --on-kbackground-a5: black;
+    --kbackground-a6: #5084ff76;
+    --on-kbackground-a6: black;
+    --kbackground-a7: #588cfe8b;
+    --on-kbackground-a7: black;
+    --kbackground-a8: #5c8dfea7;
+    --on-kbackground-a8: black;
+    --kbackground-a9: #94b6ff;
+    --on-kbackground-a9: black;
+    --kbackground-a10: #90b2fef3;
+    --on-kbackground-a10: black;
+    --kbackground-a11: #94b6fffe;
+    --on-kbackground-a11: black;
+    --kbackground-a12: #d8e5fffc;
+
+    --kbackground-contrast: #182135;
+    --kbackground-surface: #131f3780;
+    --kbackground-indicator: #94b6ff;
+    --kbackground-track: #94b6ff;
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+    @media (color-gamut: p3) {
+
+        .dark,
+        .dark-theme {
+            --kbackground-1: oklch(11.96% 0.0828 264.06);
+            --kbackground-2: oklch(26.89% 0.0569 281.88);
+            --kbackground-3: oklch(27.1% 0.0617 264.8);
+            --kbackground-4: oklch(31.8% 0.0845 264.8);
+            --kbackground-5: oklch(36.2% 0.0941 264.8);
+            --kbackground-6: oklch(40.6% 0.0993 264.8);
+            --kbackground-7: oklch(45.5% 0.1078 264.8);
+            --kbackground-8: oklch(51% 0.1233 264.8);
+            --kbackground-9: oklch(77.9% 0.1114 264.8);
+            --kbackground-10: oklch(74.5% 0.1114 264.8);
+            --kbackground-11: oklch(77.5% 0.1114 264.8);
+            --kbackground-12: oklch(91% 0.039 264.8);
+
+            --kbackground-a1: color(display-p3 0 0.0706 0.9961 / 0.038);
+            --kbackground-a2: color(display-p3 0.1725 0.4314 0.9961 / 0.076);
+            --kbackground-a3: color(display-p3 0.2549 0.4392 0.9961 / 0.211);
+            --kbackground-a4: color(display-p3 0.2588 0.451 1 / 0.307);
+            --kbackground-a5: color(display-p3 0.3255 0.4902 0.9961 / 0.379);
+            --kbackground-a6: color(display-p3 0.3686 0.5255 1 / 0.446);
+            --kbackground-a7: color(display-p3 0.4039 0.5608 1 / 0.526);
+            --kbackground-a8: color(display-p3 0.4157 0.5647 1 / 0.631);
+            --kbackground-a9: color(display-p3 0.6235 0.7294 1 / 0.975);
+            --kbackground-a10: color(display-p3 0.6118 0.7176 1 / 0.925);
+            --kbackground-a11: color(display-p3 0.6235 0.7255 1 / 0.971);
+            --kbackground-a12: color(display-p3 0.8627 0.9059 1 / 0.979);
+
+            --kbackground-contrast: #182135;
+            --kbackground-surface: color(display-p3 0.0784 0.1098 0.2039 / 0.5);
+            --kbackground-indicator: oklch(77.9% 0.1114 264.8);
+            --kbackground-track: oklch(77.9% 0.1114 264.8);
+        }
+    }
+}

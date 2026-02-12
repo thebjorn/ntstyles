@@ -1,0 +1,171 @@
+@layer yoda-forms {
+    
+    [data-layout="rows"] {
+        --form-gap-x: var(--theme-size-sm, var(--m2));
+        --form-gap-y: var(--theme-size-md, var(--m3));
+
+        .form-row {
+            //xoutline: 1px solid rebeccapurple;
+            display: flex;
+            gap: var(--form-gap-x);
+            margin-block: var(--form-gap-y);
+
+            // .form-field {
+            //     flex: 1;
+            // }
+        }
+
+        .input-only {
+            padding-left: var(--border-radius);
+            // display: flex;
+            // gap: var(--form-gap-x);
+            // justify-self: start;
+        }
+
+        .radio-list {
+            // margin-top: var(--form-gap-y);
+        }
+    }
+
+    [data-layout="stacked"] {
+        --form-gap: var(--theme-size-sm, var(--m3));
+        // --form-gap: var(--theme-size-md, var(--m4));
+
+        input { width: 100%; }
+        input[type="date"] { width: auto; }
+
+        .form-field+.form-field {
+            margin-top: var(--form-gap);
+        }
+
+        button[type="submit"] {
+            margin-top: var(--form-gap);
+        }
+    }
+
+    [data-layout="inline"] {
+        --form-gap: var(--theme-size-sm, var(--g2));
+
+        display: flex;
+        align-items: center;
+        gap: var(--form-gap);
+
+        fieldset {
+            display: contents;
+        }
+
+        :where(input, textarea, select) {
+            flex: 1;
+            min-width: 15ch;
+        }
+
+        .form-field {
+            // display: inline-block;
+            display: flex;
+            flex-direction: column;
+            gap: 4px; // var(--g1);
+        }
+
+        button[type="submit"], button.inline {
+            height: 32px !important;
+            // padding-block: var(--btn-padding-y-sm) !important;
+            // padding-block: var(--btn-padding-y) !important;
+            padding-block: 0 !important;
+            background-color: var(--orange-9);
+        }
+
+        &:has(label.sr-only) {
+            align-items: start;
+        }
+    }
+
+    [data-layout="grid"] {
+        --form-gap-x: var(--theme-size-md, var(--g3));
+        --form-gap-y: var(--theme-size-sm, var(--g2));
+        --form-gap: 0;
+
+        display: grid;
+        height: fit-content;
+        // display: flex;
+        // flex-direction: column;
+        // gap: var(--form-gap-y);
+        grid-template-columns:
+            [full-start form-start input-group-start label-start] auto
+            [label-end input-start] 1fr
+            [input-end input-group-end form-end full-end];
+        // gap: var(--form-gap-x) var(--form-gap-y);
+        column-gap: var(--form-gap-x);
+        row-gap: var(--form-gap-y);
+        // align-items: baseline;
+        align-items: start;
+
+        label:has(.toggle) {
+            min-width: 100%;
+        }
+
+        button[type="submit"] {
+            grid-column: input;
+            justify-self: start;
+        }
+
+        .g-full, .w-full{
+            grid-column: full;
+        }
+
+        .form-field:has(label>.toggle) {
+            grid-column: input;
+
+            label {
+                justify-self: start;
+            }
+        }
+
+        .form-field:has(label + .toggle) {
+            label {
+                align-self: center;
+            }
+        }
+
+        // issue: https://github.com/sveltejs/svelte/issues/14072
+        // label:has(+ [required])::after {
+        //     content: ' *';
+        // }
+
+        fieldset {
+            display: contents;
+        }
+
+        label {
+            justify-self: end;
+        }
+
+        &.labels-left {
+            label {
+                justify-self: start;
+            }
+        }
+
+        .form-field {
+            display: grid;
+            grid-column: input-group;
+            grid-template-columns: subgrid;
+            align-items: baseline;
+
+            >span {
+                grid-column: input;
+            }
+
+
+            [type="range"] {
+                align-self: end;
+            }
+
+            .input-only {
+                display: flex;
+                gap: var(--form-gap-x);
+                grid-column: input;
+                justify-self: start;
+            }
+        }
+    }
+}

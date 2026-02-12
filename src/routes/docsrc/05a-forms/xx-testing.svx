@@ -1,0 +1,121 @@
+---
+title: TestingArea
+icon: "icons8:form"
+done: 3
+loc: 05a/forms/xx-testing
+published: false
+date: 2025-03-07
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+testing area
+<hr><hr>
+
+
+
+<form class="w-xxs mx-auto my5">
+  <div class="mb4">
+    <label for="email" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Your email</label>
+    <input type="email" 
+           id="email" 
+           class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="name@flowbite.com" required />
+  </div>
+  
+  <div class="mb4">
+    <label for="password" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+    Your password
+    </label>
+    <input type="password" 
+           id="password" 
+           class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" 
+           required />
+  </div>
+
+  <div class="flex items-start mb4">
+    <div class="flex items-center h-5 pr2">
+      <input id="remember" type="checkbox" value="" class=" border border-gray-300 rounded-sm bg-gray-50 focus:ring-3 focus:ring-blue-300 dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-blue-600 dark:ring-offset-gray-800 dark:focus:ring-offset-gray-800" required />
+    </div>
+    <label for="remember" class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Remember me</label>
+  </div>
+
+  <button type="submit" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Submit</button>
+</form>
+
+<hr><hr>
+
+
+<form class="w-sm mx-auto">
+    <label for="email-address-icon" 
+           class="fs-sm fw5" style="color: var(--gray-11);">
+        Your Email
+    </label>
+    <div class="relative">
+        <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
+            <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 16">
+                <path d="m10.036 8.278 9.258-7.79A1.979 1.979 0 0 0 18 0H2A1.987 1.987 0 0 0 .641.541l9.395 7.737Z"/>
+                <path d="M11.241 9.817c-.36.275-.801.425-1.255.427-.428 0-.845-.138-1.187-.395L0 2.6V14a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V2.5l-8.759 7.317Z"/>
+            </svg>
+        </div>
+        <input type="text" id="email-address-icon" 
+               class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" 
+               style="background-color: var(--gray-1); border-color: var(--gray-4); color: var(--gray-11);"
+               placeholder="name@flowbite.com">
+    </div>
+</form>
+
+```css 
+    display: block; 
+    padding: 0.625rem; 
+    border-radius: 0.5rem; 
+    border-width: 1px; 
+    border-color: #D1D5DB; 
+    width: 100%; 
+    font-size: 0.875rem;
+    line-height: 1.25rem; 
+    color: #111827; 
+    background-color: #F9FAFB;
+```
+
+<hr><hr>
+
+## (1) Input
+
+The basic input widgets. Border radius is set by `--input-border-radius: ...;` 
+(default is the theme's border radius).
+
+<div class="grid grid-2-auto g4 grid-xstart my4">
+    <div class="form example">
+        <input type="text" placeholder="text">
+        <input type="email" placeholder="email">
+        <input type="password" placeholder="password">
+        <input type="tel" placeholder="tel">
+        <input type="url" placeholder="url">
+        <input type="search" placeholder="search">
+        <input type="number" placeholder="number">
+        <input type="date">
+        <input type="time">
+    </div>
+
+```html
+<div class="form example">
+    <input type="text" placeholder="text">
+    <input type="email" placeholder="email">
+    <input type="password" placeholder="password">
+    <input type="tel" placeholder="tel">
+    <input type="url" placeholder="url">
+    <input type="search" placeholder="search">
+    <input type="number" placeholder="number">
+    <input type="date">
+    <input type="time">
+</div>
+```
+</div>
+
+
+
+<script>
+    
+    import Note from '$lib/Note.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+</script>

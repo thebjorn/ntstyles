@@ -1,0 +1,64 @@
+:root {
+    --duration-almost-instant: 50ms;
+
+    /* Micro-interactions such as buttons and toggle */
+    --duration-fast-01: 70ms;
+    --duration-micro-fast: var(--duration-fast-01);
+
+    /* Micro-interactions such as fade */
+    --duration-fast-02: 110ms;
+    --duration-fade: var(--duration-fast-02);
+    --duration-micro: var(--duration-fast-02);
+
+    /* Micro-interactions, small expansion, short distance movements */
+    --duration-moderate-01: 150ms;
+    --duration-micro-slow: var(--duration-moderate-01);
+    --duration-expand-small: var(--duration-moderate-01);
+    --duration-move-short: var(--duration-moderate-01);
+
+    /* Expansion, system communication, toast */
+    --duration-moderate-02: 240ms;
+    --duration-expand-medium: var(--duration-moderate-02);
+    --duration-toast: var(--duration-moderate-02);
+
+
+    /* Large expansion, important system notifications */
+    --duration-slow-01: 400ms;
+    --duration-expand-large: var(--duration-slow-01);
+    --duration-notification: var(--duration-slow-01);
+
+
+    /* Background dimming */
+    --duration-slow-02: 700ms;
+    --duration-dim: var(--duration-slow-02);
+
+    /*
+    export const easings = {
+        standard: {
+          productive: 'cubic-bezier(0.2, 0, 0.38, 0.9)',
+          expressive: 'cubic-bezier(0.4, 0.14, 0.3, 1)',
+        },
+        entrance: {
+          productive: 'cubic-bezier(0, 0, 0.38, 0.9)',
+          expressive: 'cubic-bezier(0, 0, 0.3, 1)',
+        },
+        exit: {
+          productive: 'cubic-bezier(0.2, 0, 1, 0.9)',
+          expressive: 'cubic-bezier(0.4, 0.14, 1, 1)',
+        },
+      };
+    */
+
+    --motion-standard-productive: cubic-bezier(0.2, 0, 0.38, 0.9);
+    --motion-standard-expressive: cubic-bezier(0.4, 0.14, 0.3, 1);
+
+    --motion-entrance-productive: cubic-bezier(0, 0, 0.38, 0.9);
+    --motion-entrance-expressive: cubic-bezier(0, 0, 0.3, 1);
+
+    --motion-exit-productive: cubic-bezier(0.2, 0, 1, 0.9);
+    --motion-exit-expressive: cubic-bezier(0.4, 0.14, 1, 1);
+
+    --motion-entrance: var(--motion-entrance-productive);
+    --motion-exit: var(--motion-exit-productive);
+    --motion-standard: var(--motion-standard-productive);
+}

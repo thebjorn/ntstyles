@@ -1,0 +1,165 @@
+@use "../atoms" as *;
+@use "../foundation" as *;
+
+@layer yoda-layout {
+
+    .flex {
+        display: flex;
+
+        // .flex-x must have at least one rule to not disappear during build
+        &-x, &-y {
+            display: flex;
+        }
+
+        &-y {
+            flex-direction: column;
+        }
+    }
+    .inline-flex { display: inline-flex; }
+    .flex-row { display: flex; flex-direction: row; }
+    .flex-col { display: flex; flex-direction: column; }
+
+    .nogap, .g0 {
+        --gap: 0;
+    }
+    
+    // flex and grid
+    .justify-start, .x-start {justify-content: start;}
+    .justify-center, .x-center {justify-content: center;}
+    .justify-end, .x-end {justify-content: end;}
+    .justify-between, .x-between, .x-space-between {justify-content: space-between;}
+    .justify-around, .x-around, .x-space-around {justify-content: space-around;}
+    .justify-evenly, .x-evenly, .x-space-evenly {justify-content: space-evenly;}
+    .justify-stretch, .x-stretch {justify-content: stretch;}
+    .justify-baseline, .x-baseline {justify-content: baseline;}
+    .justify-normal, .x-normal {justify-content: normal;}
+
+    .align-start, .y-start {align-items: start;}
+    .align-center, .y-center {align-items: center;}
+    .align-end, .y-end {align-items: end;}
+    .align-baseline, .y-baseline {align-items: baseline;}
+    .align-stretch, .y-stretch {align-items: stretch;}
+    .align-normal, .y-normal {align-items: normal;}
+    .align-between, .y-between, .y-space-between {align-items: space-between;}
+    .align-around, .y-around, .y-space-around {align-items: space-around;}
+    .align-evenly, .y-evenly, .y-space-evenly {align-items: space-evenly;}
+
+    .flex-wrap {flex-wrap: wrap; }
+    :is(.flex-x, .flex).wrap {flex-wrap: wrap; }
+
+    .flex-xstart, .flex-left {justify-content: flex-start;}
+    .flex-xcenter {justify-content: center;}
+    .flex-xend, .flex-right {justify-content: flex-end;}
+    .flex-xbetween, .flex-col.y-between {justify-content: space-between;}
+    .flex-xaround {justify-content: space-around;}
+    .flex-xevenly {justify-content: space-evenly;}
+
+    .flex-ystart, .flex-top {align-items: start;}
+    .flex-ycenter {align-items: center;}
+    .flex-yend, .flex-bottom {align-items: flex-end;}
+    .flex-ybetween {align-content: space-between;}
+    .flex-yaround {align-content: space-around;}
+    .flex-yevenly {align-content: space-evenly;}
+
+    .flex-center {justify-content: center; align-items: center;}
+
+    // .row {
+    //     --gx: var(--g4);
+    //     --gy: var(--g4);
+    //     display: flex;
+    //     align-items: flex-start;
+    //     gap: var(--gx) var(--gy);
+
+    //     @for $i from 1 through 12 {
+    //         .col-#{$i} {
+    //             flex: $i;
+    //         }
+    //     }
+    // }
+
+    .grid {
+        display: grid;
+    }
+
+    .grid-ystart, .grid-top {align-content: start;}
+    .grid-ycenter {align-content: center;}
+    .grid-ycenter-cells {align-items: center;}
+    .grid-ytop-cells {align-items: start;}
+    .grid-yend, .grid-bottom {align-content: end;}
+    .grid-ystretch {align-content: stretch;}
+
+
+    .grid-xstart, .grid-left {justify-content: start;}
+    .grid-xcenter {justify-content: center;}
+    .grid-xend, .grid-right {justify-content: end;}
+    
+    .grid-center {justify-content: center; align-items: center;}
+    .grid-xbetween {justify-content: space-between;}
+    .grid-xaround {justify-content: space-around;}
+    .grid-xevenly {justify-content: space-evenly;}
+
+    @each $size, $px in $container-sizes {
+        @include cq($size) {
+            @for $i from 1 through 12 {
+                .#{$size}\:grid-#{$i} {
+                    grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
+                }
+            }
+        }
+    }
+
+    @for $i from 1 through 12 {
+        .grid-#{$i} {
+            grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
+        }
+    }
+
+    @for $i from 1 through 12 {
+        .grid-#{$i}-auto {
+            grid-template-columns: repeat(#{$i}, auto);
+            grid-template-rows: auto;
+        }
+    }
+
+    $divide-sizes: (0, 1, 2, 4, 8);
+    @each $size in $divide-sizes {
+        .divide-x-#{$size} {
+            > :not(:first-child) {
+                border-bottom-left-radius: 0 !important;
+                border-top-left-radius: 0 !important;
+                border-left: none !important;
+            }
+            > :not(:last-child) {
+                border-bottom-right-radius: 0 !important;
+                border-top-right-radius: 0 !important;
+                border-right-width: $size + px !important;
+            }
+        }
+
+        .divide-y-#{$size} {
+            > :not(:first-child) {
+                border-top-right-radius: 0 !important;
+                border-top-left-radius: 0 !important;
+                border-top: none !important;
+            }
+            > :not(:last-child) {
+                border-bottom-right-radius: 0 !important;
+                border-bottom-left-radius: 0 !important;
+                border-bottom-width: $size + px !important;
+            }
+        }
+    }
+
+    @for $i from 1 through 6 {
+        .flex-#{$i} {
+            flex: $i;
+        }
+    }
+
+    .block {display: block !important}
+    .inline {display: inline !important}
+    .relative {position: relative;}
+    .absolute {position: absolute;}
+    
+    .container { container-type: inline-size; }
+}

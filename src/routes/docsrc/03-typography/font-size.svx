@@ -1,0 +1,157 @@
+---
+title: font-size
+icon: fa-font
+done: 85
+loc: 03/typography/font-size
+published: {{published}}
+date: 2024-10-24
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date}
+    src={["foundation/_typography.scss"]}
+/>
+
+
+
+## typographic-scales
+
+<Note type="quote">
+The typographic scale is the bedrock of modern typography, used for centuries to choose harmonious font sizes
+</Note>
+
+- What is a _typographic_ **scale**?
+  - https://spencermortensen.com/articles/typographic-scale/
+  - https://designcode.io/typographic-scales
+- Calculators
+  - https://www.modularscale.com/
+  - https://type-scale.com/
+
+## Font sizes
+<Tag label="layer" value="yoda-core" />
+
+<Note type="tip">
+Font sizes can also be defined in the theme definition.
+</Note>
+
+### Raw font sizes
+You'll probably only use these in theme definitions.
+
+<Note type="note">
+    Only font sizes in the range 12px to 32px are actually used...
+</Note>
+
+The font size calculations are defined 
+in <Src inline src="atoms/_fonts.scss"/>.
+The props and classes are defined in <Src inline src="foundation/_typography.scss"/>.
+
+<div class="table:bordered my4">
+
+| Prop       | Class      | Pixel Size | Rem Size  |
+|------------|------------|------------|-----------|
+| `--fs-xxs` | `.fs-xxs`  | 10px       | 0.625rem  |
+| `--fs-xs`  | `.fs-xs`   | 11px       | 0.6875rem |
+| `--fs-sm`  | `.fs-sm`   | 12px       | 0.75rem   |
+| `--fs-md`  | `.fs-md`   | 16px       | 1rem      |
+| `--fs-lg`  | `.fs-lg`   | 20px       | 1.25rem   |
+| `--fs-xl`  | `.fs-xl`   | 24px       | 1.5rem    |
+| `--fs-xxl` | `.fs-xxl`  | 32px       | 2rem      |
+| `--fs-xl2` | `.fs-xl2`  | 32px       | 2rem      |
+| `--fs-xxxl`| `.fs-xxxl` | 40px       | 2.5rem    |
+| `--fs-xl3` | `.fs-xl3`  | 40px       | 2.5rem    |
+| `--fs-xl4` | `.fs-xl4`  | 49px       | 3.0625rem |
+| `--fs-xl5` | `.fs-xl5`  | 61px       | 3.8125rem |
+| `--fs-xl6` | `.fs-xl6`  | 76px       | 4.75rem   |
+| `--fs-xl7` | `.fs-xl7`  | 95px       | 5.9375rem |
+| `--fs-xl8` | `.fs-xl8`  | 120px      | 7.5rem    |
+
+</div>
+
+<Note type="question">
+    We should probably find a way to add 14px, 18px, 22px, and 28px.
+</Note>
+
+### Visually
+
+<div class="boxes grid grid-5-auto">
+    <div class="fs-xxs">.fs-xxs</div>
+    <div class="fs-xs">.fs-xs</div>
+    <div class="fs-sm">.fs-sm</div>
+    <div class="fs-md">.fs-md</div>
+    <div class="fs-lg">.fs-lg</div>
+    <div class="fs-xl">.fs-xl</div>
+    <div class="fs-xxl">.fs-xxl</div>
+    <div class="fs-xl2">.fs-xl2</div>
+    <div class="fs-xxxl">.fs-xxxl</div>
+    <div class="fs-xl3">.fs-xl3</div>
+    <div class="fs-xl4">.fs-xl4</div>
+    <div class="fs-xl5">.fs-xl5</div>
+    <div class="fs-xl6">.fs-xl6</div>
+    <div class="fs-xl7">.fs-xl7</div>
+    <div class="fs-xl8">.fs-xl8</div>
+</div>
+
+
+## Heading sizes
+
+<div class="grid grid-2-auto g4">
+<div class="h1">.h1</div>
+
+```html
+<div class="h1">.h1</div>
+```
+
+<div class="h2">.h2</div>
+
+```html
+<div class="h2">.h2</div>
+```
+
+<div class="h3">.h3</div>
+
+```html
+<div class="h3">.h3</div>
+```
+
+<div class="h4">.h4</div>
+
+```html
+<div class="h4">.h4</div>
+```
+
+<div class="h5">.h5</div>
+
+```html
+<div class="h5">.h5</div>
+```
+
+<div class="h6">.h6</div>
+
+```html
+<div class="h6">.h6</div>
+```
+
+</div>
+
+
+<div class="spacer"></div>
+
+<style>
+    .boxes >div {
+        --box-size: 100px;
+        border: 1px solid var(--accent-solid);
+        border-radius: 8px;
+        padding: 1rem;
+        margin: 0.5rem;
+    }
+</style>
+
+
+<script>
+    import Note from '$lib/Note.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+    import ResizeBox from '$lib/ResizeBox.svelte'
+    import {clipboard} from '$lib/clipboard.ts'
+    import Fullwidth from '$lib/Fullwidth.svelte'
+    import Tag from '$lib/Tag.svelte'
+    import Src from '$lib/Src.svelte'
+</script>

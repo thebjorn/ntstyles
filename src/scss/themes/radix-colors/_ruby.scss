@@ -1,0 +1,57 @@
+:root, .light, .light-theme {
+  --ruby-1: #fffcfd;
+  --on-ruby-1: black;
+  --ruby-2: #fff7f8;
+  --on-ruby-2: black;
+  --ruby-3: #feeaed;
+  --on-ruby-3: black;
+  --ruby-4: #ffdce1;
+  --on-ruby-4: black;
+  --ruby-5: #ffced6;
+  --on-ruby-5: black;
+  --ruby-6: #f8bfc8;
+  --on-ruby-6: black;
+  --ruby-7: #efacb8;
+  --on-ruby-7: black;
+  --ruby-8: #e592a3;
+  --on-ruby-8: black;
+  --ruby-9: #e54666;
+  --on-ruby-9: white;
+  --ruby-10: #dc3b5d;
+  --on-ruby-10: white;
+  --ruby-11: #ca244d;
+  --on-ruby-11: white;
+  --ruby-12: #64172b;
+  --on-ruby-12: white;
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    :root, .light, .light-theme {
+      --ruby-1: color(display-p3 0.998 0.989 0.992);
+      --on-ruby-1: black;
+      --ruby-2: color(display-p3 0.995 0.971 0.974);
+      --on-ruby-2: black;
+      --ruby-3: color(display-p3 0.983 0.92 0.928);
+      --on-ruby-3: black;
+      --ruby-4: color(display-p3 0.987 0.869 0.885);
+      --on-ruby-4: black;
+      --ruby-5: color(display-p3 0.968 0.817 0.839);
+      --on-ruby-5: black;
+      --ruby-6: color(display-p3 0.937 0.758 0.786);
+      --on-ruby-6: black;
+      --ruby-7: color(display-p3 0.897 0.685 0.721);
+      --on-ruby-7: black;
+      --ruby-8: color(display-p3 0.851 0.588 0.639);
+      --on-ruby-8: black;
+      --ruby-9: color(display-p3 0.83 0.323 0.408);
+      --on-ruby-9: white;
+      --ruby-10: color(display-p3 0.795 0.286 0.375);
+      --on-ruby-10: white;
+      --ruby-11: color(display-p3 0.728 0.211 0.311);
+      --on-ruby-11: white;
+      --ruby-12: color(display-p3 0.36 0.115 0.171);
+      --on-ruby-12: white;
+    }
+  }
+}

@@ -1,0 +1,20 @@
+
+// $main_colors: (
+//     "primary",
+//     "secondary",
+//     "tertiary",
+// );
+// @each $color in $main_colors {
+//     @for $i from 1 through 5 {
+//         .#{$color}-#{$i} {
+//             background-color: var(--#{$color}-#{$i});
+//             color: var(--on-#{$color}-#{$i});
+//         }
+//         @if $i == 3 {
+//             .#{$color} {
+//                 background-color: var(--#{$color}-#{$i});
+//                 color: var(--on-#{$color}-#{$i});
+//             }
+//         }
+//     }
+// }

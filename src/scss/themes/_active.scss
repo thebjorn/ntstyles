@@ -1,0 +1,18 @@
+$color-function-names: (
+    "base", 
+    "bg-subtle", "bg", "bg-hover", "bg-active", 
+    "line", "border", "border-hover", "solid", "solid-hover", 
+    "text", "text-contrast"
+);
+
+.active {
+    @each $name in $color-function-names {
+        --accent-#{$name}: var(--active-#{$name});
+        --on-accent-#{$name}: var(--on-active-#{$name});
+    }
+
+    background-color: var(--active-bg);
+    // color: var(--active-text);
+    border-color: var(--active-border);
+    accent-color: var(--active-solid);
+}

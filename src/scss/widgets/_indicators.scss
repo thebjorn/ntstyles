@@ -1,0 +1,32 @@
+.indicator {
+    --indicator-size: .75rem;
+    display: inline-block;
+    width: var(--indicator-size);
+    height: var(--indicator-size);
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 50%;
+
+}
+
+.indicator.primary { background-color: var(--primary-9); }
+.indicator.secondary { background-color: var(--secondary-9); }
+.indicator.success { background-color: var(--success-9); }
+.indicator.warning { background-color: var(--warning-9); }
+.indicator.danger { background-color: var(--danger-9); }
+.indicator.info { background-color: var(--info-9); }
+.indicator.light { background-color: white; border: 1px solid var(--gray-6); }
+.indicator.dark { background-color: black; border: 1px solid var(--gray-7); }
+.indicator.red { background-color: var(--red-9); color: var(--on-red-9); }
+.indicator.count {
+    --indicator-size: 1.5rem;   // 24px = 4 * 6
+    border: 2px solid white;
+    line-height: 16px;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: -8px;
+    right: -8px;
+
+}

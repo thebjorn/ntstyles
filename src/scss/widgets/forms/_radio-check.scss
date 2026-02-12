@@ -1,0 +1,65 @@
+@layer yoda-forms {
+
+    // a list of checkboxes that should be visually aligned
+    //
+    //  <ul class="checkbox-list">
+    //      <li><input type="checkbox" id="checkbox-1"><label for="checkbox-1">Checkbox 1</label></li>
+    //      <li><input type="checkbox" id="checkbox-2"><label for="checkbox-2">Checkbox 2</label></li>
+    //  </ul>
+    .checkbox-list, .radio-list {
+        --gap: var(--g1);
+        --gap-x: var(--gap);
+        --gap-y: var(--gap);
+
+        &.tight {
+            --gap: calc(var(--gap) / 2);
+        }
+
+        display: grid;
+        grid-template-columns: [input-start] auto [input-end label-start] 1fr [label-end];
+        gap: var(--gap-y) var(--gap-x);
+        margin-inline: 0;
+        margin-block: 0;
+
+        li {
+            grid-column: 1 / -1;  // placement in parent
+            display: grid;
+            grid-template-columns: subgrid;
+            align-items: baseline;
+            margin-block: 0;
+
+            input {
+                grid-column: input;
+                position: relative;
+                text-align: center;
+                top: 0.5px;
+            }
+
+            label {
+                grid-column: label;
+                display: flex;
+                align-items: center;
+                // border: 3px solid blue;
+            }
+            
+            label:not(:has(+ input)) {
+                display: grid;
+                grid-template-columns: subgrid;
+                grid-column: 1 / -1;
+                align-items: baseline;
+                // border: 3px solid red;
+            }
+
+        }
+
+        li:has(img) label {
+            display: flex;
+            align-items: center;
+        }
+    }
+
+    .form-field > :where(:is(.radio-list, .checkbox-list) + :where(span, .hint)) {
+        padding-left: 0;
+    }
+
+}

@@ -1,0 +1,92 @@
+@use 'sass:math';
+
+// margin-xs = 4px  p1
+// margin-sm = 8px  p2
+// margin-1 = 16px p3
+// margin-2 = 24px p4
+// margin-3 = 32px p5
+// margin-4 = 40px p6
+// margin-5 = 48px p7
+// margin-6 = 56px
+
+@layer yoda-forms-core {
+
+    form {
+        --border-color: var(--neutral-8);
+        --text-color: var(--neutral-12);
+
+        position: relative;
+        color: var(--text-color);
+    }
+
+    label {
+        display:       block;
+        margin-bottom: 0;
+
+        -webkit-user-select: none;
+        user-select: none;
+    }
+
+    fieldset {
+        border:        var(--border-color) solid var(--border-width);
+        border-radius: var(--border-radius);
+        padding:       var(--p2) var(--p3) var(--p3);
+
+        legend {
+            // give extra space above the legend
+            margin-top: var(--m2);
+            padding:    0 var(--p2);
+        }
+    }
+
+    .form-field {
+        --label-padding-left: calc(var(--border-radius) / 2.5 + var(--border-width));
+
+        margin-bottom: var(--m2);
+        //xoutline: 1px solid rebeccapurple;
+
+        // move labels inside the radius of the widget border
+        >label {
+            padding-left: var(--label-padding-left);
+            line-height: 1;
+        }
+
+        >label+ :where(input, textarea, select) {
+            width: 100%;
+        }
+
+        >span, >span.hint {
+            display: block;
+
+            padding-left: var(--label-padding-left);
+            font-size: var(--fs-sm);
+            color: var(--text-color-shy);
+        }
+
+        >span.error {
+            color: var(--danger-9);
+            font-weight: var(--fw7)
+        }
+
+        label:has(input[type="checkbox"]) {
+            display: flex;
+            align-items: baseline;
+            gap: var(--gap-sm);
+            padding-left: 0;
+
+            input { 
+                display: inline-block !important;
+                width: auto !important;
+                margin-inline: 6px 8px;
+            }
+
+        }
+    }
+
+
+    ::placeholder {
+        color: var(--text-color-shy);
+    }
+
+
+}

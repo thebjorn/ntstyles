@@ -1,0 +1,10 @@
+<!-- from color-name.com -->
+<svg width="100%" height="100%" class="pattern-smallscreen pattern-fullscreen">
+    <pattern id="cn_motif8" patternUnits="userSpaceOnUse" xmlns="http://www.w3.org/2000/svg"
+        width="60" height="60">
+        <path fill="#7A9598" d="M60 0v60H0V0Z" paint-order="stroke fill markers"></path>
+        <path fill="#ffffff" data-opc="qp_opc" opacity="0.7"
+            d="M0 0v8.418c7.132.513 14.321 8.653 28.625 22.957L0 60h2.814c26.507-30.437 27.72-26.834 54.442 0H60L31.5 31.5C45.72 15.096 52.83 7.903 60 8.418V0h-2.744c.497.5.854.86 1.369 1.375L30 30 1.5 1.5C1.966.963 2.364.518 2.814 0H0z"></path>
+    </pattern>
+    <rect fill="url(#cn_motif8)" width="100%" height="100%"></rect>
+</svg>

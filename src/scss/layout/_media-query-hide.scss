@@ -1,0 +1,23 @@
+@use "../atoms" as *;
+@use "../atoms/mixins" as *;
+
+
+// hide elements on sizes smaller than the given size
+// 
+// usage:
+// <div class="md:hide">
+//     <p>This will be hidden on md and smaller</p>
+// </div>
+//
+@each $name, $size in $screen-sizes {
+    .#{$name}\:hide {
+        @include mq-max($name) {
+            // it is important that this style clobbers
+            // any inline or component styling that sets
+            // the display property.
+            // ie. this rule is not in a layer and adds
+            // !important to ensure it is applied.
+            display: none !important;
+        }
+    }
+}

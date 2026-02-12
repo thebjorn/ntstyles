@@ -1,0 +1,56 @@
+---
+title: Radius
+icon: fa-font
+done: 65
+loc: 04/layout/radius
+published: false
+date: '2024-11-06'
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date}
+    src={["atoms/_sizes.scss", "foundation/_typography.scss", "themes/_text.scss"]}
+/>
+
+## Border radius
+
+<CodeExample code={find_sample(raw_self, 'radius-example')}>
+<div class="flex-row flex-wrap w-full">
+    <div class="box bordered m2">theme default</div>
+    
+    {#each radius as r}
+        <div class="box bordered m2 radius-{r}">
+            <div>radius-{r}</div>
+        </div>
+    {/each}
+</div>
+</CodeExample>
+
+
+<style lang="scss">
+
+    .box {
+        width: 150px;
+        aspect-ratio: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--panel-background);
+
+        div {
+            background-color: var(--primary-6);
+            padding: var(--p2) var(--p3);
+            border: var(--border);
+        }
+    }
+</style>
+
+<script>
+    import DocsHeader from '$lib/DocsHeader.svelte'
+    import CodeExample from '$lib/CodeExample.svelte'
+    import variables from '$css/variables.module.scss'
+    import { scssvars } from '$lib/sccsvars.ts'
+    import raw_self from './radius.svx?raw'
+    import { find_sample } from '$lib/find-sample.ts'
+
+    const radius = Object.keys(scssvars.radius)
+</script>

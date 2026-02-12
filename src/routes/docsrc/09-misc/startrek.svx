@@ -1,0 +1,63 @@
+---
+title: Star Trek
+icon: fa-star
+done: 85
+loc: 09/misc/startrek
+published: {{published}}
+date: 2024-10-24
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+<div class="transporter fs-xl6">
+    <i class="fa-regular fa-{transporter[current]}"></i>
+</div>
+
+--- 
+
+<div class="star-trek">
+    <div class="star-trek-item"><i class="fa-regular fa-transporter"></i> transporter</div>
+    <div class="star-trek-item"><i class="fa-regular fa-transporter-1"></i> transporter-1</div>
+    <div class="star-trek-item"><i class="fa-regular fa-transporter-2"></i> transporter-2</div>
+    <div class="star-trek-item"><i class="fa-regular fa-transporter-3"></i> transporter-3</div>
+    <div class="star-trek-item"><i class="fa-regular fa-transporter-4"></i> transporter-4</div>
+    <div class="star-trek-item"><i class="fa-regular fa-transporter-5"></i> transporter-5</div>
+    <div class="star-trek-item"><i class="fa-regular fa-transporter-6"></i> transporter-6</div>
+    <div class="star-trek-item"><i class="fa-regular fa-transporter-7"></i> transporter-7</div>
+    <div class="star-trek-item"><i class="fa-regular fa-transporter-empty"></i> transporter-empty</div>
+</div>
+
+
+
+<script>
+    import DocsHeader from "$lib/DocsHeader.svelte"
+    
+    let transporter = [
+        "transporter",
+        "transporter-1",
+        "transporter-2",
+        "transporter-3",
+        "transporter-4",
+        "transporter-5",
+        "transporter-6",
+        "transporter-7",
+        "transporter-empty",
+    ]
+    let current = $state(0)
+
+    $effect(() => {
+        let interval = setInterval(() => {
+            current = (current + 1) % transporter.length
+        }, 250)
+
+        return () => clearInterval(interval)
+    })
+</script>
+
+
+
+<style>
+    .star-trek, .star-wars {
+        font-size: 2rem;
+    }
+</style>

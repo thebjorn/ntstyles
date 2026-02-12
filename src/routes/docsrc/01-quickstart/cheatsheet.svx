@@ -1,0 +1,225 @@
+---
+title: Quickstart
+icon: fa-bolt
+done: 20
+loc: 01/intro/quickstart
+published: true
+date: '2024-10-23'
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+<script>
+    import DocsHeader from '$lib/DocsHeader.svelte'
+</script>
+
+## Component styling
+
+Check out the [component styling](/styledocs/component) page for more information.
+
+
+<div class="grid grid-2-auto g4 grid-ystart table:bordered">
+
+
+<div class="form example bordered panel my4">
+    <form data-layout="rows">
+        <div class="form-row">
+            <div class="form-field">
+                <label for="email-theme">Email</label>
+                <input type="email" id="email-theme">
+                <span>work email</span>
+            </div>
+
+            <div class="form-field">
+                <label for="password-theme">Password</label>
+                <input type="password" id="password-theme">
+                <span>At least 12 characters</span>
+            </div>  
+        </div>
+
+        <div class="form-row">
+            <div class="form-field">
+                <label for="address-theme">Address</label>
+                <input type="text" id="address-theme">
+                <span>Street address</span>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-field">
+                <div class="input-only">
+                    <label for="checkbox-theme">
+                        <input type="checkbox" id="checkbox-theme">
+                        Boolean Checkbox
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-field">
+            <button type="submit" class="on:hover elevation-4">Submit</button>
+        </div>
+    </form>
+
+</div>
+
+<div class="example" style="width: 650px;">
+    <div class="tabs" data-variant="underline">
+        <label><input type="radio" name="tabs" checked>Profile</label>
+        <div class="tab-panel panel" role="tabpanel">
+            Profile lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            Profile lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            Profile lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            Profile lorem ipsum dolor sit amet, consectetur adipiscing elit.
+        </div>
+        <label><input type="radio" name="tabs">Dashboard</label>
+        <div class="tab-panel panel" role="tabpanel">
+            Dashboard
+        </div>
+        <label><input type="radio" name="tabs">Settings</label>
+        <div class="tab-panel panel" role="tabpanel">
+            Settings
+        </div>
+        <label><input type="radio" name="tabs" disabled>Contacts</label>
+        <div class="tab-panel panel" role="tabpanel">
+            Contacts
+        </div>
+    </div>
+</div>
+</div>
+
+
+## Colors
+
+<div class="grid grid-2-auto g4 grid-ystart table:bordered">
+<div>
+
+### Props    
+
+| CSS Property                | Description                                                    |
+|-----------------------------|----------------------------------------------------------------|
+| `--<prefix>-bg-subtle`      | A subtle background color                                      |
+| `--<prefix>-bg`             | A normal background color                                      |
+| `--<prefix>-bg-hover`       | A background color with a hover state                          |
+| `--<prefix>-bg-active`      | A background color with an active state                        |
+| `--<prefix>-line`           | A line color                                                   |
+| `--<prefix>-border`         | A border color                                                 |
+| `--<prefix>-border-hover`   | A border color with a hover state                              |
+| `--<prefix>-solid`          | A solid color                                                  |
+| `--<prefix>-solid-hover`    | A solid color with a hover state                               |
+| `--<prefix>-text`           | A text color                                                   |
+| `--<prefix>-text-contrast`  | A text color with a contrast                                   |
+| `--<prefix>-surface`        | A surface color for the entire page (or other large areas)     |
+
+</div>
+<div>
+
+### Prefixes
+
+| Prefix   | Function                              |
+|----------|---------------------------------------|
+| `accent` | Colors for buttons, links, etc.       |
+| `neutral`| Colors for background, lines, etc.    |
+| `success`| Colors for success state              |
+| `warning`| Colors for warning state              |
+| `error`  | Colors for error state                |
+| `info`   | Colors for info state                 |
+
+</div>
+</div>
+
+### Change color context
+
+<div class="grid grid-2-auto g4 grid-ystart table:bordered">
+<div>
+
+```css
+<style>
+    .color-context div {
+        height: 60px;
+        padding: var(--p2);
+        border: 1px solid var(--accent-border);
+        background-color: var(--accent-solid);
+        color: var(--on-accent-solid);
+    }
+</style>
+```
+
+</div>
+<div>
+
+```html
+<div class="color-context grid grid-5 g2">
+    <div>Theme</div>
+    <div data-accent-color="red">Red</div>
+    <div data-accent-color="green">Green</div>
+    <div data-accent-color="indigo">Indigo</div>
+    <div data-accent-color="pink">Pink</div>
+</div>
+```
+
+<div class="color-context grid grid-5 g2">
+    <div class="centered">Theme</div>
+    <div data-accent-color="red">Red</div>
+    <div data-accent-color="green">Green</div>
+    <div data-accent-color="indigo">Indigo</div>
+    <div data-accent-color="pink">Pink</div>
+</div>
+
+
+</div>
+</div>
+
+
+
+## Spacing
+
+<div class="grid grid-3 g4 table:bordered mb4">
+<div>
+
+### [Padding](/styledocs/spacing#h2-padding)
+| CSS Property | Class |
+|--------------|-------|
+| `--p1`       | `.p1` |
+| `--p2`       | `.p2` |
+| `...`        | `...` |
+| `--p10`      | `.p10`|
+
+</div>
+<div>
+
+### [Margin](/styledocs/spacing#h2-margin)
+
+| CSS Property | Class |
+|--------------|-------|
+| `--m1`       | `.m1` |
+| `--m2`       | `.m2` |
+| `...`        | `...` |
+| `--m10`      | `.m10`|
+</div>
+<div>
+
+### [Gap](/styledocs/spacing#h2-gap)
+
+| CSS Property | Class   |
+|--------------|---------|
+| `--g1`       | `.g1`   |
+| `--g2`       | `.g2`   |
+| `...`        | `...`   |
+| `--g10`      | `.g10`  |
+</div>
+</div>
+
+<div class="spacer-12"></div>
+
+<style>
+
+
+    .color-context div {
+        height: 60px;
+        padding: var(--p2);
+        border: 1px solid var(--accent-border);
+        background-color: var(--accent-solid);
+        color: var(--on-accent-solid);
+    }
+</style>

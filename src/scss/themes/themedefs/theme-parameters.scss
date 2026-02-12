@@ -1,0 +1,20 @@
+@use '../../atoms/variables' as *;
+
+$theme-parameters: (
+    'font': (
+        // parameters
+        'family': $font-family,
+        'base-size': $font-base-size,
+        'scale-factor': $font-scale-factor,
+
+        // derived values
+        header: (
+            'family': $font-family-header,
+            'h1': (
+                'size': $font-size-h1,
+                'line-height': $font-line-height-h1,
+                'letter-spacing': $font-letter-spacing-h1
+            )
+        )
+    )
+);

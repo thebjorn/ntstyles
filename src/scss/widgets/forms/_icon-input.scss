@@ -1,0 +1,38 @@
+@layer yoda-forms {
+        
+    .icon-input {
+        --icon-size: 2.4em;
+        --icon-position: .8em;
+        position: relative;
+        box-sizing: border-box;
+
+        input { width: 100%; }
+
+        .icon {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1em;
+            width: fit-content;
+            color: color-mix(in srgb, var(--accent-9) 75%, white);
+        }
+
+        &:has(.icon + input + .icon) {
+            input { padding-inline: var(--icon-size); }
+            .icon:last-of-type { right: var(--icon-position); }
+            .icon:first-of-type { left: var(--icon-position); }    
+        }
+       
+        &:has(.icon + input) {
+            // icon is first
+            .icon:first-of-type { left: var(--icon-position); }
+            input { padding-inline-start: var(--icon-size); }
+        }
+
+        &:has(input + .icon) {
+            // icon is last
+            .icon:last-of-type { right: var(--icon-position); }
+            input { padding-inline-end: var(--icon-size); }
+        }
+    }
+}

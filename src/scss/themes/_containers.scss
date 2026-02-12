@@ -1,0 +1,23 @@
+
+
+@mixin utility-color-class($name) {
+    .#{$name} {
+        background-color: var(--#{$name});
+        color: var(--on-#{$name});
+    }
+}
+
+
+
+@for $i from 1 through 5 {
+    @include utility-color-class("surface-#{$i}");
+}
+
+$containers: ("container-a", "container-b", "container-c", "container-d");
+
+@each $container in $containers {
+    @include utility-color-class("#{$container}");
+    @for $i from 1 through 5 {
+        @include utility-color-class("#{$container}-#{$i}");
+    }
+}

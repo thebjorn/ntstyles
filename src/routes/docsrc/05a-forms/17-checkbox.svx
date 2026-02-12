@@ -1,0 +1,236 @@
+---
+title: "Checkbox/toggle"
+icon: "icons8:form"
+done: 30
+loc: 05a/forms/checkbox
+published: false
+date: 2025-03-07
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+
+
+
+## Checkbox
+
+For singular checkboxes you can use them without a list.
+
+<Note type="warning">
+    Only use singular checkboxes if you are using them as a switch.
+</Note>
+
+<div class="sample">
+<div class="sample-code">
+    <label>
+        <input type="checkbox"> Label
+    </label>
+
+    <label>
+        <input type="checkbox" disabled> Label
+    </label>
+
+    <label>
+        <input type="checkbox" checked disabled> Label
+    </label>
+
+    <label class="label-left">
+        Label <input type="checkbox" checked>
+    </label>
+</div>
+
+```html
+<label> <input type="checkbox"> Label </label>
+<label> <input type="checkbox" disabled> Label </label>
+<label> <input type="checkbox" checked disabled> Label </label>
+<label class="label-left"> Label <input type="checkbox" checked> </label>
+```
+</div>
+
+
+
+
+
+## Checkbox list
+
+It is recommended that checkboxes with long labels are placed inside 
+a `ul.checkbox-list` element.
+
+### long label (w/o list)
+
+<Note type="info">
+    See below for a good example of how to do it correctly...
+</Note>
+
+<div class="sample">
+<div class="sample-code max-w-xxxs bad-example">
+    <label>
+        <input type="checkbox">
+        This is a long label that should wrap
+    </label>
+</div>
+
+```html
+<label>
+    <input type="checkbox">
+    This is a long label that should wrap
+</label>
+```
+</div>
+
+### long label (w/ list)
+Overridable properties:
+
+<div class="properties">
+
+name | description
+--- | ---
+`--gap` | x and y gap (default: `var(--g1)`)
+`--gap-x` | x gap - between radio and label (default: `--gap`)
+`--gap-y` | y gap - between lines (default: `--gap`)
+
+</div>
+
+<div class="sample checkbox-list">
+<div class="sample-code max-w-xxxs">
+    <ul class="checkbox-list">
+        <li>
+            <label>
+                <input name="cb-list" value="1" type="checkbox" checked>
+                input inside label
+            </label>
+        </li>
+        <li>
+            <label>
+                <input name="cb-list" value="2" type="checkbox">
+                This is a long label that should wrap
+            </label>
+        </li>
+        <li>
+            <label>
+                <input name="cb-list" value="3" type="checkbox">
+                Choice C
+            </label>
+        </li>
+    </ul>
+</div>
+
+```html
+<ul class="checkbox-list">
+    <li>
+        <label>
+            <input name="cb-list" value="1" type="checkbox" checked>
+            input inside label
+        </label>
+    </li>
+    <li>
+        <label>
+            <input name="cb-list" value="2" type="checkbox">
+            This is a long label that should wrap
+        </label>
+    </li>
+    <li>
+        <label>
+            <input name="cb-list" value="3" type="checkbox">
+            Choice C
+        </label>
+    </li>
+</ul>
+```
+</div>
+
+## Toggle
+
+<div class="sample toggle-sample">
+<div class="sample-code">
+    <input type="checkbox" class="toggle">
+    <label>
+        <input type="checkbox" class="toggle">
+        Toggle
+    </label>
+</div>
+
+```html
+<input type="checkbox" class="toggle">
+
+<label>
+    <input type="checkbox" class="toggle">
+    Toggle
+</label>
+```
+</div>
+
+
+### Toggle in grid
+
+<div class="sample">
+<div class="sample-code">
+<form data-layout="grid">
+    <div class="form-field">
+        <label>
+            <input type="checkbox" class="toggle" checked={true}>
+            Label after (default)
+        </label>
+        <span class="hint">Hint text</span>
+    </div>
+    <div class="form-field">
+        <label for="l1234">
+            name
+        </label>
+        <input id="l1234" type="text" name="name">
+    </div>
+    <div class="form-field">
+        <label>
+            Label before
+            <input type="checkbox" class="toggle" checked={true}>
+        </label>
+    </div>
+    <div class="form-field">
+        <label for="l1235">
+            Form label
+        </label>
+        <input id="l1235" type="checkbox" class="toggle" checked={true}>
+    </div>
+</form>
+</div>
+
+```html
+<form data-layout="grid">
+    <div class="form-field">
+        <label>
+            <input type="checkbox" class="toggle" checked={true}>
+            Label after (default)
+        </label>
+        <span class="hint">Hint text</span>
+    </div>
+    <div class="form-field">
+        <label>
+            name
+        </label>
+        <input type="text" name="name">
+    </div>
+    <div class="form-field">
+        <label>
+            Label before
+            <input type="checkbox" class="toggle" checked={true}>
+        </label>
+    </div>
+    <div class="form-field">
+        <label>
+            Form label
+        </label>
+        <input type="checkbox" class="toggle" checked={true}>
+    </div>
+</form>
+```
+</div>
+
+
+<div class="spacer"></div>
+
+
+
+<script>
+    import Note from '$lib/Note.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+</script>

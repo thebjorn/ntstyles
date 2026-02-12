@@ -1,0 +1,184 @@
+@use "sass:map";
+@use "sass:color";
+@use "sass:math";
+@use "make-theme" as *;
+@use "../../atoms/fonts" as *;
+
+
+// specify theme
+$yellow-theme: (
+    "colors": (
+        "theme-color": "orange",
+        "neutral-color": "sage",
+
+        "primary-color": "orange",
+        "secondary-color": "yellow",
+        "tertiary-color": "cyan",
+
+        "semantic-colors": (
+            "success": "green",
+            "warning": "yellow",
+            "danger": "red",
+            "info": "sky",
+            "neutral": "sage",
+            "negative": "orange",
+            "positive": "mint",
+            "default": "gray",
+        ),
+
+        "context-colors": (
+            "active": "yellow",
+            "selected": "yellow",
+            "hover": "yellow",
+        ),
+
+        "accent": "yellow",
+        "background": "yellow-1",
+        "text": "slate-12",
+        "heading": "slate-12",
+        "flash": "yellow-6",
+        "text-shy": "gray-10",
+        "text-inverse": "gray-1",
+    ),
+
+    "fonts": (
+        "text": (
+            "name": "sans",
+            "base": $font-base-size,
+            "scale": $typographic-scale-major-third,
+        ),
+        "headings": (
+            "name": "sans",
+            "base": $font-base-size,
+            "scale": $typographic-scale-major-third,        
+        ),
+    ),
+
+    "border": (
+        "color": "yellow-8",
+        "width": 1px,
+        "radius": "var(--radius-0)",
+    ),
+
+    "layout": (
+        "space": (
+            "xs": var(--p1),
+            "sm": var(--p2),
+            "md": var(--p3),
+            "lg": var(--p4),
+        ),
+        "button": (
+            "font": (
+                "family": "sans",
+            ),
+            "border": (
+                "radius": "var(--radius-0)",
+            ),
+            "padding": [1em, .75em],
+        )
+    ),
+
+);
+
+
+[data-theme="yellow"] {
+
+    @include make-theme($yellow-theme);
+
+    // $primary-color: map.get($yellow-theme, "primary-color");
+    // $secondary-color: map.get($yellow-theme, "secondary-color");
+    // $tertiary-color: map.get($yellow-theme, "tertiary-color");
+
+    // @include defcolor-range("primary", y-color-minus($primary-color, 4), 5);
+    // @include defcolor-range("secondary", y-color-minus($secondary-color, 4), 5);
+    // @include defcolor-range("tertiary", y-color-minus($tertiary-color, 4), 5);
+
+    // @include defcolor-range("surface", y-color("gray", 1), 6);
+
+    // @include defcontainers($yellow-theme);
+
+    // --background-color: var(--surface-1);
+    // --text-color: var(--on-surface-1);
+    // --text-color-shy: var(--gray-11);
+    // --text-color-shy2: var(--gray-7);
+    // --text-color-inverse: var(--gray-12);
+    // --heading-color: var(--yellow-11);
+
+
+    // // hover colors should be alpha-colors
+    // --hover-color: var(--yellow-a8);
+    // --on-hover-color: var(--on-yellow-a8);
+
+
+    // --selected-hover-color: var(--yellow-a5);
+    // --selected-hover-accent-color: var(--secondary-5);
+    // --selected-background-color: var(--yellow-6);
+    // --selected-border-color: var(--green-9);
+    // --selected-accent-color: var(--yellow-9);
+
+    // --on-selected-hover-color: var(--on-yellow-a5);
+    // --on-selected-background-color: var(--on-yellow-6);
+
+
+    // --hover-accent-color: var(--secondary-1, red);
+
+    // @include theme-color-scale($yellow-theme);
+    // @include theme-accent-color-scale($yellow-theme);
+    // @include theme-neutral-scale($yellow-theme);
+    // @include theme-semantic-colors($yellow-theme);
+
+    // --border-color: var(--neutral-border);
+
+    // // --selected-color-text: var(--gray-10);
+    // // --selected-background-color: var(--cyan-0);
+    // // --selected-border-color: var(--green-9);
+    // // --selected-accent-color: var(--cyan-5);
+    // // --selected-text-color: var(--text-color);
+
+
+
+
+    // --stripe-color: var(--blue-3);
+    // --on-stripe-color: var(--on-blue-3);
+
+    // --divider-color: var(--gray-9);
+    // --border-width: 1px;
+    // --border-radius: 0;
+
+    // --accent-color: var(--indigo-5);
+    // --accent-color-hover: var(--indigo-5);
+
+
+
+    // --outline-xcolor: var(--gray-5);
+
+    // // ---- setting actual values for the theme ----
+
+    // // background-color: var(--background-color);
+    // background-color: var(--surface-1);
+    // color: var(--text-color);
+    // accent-color: var(--accent-color);
+
+    // h1, h2, h3, h4, h5, h6 {
+    //     color: var(--heading-color);
+    // }
+
+    // ::placeholder {
+    //     color: var(--gray-9);
+    // }
+
+    // mark {
+    //     background-color: var(--yellow-11);
+    //     color: var(--on-yellow-11);
+    // }
+
+    // // @for $i from 1 through 6 {
+    // //     .elevation-#{$i} {
+    // //         --shadow-color: black;
+    // //         --shadow-strength: 5%;
+
+    // //         box-shadow: var(--shadow-#{$i});
+    // //     }
+    // // }
+
+}

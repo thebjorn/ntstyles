@@ -1,0 +1,128 @@
+@use "../atoms" as *;
+
+$padding: (
+    0: 0,
+    1: 0.25rem, // 4px
+    2: 0.5rem,  // 8px
+    3: 1rem,    // 16px
+    4: 1.5rem,  // 24px
+    5: 2rem,    // 32px
+    6: 2.5rem,  // 40px
+    7: 3rem,    // 48px
+    8: 3.5rem,  // 56px
+    9: 4rem,     // 64px
+    10: 4.5rem,  // 72px
+);
+
+
+:root {
+    --spacing: #{$space};
+    --block-margin: 1.1rem;
+    --block-indent: 1.5rem;
+
+    @each $key, $value in $padding {
+        --p#{$key}: #{$value};
+        --m#{$key}: #{$value};
+        --gap-#{$key}: #{$value};
+        --g#{$key}: #{$value};
+    }
+
+    // default gap
+    --gap: var(--gap-3);
+
+}
+
+// utility classes should override all other yoda classes (see src/scss/_layerdefs.scss)
+@layer yoda-utils {
+
+    .yoda-block {
+        margin-block: var(--block-margin);
+        margin-inline: var(--block-indent);
+    }
+
+    @each $key, $value in $padding {
+        .p#{$key} {
+            padding: var(--p#{$key});
+        }
+        .pt#{$key} {
+            padding-block-start: var(--p#{$key});
+        }
+
+        .pb#{$key} {
+            padding-block-end: var(--p#{$key});
+        }
+
+        .pl#{$key} {
+            padding-inline-start: var(--p#{$key});
+        }
+
+        .pr#{$key} {
+            padding-inline-end: var(--p#{$key});
+        }
+
+        .px#{$key} {
+            padding-inline: var(--p#{$key});
+        }
+
+        .py#{$key} {
+            padding-block: var(--p#{$key});
+        }
+
+        .g#{$key} {
+            gap: var(--gap-#{$key});
+        }
+
+        .gx#{$key} {
+            column-gap: var(--gap-#{$key});
+        }
+
+        .gy#{$key} {
+            row-gap: var(--gap-#{$key});
+        }
+    }
+
+    @each $key, $value in $padding {
+        .m#{$key} {
+            margin: var(--m#{$key});
+        }
+
+        .mt#{$key} {
+            margin-block-start: var(--m#{$key});
+        }
+
+        .mb#{$key} {
+            margin-block-end: var(--m#{$key});
+        }
+
+        .ml#{$key} {
+            margin-inline-start: var(--m#{$key});
+        }
+
+        .mr#{$key} {
+            margin-inline-end: var(--m#{$key});
+        }
+
+        .mx#{$key} {
+            margin-inline: var(--m#{$key});
+        }
+
+        .my#{$key} {
+            margin-block: var(--m#{$key});
+        }
+    }
+
+    .mx-auto {
+        margin-inline: auto;
+    }
+
+    @each $key, $value in $padding {
+        .w#{$key} {
+            width: #{$value}rem;
+        }
+
+        .h#{$key} {
+            height: #{$value}rem;
+        }
+    }
+
+}

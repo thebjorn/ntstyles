@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        :root {
+            font-family: sans-serif;
+            font-size: 16px;
+
+            & * {margin:0;padding:0;box-sizing:border-box;}
+        }
+
+        [role="treegrid"] {
+            max-width: 50%;
+        }
+
+        [role="row"] {
+            display: flex;
+            border-bottom: 2px solid #dfe1e6;
+        }
+
+        [role="columnheader"] {
+            position: relative;
+            padding: 10px 25px 10px 25px;
+            display: flex;
+            align-items: center;
+            min-height: 40px;
+            hyphens: auto;
+            font-weight: bolder;
+        }
+
+        [role="gridcell"], [role="columnheader"] {
+            position: relative;
+            padding: 10px 25px 10px 25px;
+            display: flex;
+            align-items: center;
+            min-height: 40px;
+            hyphens: auto;
+        }
+
+        [role="rowgroup"] {
+            border-block-end: 1px solid #091e4224;
+            border-radius: 3px 3px 0 0;
+            color: #172b4d;
+            padding-bottom: 24px;
+            padding-right: 6px;
+            padding-left: 12px;
+        }
+        
+        .expand-button-wrapper {
+            display: flex;
+            align-items: center;
+            position: absolute;
+            margin-left: calc(25px * -1);
+            margin-top: -3px;
+        }
+        
+        .padding {
+            /*display: inline-block;*/
+            background-color: yellow;
+            opacity: .25;
+            height: 40px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            /*align-items: center;*/
+            justify-content: center;
+        }
+        
+        .example {
+            max-width: 60%;
+            position: relative;
+
+            div {position: relative}
+
+            span {position: relative}
+        }
+
+        .padding.margin {
+            background-image: linear-gradient(to bottom, yellow, yellow, blue, blue);
+
+            > div {color:black;display:block;}
+
+            > div+div {color: white;display:block;}
+        }
+
+        button {
+            appearance: none;
+            cursor: pointer;
+            border: none;
+            margin:0;
+            padding: 0;
+            background-color: inherit;
+            max-width: 100%;
+            position: relative;
+            align-items: baseline;
+            display: inline-flex;
+            justify-content: center;
+            border-radius: 3px;
+            flex-shrink: 0;
+            text-align: center;
+            column-gap: 4px;
+            vertical-align: middle;
+            line-height: 1.71429em;
+            width: 1.71429em;
+            height: 1.71429em;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        .collapse-icon-wrapper {
+            transition: opacity 0.3s;
+            display: flex;
+            flex-grow: 0;
+            flex-shrink: 0;
+            align-self: center;
+            font-size:0;
+            line-height:0;
+            user-select: none;
+        }
+
+        .collapse-icon-svg-wrapper {
+            display: inline-block;
+            flex-shrink: 0;
+            line-height: 1;
+            user-select: none;
+        }
+
+        .icon {
+            pointer-events: none;
+            max-height: 100%;
+            max-width: 100%;
+            vertical-align: bottom;
+            overflow: hidden;
+            line-height: 1;
+        }
+
+
+        .example.treegrid {
+            border: 1px dashed #d9d9d9 !important;
+            color: blue;
+            padding: 4px;
+
+            [role="row"] {border-bottom-color: blue;}
+        }
+
+        .example label {
+            font-weight: normal;
+            position: absolute;
+            color: #adadd6;
+            font-size: 12px;
+            line-height: 1;
+            top: -.6em;
+            left: 1ch;
+            background-color: white;
+            border: 1px solid #adadd6;
+            border-radius: 4px;
+            padding-inline: 4px;
+        }
+
+        .example [role]:has(>label) {
+            margin: 20px 4px 4px 4px;
+            border: 1px dashed #d9d9d9 !important;
+        }
+
+        .example [role]:has(>label+.padding) {
+
+            [role="gridcell"] {
+                margin-left: 0;
+            }
+            
+        }
+    </style>
+</head>
+<body style="padding: 2rem;">
+<h3 style="margin-bottom: 1.5rem;">roles</h3>
+    <div role="treegrid" class="treegrid example">
+        <label>role=treegrid</label>
+
+        <div role="row">
+            <label>row</label>
+            <div role="columnheader" style="width: calc(501px + 4 * 4px + 1px);padding-left:0">
+                <label>columnheader indent=1? w-[501px]</label>
+                <div class="padding" style="width:170px"><div>p1</div></div>
+                <span style="padding-left:0">column-1</span>
+            </div>
+            <div role="columnheader" style="width: calc(600px + 0 * 4px);"><label>columnheader w-[600px]</label>column-2</div>
+        </div>
+
+        <div role="rowgroup" style="border: 3px dotted green !important;">
+            <label>rowgroup</label>
+            <div role="row" aria-level="1" style="border: 1px solid hotpink !important;">
+                <label>row aria-level=1</label>
+
+                <div role="gridcell" style="padding-left:0;width: 501px;">
+                    <label>gridcell indent=1 .w-[501px]</label>
+                    <div class="padding" style="width:155px"><div>p1</div></div>
+                    <span role style="margin-left:0;">
+                        <label>span>span</label>
+                        <div style="color:blue;padding: 8px 4px 0 4px;">Item 1</div>
+                    </span>
+                </div>
+                <div role="gridcell" style="width: 600px;">
+                    <label>gridcell .w-[600px]</label>
+                    <span role>
+                        <label>span>span</label>
+                        <div style="color:blue;padding:8px 4px 0 4px;">First top-level item</div>
+                    </span>
+                </div>
+            </div>
+            <div role="row" aria-level="1" style="border: 1px solid hotpink !important;">
+                <label>row aria-level=1</label>
+                <div role="gridcell" style="padding-left:0; width: 501px;">
+                    <label>gridcell level=1 w-[501px]</label>
+                    <div class="margin padding" style="width:45px"><div>+p1</div><div>-m1</div></div>
+                    <div class="action-icon-and-column-1" role style="width: 500px;display:inline-block;">
+                        <label>icon+col</label>
+                        <div class="expand-button-wrapper" role style="display:inline-block;">
+                            <label>btn.wrap</label>
+                            <button aria-controls="tabletreeitem-item2" type="button" role="button" style="width:100px;height:60px">
+                                <label>button:C-1</label>
+                                <div class="collapse-icon-wrapper" role style="width:70px;height:35px;">
+                                    <label>icn-wrp</label>
+                                    <span class="collapse-icon-svg-wrapper" aria-hidden="true">
+                                        <svg class="icon" height="24" role="presentation" viewBox="0 0 24 24" width="24">
+                                            <path
+                                                d="M8.292 10.293a1.01 1.01 0 0 0 0 1.419l2.939 2.965c.218.215.5.322.779.322s.556-.107.769-.322l2.93-2.955a1.01 1.01 0 0 0 0-1.419.987.987 0 0 0-1.406 0l-2.298 2.317-2.307-2.327a.99.99 0 0 0-1.406 0"
+                                                fill="currentcolor"
+                                                fill-rule="evenodd">
+                                            </path>
+                                        </svg>
+                                    </span>
+                                </div>
+                            </button>
+                        </div>
+                        <div role style="display:inline-block;color:blue;padding:8px 4px 0 4px;"><label>span</label>Item 2</div>
+                    </div>
+                </div>
+                <div role="gridcell" style="width: 600px;">
+                    <label>gridcell w-[600px]</label>
+                    <span role>
+                        <label>span>span</label>
+                        <div style="color:blue;padding:8px 4px 0 4px;">Second top-level item</div>
+                    </span>
+                </div>
+            </div>
+
+            <div id="C-1" role>
+                <label>id=C-1 (collapsible wrapper)</label>
+                <div role="row" aria-level="2" style="border: 1px solid hotpink !important;">
+                    <label>row aria-level=2</label>
+                    <div role="gridcell" style="padding-left:0;width: calc(501px - 5px);">
+                        <label>gridcell</label>
+                        <div class="padding" style="width:145px"><div>p1</div></div>
+                        <div class="padding" style="width:110px;margin-left:4px;"><div>p1</div></div>
+                        <span>
+                            <span>Child item</span>
+                        </span>
+                    </div>
+                    <div role="gridcell" style="width: 600px;">
+                        <label>gridcell</label>
+                        <span>
+                            <span>A child item</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <br><br><br>
+
+    <div aria-label="Basic" aria-readonly="true" role="treegrid">
+
+        <div role="row">
+            <div role="columnheader" style="width: 120px;">Title</div>
+            <div role="columnheader" style="width: 300px;">Description</div>
+        </div>
+
+        <div role="rowgroup">
+            <div aria-level="1" role="row">
+                <div role="gridcell" style="padding-left: calc(25px * 1); width: 120px;">
+                    <span>
+                        <span>Item 1</span>
+                    </span>
+                </div>
+                <div role="gridcell" style="width: 300px;">
+                    <span>
+                        <span>First top-level item</span>
+                    </span>
+                </div>
+            </div>
+
+            <div aria-level="1" role="row" aria-expanded="true">
+                <div role="gridcell" style="padding-left: calc(25px * 1); width: 120px;">
+                    <span class="action-icon-and-column-1">
+                        <span class="expand-button-wrapper">
+                            <button aria-controls="tabletreeitem-item2" type="button">
+                                <span class="collapse-icon-wrapper">
+                                    <span class="collapse-icon-svg-wrapper" aria-hidden="true" data-vc="icon-undefined" style="--icon-primary-color: currentcolor; --icon-secondary-color: var(--ds-surface, white);">
+                                        <svg class="icon" height="24" role="presentation" viewBox="0 0 24 24" width="24">
+                                            <path
+                                                d="M8.292 10.293a1.01 1.01 0 0 0 0 1.419l2.939 2.965c.218.215.5.322.779.322s.556-.107.769-.322l2.93-2.955a1.01 1.01 0 0 0 0-1.419.987.987 0 0 0-1.406 0l-2.298 2.317-2.307-2.327a.99.99 0 0 0-1.406 0"
+                                                fill="currentcolor"
+                                                fill-rule="evenodd">
+                                            </path>
+                                        </svg>
+                                    </span>
+                                    <span class="sr-only">Collapse row item2</span>
+                                </span>
+                            </button>
+                        </span>
+                        <span>Item 2</span>
+                    </span>
+                </div>
+                <div role="gridcell" style="width: 300px;">
+                    <span>
+                        <span>Second top-level item</span>
+                    </span>
+                </div>
+            </div>
+
+            <div id="tabletreeitem-item2">
+                <div aria-level="2" role="row">
+                    <div role="gridcell" style="padding-left: calc(25px * 2); width: 120px;">
+                        <span>
+                            <span>Child item</span>
+                        </span>
+                    </div>
+                    <div role="gridcell" style="width: 300px;">
+                        <span>
+                            <span>A child item</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

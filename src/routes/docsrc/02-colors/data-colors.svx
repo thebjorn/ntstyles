@@ -1,0 +1,41 @@
+---
+title: Data colors
+icon: fa-palette
+done: 55
+loc: 05/colors/data-colors
+published: true
+date: '2024-10-23'
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+Data colors are numbered colors from 1 to 13 that can be used for lines, fills, etc.
+in graphs/charts/etc.
+
+
+<DataColor color="var(--data-color-1)" />
+<DataColor color="var(--data-color-2)" />
+<DataColor color="var(--data-color-3)" />
+<DataColor color="var(--data-color-4)" />
+<DataColor color="var(--data-color-5)" />
+<DataColor color="var(--data-color-6)" />
+<DataColor color="var(--data-color-7)" />
+<DataColor color="var(--data-color-8)" />
+<DataColor color="var(--data-color-9)" />
+<DataColor color="var(--data-color-10)" />
+<DataColor color="var(--data-color-11)" />
+<DataColor color="var(--data-color-12)" />
+<DataColor color="var(--data-color-13)" />
+
+
+
+<script>
+    import Swatch from '$lib/Swatch.svelte';
+    import Src from '$lib/Src.svelte';
+    import ColorSample from '$lib/ColorSample.svelte';
+    import DataColor from '$lib/DataColor.svelte';
+    import ColorScale from '$lib/ColorScale.svelte';
+
+    import DocsHeader from "$lib/DocsHeader.svelte";
+</script>
+

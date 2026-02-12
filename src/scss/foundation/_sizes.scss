@@ -1,0 +1,73 @@
+
+@use "../atoms" as *;
+
+
+
+:root {
+
+    // // FIXME: clashes with foundation/_design-tokens.scss
+    // --size-000: -0.5rem;    // -8px
+    // --size-00: -0.25rem;    // -4px
+    // --size-1: 0.25rem;      // 4px
+    // --size-2: 0.5rem;       // 8px
+    // --size-3: 1rem;         // 16px
+    // --size-4: 1.25rem;      // 20px
+    // --size-5: 1.5rem;       // 24px
+    // --size-6: 1.75rem;      // 28px
+    // --size-7: 2rem;         // 32px
+    // --size-8: 3rem;         // 48px
+    // --size-9: 4rem;         // 64px
+    // --size-10: 5rem;        // 80px
+    // --size-11: 7.5rem;      // 120px
+    // --size-12: 10rem;       // 160px
+    // --size-13: 15rem;       // 240px
+    // --size-14: 20rem;       // 320px
+    // --size-15: 30rem;       // 480px
+
+    --size-fluid-1: clamp(0.5rem, 1vw, 1rem);
+    --size-fluid-2: clamp(1rem, 2vw, 1.5rem);
+    --size-fluid-3: clamp(1.5rem, 3vw, 2rem);
+    --size-fluid-4: clamp(2rem, 4vw, 3rem);
+    --size-fluid-5: clamp(4rem, 5vw, 5rem);
+    --size-fluid-6: clamp(5rem, 7vw, 7.5rem);
+    --size-fluid-7: clamp(7.5rem, 10vw, 10rem);
+    --size-fluid-8: clamp(10rem, 20vw, 15rem);
+    --size-fluid-9: clamp(15rem, 30vw, 20rem);
+    --size-fluid-10: clamp(20rem, 40vw, 30rem);
+
+    --size-content-1: 20ch;
+    --size-content-2: 45ch;
+    --size-content-3: 60ch;
+    --size-header-1: 20ch;
+    --size-header-2: 25ch;
+    --size-header-3: 35ch;
+
+    @each $size, $value in $screen-sizes {
+        --size-#{$size}: #{$value};
+    }
+
+    --size-relative-000: -0.5ch;
+    --size-relative-00: -0.25ch;
+    --size-relative-1: 0.25ch;
+    --size-relative-2: 0.5ch;
+    --size-relative-3: 1ch;
+    --size-relative-4: 1.25ch;
+    --size-relative-5: 1.5ch;
+    --size-relative-6: 1.75ch;
+    --size-relative-7: 2ch;
+    --size-relative-8: 3ch;
+    --size-relative-9: 4ch;
+    --size-relative-10: 5ch;
+    --size-relative-11: 7.5ch;
+    --size-relative-12: 10ch;
+    --size-relative-13: 15ch;
+    --size-relative-14: 20ch;
+    --size-relative-15: 30ch;
+
+    --border-size-1: 1px;
+    --border-size-2: 2px;
+    --border-size-3: 5px;
+    --border-size-4: 10px;
+    --border-size-5: 25px;
+
+}

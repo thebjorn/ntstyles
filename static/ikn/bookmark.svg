@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 700">
+    <path stroke-linejoin="round" style="fill: var(--flag-color, #01404f)"
+        d="M0 700 
+           L192 525 384 700 
+           V 20 a20,20 0 0 0 -20,-20
+           H 20 a20,20 0 0 0 -20,20 
+           V 700 z"/>
+</svg>

@@ -1,0 +1,171 @@
+digraph G {
+    node [shape=box];
+
+    reset;
+
+    layerdefs -> atoms;
+    color_names -> themedefs;
+
+    subgraph cluster_atoms {
+        label="atoms";
+        atoms;
+        fonts;
+        color_names;
+        contrast [label="$contrast"];
+        raw_sizes [label="$raw-sizes"];
+        variables [label="variables\n(z-index)"];
+
+        sizes [shape=plaintext, label=<
+            <table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+                <tr><td colspan="2"><b>sizes</b></td></tr>
+                <tr><td>$screen</td><td>$container</td></tr>
+                <tr><td>$body-content</td><td>$header-content</td></tr>
+                <tr><td>$radius</td><td>$padding</td></tr>
+                <tr><td>$margin</td><td>$gap</td></tr>
+            </table>
+        >];
+
+        fonts [shape=plaintext, label=<
+            <table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+                <tr><td colspan="4"><b>fonts</b></td></tr>
+                <tr><td>$names</td><td>$weights</td></tr>
+                <tr><td>$scales</td><td>$sizes</td></tr>
+            </table>
+        >];
+
+    }
+
+    subgraph cluster_foundation {
+        label="foundation";
+        foundation;
+        typography;
+        spacing;
+        gradients;
+        fsizes;
+
+        typography [shape=plaintext, label=<
+            <table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+                <tr><td colspan="2"><b>typography</b></td></tr>
+                <tr><td>$weight</td><td>$sizes</td></tr>
+                <tr><td>--fs-hN</td><td>--font-sans/serif/mono</td></tr>
+                <tr><td>--font-size-content-N</td><td>--font-size-header-N</td></tr>
+            </table>
+        >];
+
+        fsizes [shape=plaintext, label=<
+            <table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+                <tr><td colspan="2"><b>sizes</b></td></tr>
+                <tr><td>--size-N</td><td>--size-fluid-N</td></tr>
+                <tr><td>--size-content-N</td><td>--size-header-N</td></tr>
+                <tr><td>--size-relative-N</td><td>--border-size-N</td></tr>
+            </table>
+        >];
+
+        design_tokens [shape=plaintext, label=<
+            <table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+                <tr><td colspan="2"><b>design-tokens </b> (x)</td></tr>
+                <tr><td colspan="2">--font-size-AA (typography)</td></tr>
+                <tr><td colspan="2">--lh-N/AA (typography)</td></tr>
+                <tr><td colspan="2">--font-weight-AA</td></tr>
+                <tr><td>--border-radius-AA</td><td>--panel-...</td></tr>
+                <tr><td>--border-N</td><td>--button-.. (widgets)</td></tr>
+                <tr><td>--size-N</td><td>--padding-N</td></tr>
+            </table>
+        >];
+
+        foundation [shape=plaintext, label=<
+            <table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+                <tr><td>animations</td><td>motion</td></tr>
+                <tr><td colspan="2">elevation (--shadow-N)</td></tr>
+                <tr><td>ratio</td><td>reset</td></tr>
+                <tr><td>transitions</td><td>radius</td></tr>
+                <tr><td>misc noise</td><td>z-index</td></tr>
+            </table>
+        >];
+
+        spacing [shape=plaintext, label=<
+            <table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+                <tr><td><b>spacing</b></td></tr>
+                <tr><td>"--pN"</td></tr>
+                <tr><td>"--mN"</td></tr>
+                <tr><td>"--gN"</td></tr>
+                <tr><td>".pN"</td></tr>
+            </table>
+        >];
+
+    }
+
+    radix_colors -> themedefs;
+    radix_colors [label="radix-colors\n(atoms)"];
+
+    themedefs [shape=plaintext, label=<
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+            <tr><td colspan="2"><b>themedefs</b></td></tr>
+            <tr><td>krible</td><td rowspan="3">--hN-color, gradient</td></tr>
+            <tr><td>blue</td></tr>
+            <tr><td>green</td></tr>
+        </table>
+    >]
+
+    subgraph cluster_themes {
+        label="themes";
+        themes;
+        text;
+        theme_gradient [label="theme-gradient"];
+
+        text [shape=plaintext, label=<
+            <table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+                <tr><td colspan="2"><b>text</b></td></tr>
+                <tr><td>typography</td></tr>
+                <tr><td>line-height</td></tr>
+                <tr><td>letter-spacing</td></tr>
+                <tr><td>M3</td></tr>
+            </table>
+        >]
+
+        themes [shape=plaintext, label=<
+            <table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+                <tr><td>borders</td><td>colorscheme</td><td>containers</td></tr>
+                <tr><td>data_colors</td><td>elevation</td><td>named-colors</td></tr>
+                <tr><td>primary-secondary</td><td>selected</td><td>semantic-colors</td></tr>
+            </table>
+        >];
+    }
+
+    gradients -> theme_gradient;
+    themedefs -> themes;
+    atoms -> foundation;
+
+    foundation -> layout;
+
+    layout [shape=plaintext, label=<
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+            <tr><td colspan="2"><b>layout</b></td></tr>
+            <tr><td>grid</td><td>flex</td></tr>
+            <tr><td>owl</td><td>radius</td></tr>
+        </table>
+    >]
+
+    fonts -> typography;
+    typography -> text;
+
+    themes -> widgets;
+
+    widgets [shape=plaintext, label=<
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+            <tr><td colspan="2"><b>widgets</b></td></tr>
+            <tr><td>buttons</td><td>forms</td></tr>
+            <tr><td>lists</td><td>table</td></tr>
+            <tr><td>context_menu</td></tr>
+        </table>
+    >]
+
+    utils [shape=plaintext, label=<
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+            <tr><td colspan="2"><b>utils</b></td></tr>
+            <tr><td>browserfixes</td><td>loading</td></tr>
+            <tr><td>print</td><td>visual</td></tr>
+        </table>
+    >]
+
+}

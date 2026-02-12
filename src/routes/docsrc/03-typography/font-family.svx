@@ -1,0 +1,22 @@
+---
+title: font-family
+icon: fa-font
+done: 85
+loc: 03/typography/font-family
+published: {{published}}
+date: 2024-10-24
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date}
+    src={["foundation/_typography.scss"]}
+/>
+
+
+
+<script>
+    import Note from '$lib/Note.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+    import ResizeBox from '$lib/ResizeBox.svelte'
+    import {clipboard} from '$lib/clipboard.ts'
+    import Fullwidth from '$lib/Fullwidth.svelte'
+</script>

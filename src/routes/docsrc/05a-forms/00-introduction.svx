@@ -1,0 +1,54 @@
+---
+title: "Forms: Introduction"
+icon: "icons8:form"
+done: 13
+loc: 05a/forms/00-introduction
+published: false
+date: 2025-03-07
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+
+
+## Form anatomy/terminology
+
+Below is an example of a form with a line-flow layout.
+
+<div class="grid grid-2-auto g4 grid-xstart my4">
+    <img src="/img/form-anatomy.png" alt="Form anatomy">
+
+    <ol>
+        <li>label</li>
+        <li>widget</li>
+        <li>validation-error</li>
+        <li>form-row</li>
+        <li>placeholder</li>
+        <li>form-field</li>
+        <li>help-text</li>
+        <li>reverse-order label/widget</li>
+        <li>submit button</li>
+        <!-- <li>fieldset (not shown)</li> -->
+    </ol>
+</div>
+
+<Note type="important">
+
+All form elements, e.g. `<input>`, `<textarea>`, `<select>`, etc. are styled with 
+(i.e. should be placed inside) the `form-field` class!
+
+Don't expect any styling to work if you don't follow this rule.
+
+</Note>
+
+## TODO: base form layouts
+
+## TODO: autoforms..?
+
+## TODO: theming
+
+<script>
+    import DocIcon from '$lib/DocIcon.svelte'
+    import Note from '$lib/Note.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+</script>

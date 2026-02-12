@@ -1,0 +1,77 @@
+@use 'sass:list';
+@use "../themes" as *;
+
+$solid-colors: $all-named-colors;
+$theme-colors: ('primary', 'secondary', 'tertiary');
+$all-colors: list.append($solid-colors, $theme-colors);
+
+
+@mixin solid-derived-colors($colorname, $level: 11) {
+    --btn-bg: var(--#{$colorname}-#{$level});
+    --btn-color: var(--on-#{$colorname}-#{$level});
+    --btn-ghost-border-color: color-mix(in srgb, var(--on-#{$colorname}-#{$level}), #666 30%);
+    --text-color-shy: color-mix(in srgb, var(--on-#{$colorname}-#{$level}), #666 30%);
+    --link-color: color-mix(in srgb, var(--on-#{$colorname}-#{$level}), blue 20%);
+    --heading-color: var(--on-#{$colorname}-#{$level});
+}
+
+@mixin solid-background($colorname, $level: 11) {
+    background-color: var(--#{$colorname}-#{$level});
+    color: var(--on-#{$colorname}-#{$level});
+
+    @include solid-derived-colors($colorname, $level);
+}
+
+@mixin solid-dark-background($colorname, $level: 11, $shade-base: 6%) {
+    $shade: $level * $shade-base;
+    background-color: color-mix(in srgb, var(--#{$colorname}-#{$level}), #000000 $shade);
+    // background-color: color-mix(in srgb, var(--#{$colorname}-#{$level}), var(--primary-12) $shade);
+    // background-color: color-mix(in oklch, var(--#{$colorname}-#{$level + 1}), var(--primary-12) $shade);
+    color: var(--on-#{$colorname}-#{$level + 1});
+
+    @include solid-derived-colors($colorname, $level);
+}
+
+$color-stop: 9;
+
+@layer yoda-colors {
+
+
+    @each $colorname in $theme-colors {
+        .solid-#{$colorname} {
+            @include solid-background($colorname, $color-stop);
+        }
+        .dark-#{$colorname} {
+            @include solid-background($colorname, $color-stop + 2);
+        }
+        .black-#{$colorname} {
+            @include solid-background($colorname, $color-stop + 3);
+        }
+    }
+
+    @each $colorname in $named-neutral-colors {
+        .solid-#{$colorname} {
+            @include solid-dark-background($colorname, $color-stop);
+        }
+        .dark-#{$colorname} {
+            @include solid-dark-background($colorname, $color-stop + 1);
+        }
+        .black-#{$colorname} {
+            @include solid-background($colorname, $color-stop + 3);
+        }
+    }
+
+    @each $colorname in $named-colors {
+        .solid-#{$colorname} {
+            @include solid-background($colorname, $color-stop );
+        }
+        .dark-#{$colorname} {
+            @include solid-background($colorname, $color-stop + 2);
+        }
+        .black-#{$colorname} {
+            @include solid-background($colorname, $color-stop + 3);
+        }
+    }
+
+
+}

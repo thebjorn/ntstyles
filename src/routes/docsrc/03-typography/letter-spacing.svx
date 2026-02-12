@@ -1,0 +1,74 @@
+---
+title: letter-spacing
+icon: fa-font
+done: 85
+loc: 03/typography/letter-spacing
+published: {{published}}
+date: 2024-10-24
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date}
+    src={["foundation/_typography.scss"]}
+/>
+
+The letter-spacing utility classes are based on the <code>letter-spacing</code> css property.
+The effect might be subtle, but it can be useful to have it available.
+
+{#each letter_spacing as item}
+    <h2><code>.letter-spacing:{item}</code></h2>
+    <div class="example grid grid-2 g4">
+        <div class="letter-spacing:{item}">
+            <code>example</code>
+            <h1 class="toc:hide">Heading 1</h1>
+            <h2 class="toc:hide">Heading 2</h2>
+            <h3 class="toc:hide">Heading 3</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent nec enim sit amet lorem laoreet suscipit. 
+            Duis quis rhoncus ligula. Morbi vel purus fringilla, fringilla libero facilisis, malesuada odio. Maecenas 
+            malesuada eu lorem vel cursus. Vivamus ac mollis turpis. Quisque vel tincidunt urna, non ultricies lacus. 
+            Nullam arcu ipsum, tristique vulputate felis eu, blandit dictum massa. Vestibulum ut orci a lorem convallis 
+            mollis malesuada sed augue. Praesent efficitur, arcu eu pulvinar imperdiet, lorem mauris auctor nisl, vitae 
+            tincidunt nisl arcu a quam. Vestibulum vitae auctor erat. Praesent blandit mauris sit amet augue imperdiet 
+            feugiat. Ut iaculis ultricies orci, sit amet venenatis lacus scelerisque sed.</p>
+        </div>
+        <div>
+            <code>normal</code>
+            <h1 class="toc:hide">Heading 1</h1>
+            <h2 class="toc:hide">Heading 2</h2>
+            <h3 class="toc:hide">Heading 3</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent nec enim sit amet lorem laoreet suscipit. 
+            Duis quis rhoncus ligula. Morbi vel purus fringilla, fringilla libero facilisis, malesuada odio. Maecenas 
+            malesuada eu lorem vel cursus. Vivamus ac mollis turpis. Quisque vel tincidunt urna, non ultricies lacus. 
+            Nullam arcu ipsum, tristique vulputate felis eu, blandit dictum massa. Vestibulum ut orci a lorem convallis 
+            mollis malesuada sed augue. Praesent efficitur, arcu eu pulvinar imperdiet, lorem mauris auctor nisl, vitae 
+            tincidunt nisl arcu a quam. Vestibulum vitae auctor erat. Praesent blandit mauris sit amet augue imperdiet 
+            feugiat. Ut iaculis ultricies orci, sit amet venenatis lacus scelerisque sed.</p>
+        </div>
+    </div>
+{/each}
+
+<div class="spacer"></div>
+
+<script>
+    import Note from '$lib/Note.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+    import ResizeBox from '$lib/ResizeBox.svelte'
+    import {clipboard} from '$lib/clipboard.ts'
+    import Fullwidth from '$lib/Fullwidth.svelte'
+
+    let letter_spacing = [
+        "normal",
+        "wide",
+        "wider",
+        "widest",
+        "tight",
+        "snug",
+        "relaxed",
+        "loose",
+    ]
+</script>
+
+<style>
+    .example :where(h1, h2, h3) {
+        margin-block: 0;
+    }
+</style>

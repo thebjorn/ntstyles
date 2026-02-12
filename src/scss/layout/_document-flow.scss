@@ -1,0 +1,10 @@
+@layer yoda-layout {
+
+    article + article {
+        margin-block-start: var(--block-margin);
+    }
+    p + p {
+        margin-block-start: .5em;
+    }
+
+}

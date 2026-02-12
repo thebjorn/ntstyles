@@ -1,0 +1,63 @@
+@use "../foundation" as *;
+@use "../themes" as *;
+
+@layer yoda-theme {
+
+    // FIXME: this is a bit of a mess...
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        // margin-block: var(--block-margin);
+        // margin-inline: var(--block-indent);
+        // background-color: var(--container-1);
+    }
+
+    th {
+        font-weight: var(--fw6);
+        text-align: left;
+        padding: var(--p0) var(--p1);
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    td {
+        padding: var(--p0) var(--p1);
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    thead {
+        background-color: var(--surface-1);
+        color: var(--on-surface-1);
+    }
+
+    tbody {
+        background-color: var(--surface-1);
+        color: var(--on-surface-1);
+    }
+
+    table.striped tr {
+        :nth-child(even) {
+            background-color: var(--primary-1);
+            color: var(--on-primary-1);
+        }
+    }
+
+    caption {
+        font-weight: var(--fw6);
+        padding: 0.5rem;
+        background-color: var(--color-bg-2);
+        color: var(--on-color-bg-2);
+        text-align: left;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: var(--hover-color);
+        color: var(--on-hover-color);
+    }
+
+    .table-bordered th,
+    .table-bordered td {
+        border: 1px solid var(--border-color);
+    }
+
+}

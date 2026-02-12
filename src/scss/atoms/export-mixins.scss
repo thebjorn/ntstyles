@@ -1,0 +1,45 @@
+// @use "mixins";
+@use "raw-sizes" as *;
+@use "sass:map";
+/*
+Media query mixin
+
+Usage:
+
+    @include mq(xs) {
+        // styles here
+    }
+
+*/
+@mixin mq($size) {
+    @media (min-width: map.get($screen-sizes, $size)) {
+        @content;
+    }
+}
+
+@mixin mq-max($size) {
+    @media (max-width: map.get($screen-sizes, $size) - 0.1px) {
+        @content;
+    }
+}
+
+/*
+Container query mixin
+
+Usage:
+
+    @include cq(sm) {
+        // styles here
+    }
+*/
+@mixin cq($size) {
+    @container (min-width: #{map.get($container-sizes, $size) - 0.1px}) {
+        @content;
+    }
+}
+
+@mixin cq-max($size) {
+    @container (max-width: #{map.get($container-sizes, $size)}) {
+        @content;
+    }
+}

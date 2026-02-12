@@ -1,0 +1,119 @@
+---
+title: Themes
+icon: fa-palette
+done: 35
+loc: 09/misc/themes
+published: false
+date: '2024-11-06'
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+
+## Colors
+
+In this example (Krible default runner design), the designer has defined the following text and background colors:
+
+```scss
+    text: #1b1212           // dark gray
+    background: #ffffff     // white
+    contrast: #8ffdd4       // light green
+    main-10: #e6eced;       // (10%)
+    main-20: #ccd9dc;       // (20%)
+    main-80: #346672;       // (80%)
+    main-100: #01404F;      // (100%)
+```
+
+in our system this is two colors (i) the contrast color and (ii) a range of shades 
+from the background, through main, ending at the text color..
+
+## Radix color scheme
+The radix color scheme has 12 shades of a color, divided into 5 groups eg. the Radix red color scheme:
+
+<ManualColorScale show={true} colors={[
+    "var(--red-1)",
+    "var(--red-2)",
+    "var(--red-3)",
+    "var(--red-4)",
+    "var(--red-5)",
+    "var(--red-6)",
+    "var(--red-7)",
+    "var(--red-8)",
+    "var(--red-9)",
+    "var(--red-10)",
+    "var(--red-11)",
+    "var(--red-12)",
+]} />
+
+## Mapping design colors to radix colors
+
+### No shades
+If the designer only gives you a couple of colors, and no shading, then you can use 
+the [radix color scheme generator](https://www.radix-ui.com/colors/custom) to create
+everything. 
+
+This will give you the main color as color "9".
+
+
+
+### Got shades
+If the designer has defined several shades for the main color, then we'll plug
+those colors into their appropiate place, and generate the rest.
+
+eg. background, main-10, main-20, main-80, main-100, text; maps to (you'll need to 
+read the design document and the color usages to determine where the colors belong):
+
+<ManualColorScale 
+    names={["background", "main-10", "main-20", "", "main-80", "", "", "", "main-100", "", "", "text"]} 
+    colors={[
+        "#ffffff",
+        "#e6eced",
+        "#ccd9dc",
+        "#ffffff",
+        "#346672",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#01404f",
+        "#ffffff",
+        "#ffffff",
+        "#1b1212",
+    ]} />
+
+then we'll figure out the missing colors using e.g.
+
+- [middle color finder](https://www.dannybrien.com/middle/)
+- [ColorKit](https://colorkit.io/)
+
+we'll need them for hover-states etc.
+
+<ManualColorScale 
+    text_switch={4}
+    names={["background", "main-10", "main-20", "", "main-80", "", "", "", "main-100", "", "", "text"]} 
+    colors={[
+        "#ffffff",
+        "#e6eced",
+        "#ccd9dc",
+        "#7f9fa6",
+        "#346672",
+        "#255b68",
+        "#195260",
+        "#195260",
+        "#01404f",
+        "#0a313b",
+        "#132227",
+        "#1b1212",
+    ]} />
+
+Add the colors to separate files in `src/scss/themes/radix-colors/_unique-color-name.scss`,
+and forward them in `src/scss/themes/radix-colors/_index.scss`
+
+Then create your theme definition in `src/scss/themes/themedefs/_<theme-name>.scss`
+setting all other relevant values.
+
+
+
+<script>
+    import ManualColorScale from '$lib/ManualColorScale.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+</script>

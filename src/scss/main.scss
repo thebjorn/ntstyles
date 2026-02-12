@@ -1,0 +1,60 @@
+@charset "UTF-8";
+
+// NOTE: The order of these imports is important.
+@use "layerdefs";
+
+// functions, mixins, sass variables
+@use "atoms";
+
+
+//   - theme defs
+//  - colors #defs
+//  - semantic colors #defs
+//  - data colors
+//  - text-level semantics (q, i, b, del, mark, abbr, h*n*, etc)
+//    - font-family, font-sizes, etc.
+@use "themes";
+
+
+//   - reset
+//  - font definitions
+//  - design-tokens #export?
+//    - all available sizes/paddings/margins/borders (shouldn't be used directly)
+//  - "openprops"
+@use "foundation";
+
+//   - grid system
+//  - grouping content (br, hr, figure, p, ol, ul, pre, blockquote)
+//  - document sections (aside, address, header, section, nav, footer, hgroup, etc.)
+//  - embedding content (img, area, map, embed, param, source, iframe, canvas, video)
+@use "layout";
+
+//   - buttons/cards/code
+//  - interactive elements (menu, command, summary, details)
+//  - context-menu
+//  - forms
+//  - table
+//  - list
+@use "widgets";
+
+//   - app, list, master-detail, ...?
+//  - header/footer
+@use "pagetypes";
+
+//   - browser fixes,
+//  - print, sr-only
+@use "utils";
+
+// prism/code/..
+@use "vendor";
+
+
+$radius: 1rem;
+$padding: 1rem;
+$margin: 1rem;
+
+:export {
+    radius: $radius;
+    padding: $padding;
+    margin: $margin;
+}

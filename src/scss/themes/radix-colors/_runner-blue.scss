@@ -1,0 +1,82 @@
+:root, .light, .light-theme {
+  --runner-blue-1: #ffffff;
+  --on-runner-blue-1: #1b1212;
+  --runner-blue-2: #f1fafe;
+  --on-runner-blue-2: #1b1212;
+  --runner-blue-3: #dcf7ff;
+  --on-runner-blue-3: #1b1212;
+  --runner-blue-4: #c7f1ff;
+  --on-runner-blue-4: #1b1212;
+  --runner-blue-5: #b2e8fa;
+  --on-runner-blue-5: #1b1212;
+  --runner-blue-6: #99ddf3;
+  --on-runner-blue-6: #1b1212;
+  --runner-blue-7: #76cee9;
+  --on-runner-blue-7: #1b1212;
+  --runner-blue-8: #5cb5cf;
+  --on-runner-blue-8: #1b1212;
+  --runner-blue-9: #01404f;
+  --on-runner-blue-9: white;
+  --runner-blue-10: #1b5262;
+  --on-runner-blue-10: white;
+  --runner-blue-11: #147a93;
+  --on-runner-blue-11: white;
+  --runner-blue-12: #003e4d;
+  --on-runner-blue-12: white;
+
+  --runner-blue-a1: #00aaff06;
+  --runner-blue-a2: #00a4ed0e;
+  --runner-blue-a3: #00c5ff23;
+  --runner-blue-a4: #00c0ff38;
+  --runner-blue-a5: #00b3ef4d;
+  --runner-blue-a6: #00aae166;
+  --runner-blue-a7: #00a4d689;
+  --runner-blue-a8: #008cb4a3;
+  --runner-blue-a9: #003f4efe;
+  --runner-blue-a10: #003e4fe4;
+  --runner-blue-a11: #006f8aeb;
+  --runner-blue-a12: #003e4d;
+
+  --runner-blue-contrast: #fff;
+  --runner-blue-surface: #eef9fecc;
+  --runner-blue-indicator: #01404f;
+  --runner-blue-track: #01404f;
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    :root, .light, .light-theme {
+      --runner-blue-1: oklch(99.2% 0.0048 219.9);
+
+      --runner-blue-2: oklch(98% 0.0107 219.9);
+      --runner-blue-3: oklch(95.9% 0.0302 219.9);
+      --runner-blue-4: oklch(93.3% 0.0466 219.9);
+      --runner-blue-5: oklch(90% 0.0609 219.9);
+      --runner-blue-6: oklch(86% 0.0748 219.9);
+      --runner-blue-7: oklch(80.5% 0.0926 219.9);
+      --runner-blue-8: oklch(72.7% 0.0931 219.9);
+      --runner-blue-9: oklch(34.4% 0.062 219.9);
+      --runner-blue-10: oklch(41.1% 0.062 219.9);
+      --runner-blue-11: oklch(53.7% 0.0931 219.9);
+      --runner-blue-12: oklch(33.6% 0.062 219.9);
+
+      --runner-blue-a1: color(display-p3 0.0196 0.6078 1 / 0.02);
+      --runner-blue-a2: color(display-p3 0.0235 0.5922 0.8392 / 0.048);
+      --runner-blue-a3: color(display-p3 0.0039 0.702 0.9686 / 0.118);
+      --runner-blue-a4: color(display-p3 0.0078 0.6902 0.9608 / 0.189);
+      --runner-blue-a5: color(display-p3 0.0039 0.6235 0.8941 / 0.259);
+      --runner-blue-a6: color(display-p3 0.0039 0.5882 0.8275 / 0.342);
+      --runner-blue-a7: color(display-p3 0.0039 0.5608 0.7882 / 0.455);
+      --runner-blue-a8: color(display-p3 0 0.4588 0.6353 / 0.55);
+      --runner-blue-a9: color(display-p3 0 0.1686 0.2314 / 0.906);
+      --runner-blue-a10: color(display-p3 0 0.1804 0.251 / 0.832);
+      --runner-blue-a11: color(display-p3 0 0.3176 0.4392 / 0.777);
+      --runner-blue-a12: color(display-p3 0 0.1647 0.2235 / 0.91);
+
+      --runner-blue-contrast: #fff;
+      --runner-blue-surface: color(display-p3 0.9412 0.9765 0.9922 / 0.8);
+      --runner-blue-indicator: oklch(34.4% 0.062 219.9);
+      --runner-blue-track: oklch(34.4% 0.062 219.9);
+    }
+  }
+}

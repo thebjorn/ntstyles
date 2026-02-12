@@ -1,0 +1,112 @@
+---
+title: Visual Tests
+icon: fa-distribute-spacing-vertical
+done: 35
+loc: 09/misc/visual-tests
+published: false
+date: '2025-04-13'
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date}
+    src={["utils/_visual-tests.scss"]}
+/>
+
+These tests can come in handy when creating or customizing a new theme.
+
+## Alignment
+
+<div class="xy-grid">
+    <div></div>
+    <div>
+
+        <form class="top-form w-full">
+            <label class=" text-center" for="line-position">
+                <span class="lh-1">Zoom <small>({zoomval})</small></span>
+            </label>
+            <input id="line-position" class=" w-full"
+                bind:value={zoomval} 
+                type="range" 
+                min="0.5" 
+                max="3"
+                step="0.1">
+        </form>
+
+    </div>
+    <div class="form-wrapper" style="display:grid;place-content: center;">
+        <form class="left-form">
+            <label class="" for="line-position" style="xrotate: 270deg;width: 500px;text-align: center;">
+                <span class="lh-1">Line Position <small>({line_position}%)</small></span>
+            </label>
+            <input id="line-position" class=""
+                style="rotate: 180deg;min-width: 500px;"
+                bind:value={line_position} 
+                type="range" 
+                min="0" 
+                max="100"
+                step="1">
+        </form>
+    </div>
+
+    <div class="p4 space-y-4" style="min-height: 500px;overflow: hidden;">
+
+        <div class="alignment">
+            <label>
+                <input type="checkbox" class="toggle">
+                <span class="toggle-label">Toggle xeX</span>
+            </label>
+            <label>
+                <input type="checkbox">
+                <span class="toggle-label">Checkbox xeX</span>
+            </label>
+            <label>
+                <input type="radio">
+                <span class="toggle-label">Radio xeX</span>
+            </label>
+        </div>
+
+        <div class="alignment" >
+            <textarea class="textarea">textarea</textarea>
+            <input type="text" placeholder="input">
+            <select>
+                <option>option</option>
+            </select>
+            <button class="btn primary">button</button>
+        </div>
+    </div>
+</div>
+
+
+<style>
+    .xy-grid {
+        display: grid;
+        grid-template-columns: 60px 1fr;
+        grid-template-rows: auto 1fr;
+    }
+    .left-form {
+        rotate: 270deg;
+        display: flex;
+        flex-direction: column;
+        align-content: center;
+        justify-content: center;
+    }
+    small {
+        color: var(--shy, #999);
+    }
+</style>
+<script>
+    import DocsHeader from '$lib/DocsHeader.svelte'
+    import Src from '$lib/Src.svelte'
+    import DocumentationStatus from '$lib/DocumentationStatus.svelte'
+    import ManualColorScale from '$lib/ManualColorScale.svelte'
+
+    let line_position = $state(50)
+    $effect(() => {
+        // change the --line-position variable
+        document.documentElement.style.setProperty('--line-pos', `${line_position}%`)
+    })
+    let zoomval = $state(1.5)
+    $effect(() => {
+        // change the --zoom variable
+        document.documentElement.style.setProperty('--zoom', `${zoomval}`)
+    })
+</script>

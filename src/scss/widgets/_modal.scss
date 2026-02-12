@@ -1,0 +1,40 @@
+@use "../atoms/mixins" as *;
+
+@layer yoda-components {
+    .modal {
+        --modal-maxwidth: 800px;
+        --modal-backdrop-background: rgba(0, 0, 0, 0.3);
+        --modal-open-animation: var(--animation-zoom);
+
+        border: none;
+        background-color: transparent;
+        max-width: var(--modal-maxwidth);
+
+        &::backdrop {
+            background: var(--modal-backdrop-background)
+        }
+    }
+
+    .modal-content {
+        position: relative;
+        background-color: var(--surface-1);
+
+        @include mq-max(lg) {
+            margin: var(--m5);
+        }
+
+        @include mq-max(md) {
+            margin: var(--m3);
+        }
+    }
+
+    .close-modal {
+        position: absolute;
+        top: 0;
+        right: 0;
+        cursor: pointer;
+        padding: var(--p3)
+    }
+
+    
+}

@@ -1,0 +1,118 @@
+@use "sass:map";
+@use "sass:color";
+@use "sass:math";
+@use "make-theme" as *;
+@use "../../../scss/atoms/fonts" as *;
+
+
+// specify colors for light version of theme
+$red-theme: (
+    "colors": (
+        "theme-color": "red",
+        "neutral-color": "mauve",
+
+        "primary-color": "crimson",
+        "secondary-color": "orange",
+        "tertiary-color": "sage",
+
+        "semantic-colors": (
+            "success": "green",
+            "warning": "yellow",
+            "error": "red",
+            "info": "blue",
+            "neutral": "gray",
+            "negative": "plum",
+            "positive": "mint",
+            "default": "gray",
+        ),
+
+        "context-colors": (
+            "active": "crimson",
+            "selected": "rose",
+        ),
+
+        "background": "red-2",
+
+        "text": "gray-12",
+        "heading": "crimson-11",
+        "hover": "crimson-1",
+
+        // color for checkboxes, radio buttons, etc.
+        "accent": "crimson-9",
+
+        "selected-background": "tertiary",
+        "flash": "crimson-6",
+
+        "selected-border": "green-9",
+        "selected-accent": "cyan-6",
+        "selected-text": "text-color",
+
+        "text-shy": "gray-10",
+        "text-inverse": "gray-1",
+    ),
+
+    "layout": (
+        "space": (
+            "xs": var(--p1),
+            "sm": var(--p2),
+            "md": var(--p3),
+            "lg": var(--p4),
+        ),
+    ),
+
+    "containers": (
+        "a": ("crimson", 5),
+        "b": ("sand", 5),
+        "d": ("grass", 5),
+    ),
+
+    
+    "border": (
+        "color": "crimson-8",
+        "width": 1px,
+        "radius": 6px,
+    ),
+
+    "fonts": (
+        "text": (
+            "name": "sans",
+            "base": $font-base-size,
+            "scale": $typographic-scale-minor-third,
+        ),
+        "headings": (
+            "name": "sans",
+            "variant": "normal",
+            "weight": "semibold",
+            "base": $font-base-size,
+            "scale": $typographic-scale-minor-third,            
+        ),
+    ),
+);
+
+
+[data-theme="red"] {
+
+    @include make-theme($red-theme);
+
+    // @include define-theme($red-theme);
+
+    // @include theme-color-scale($red-theme);
+    // @include theme-accent-color-scale($red-theme);
+    // @include theme-neutral-scale($red-theme);
+    // @include theme-semantic-colors($red-theme);
+    // @include theme-selected-colors($red-theme);
+
+    // @include theme-fonts-headings($red-theme);
+    // --border-color: var(--neutral-border);
+
+    // --font-family-heading: #{map.get($axiforma-fontdef, 'normal', 'semibold')};
+
+    // --font-family-h1: #{map.get($default-mono-fontdef, 'normal', 'semibold')};
+    // --font-family-h2: #{map.get($default-serif-fontdef, 'normal', 'semibold')};
+    // --font-family-h2: #{map.get($axiforma-fontdef, 'normal', 'semibold')};
+    // --font-family-h3: #{map.get($axiforma-fontdef, 'normal', 'semibold')};
+    // --font-family-h4: #{map.get($axiforma-fontdef, 'normal', 'semibold')};
+    // --font-family-h5: #{map.get($axiforma-fontdef, 'normal', 'semibold')};
+    // --font-family-h6: #{map.get($axiforma-fontdef, 'normal', 'semibold')};
+
+}

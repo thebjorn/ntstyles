@@ -1,0 +1,145 @@
+---
+title: Theme colors
+icon: fa-palette
+done: 0
+loc: 02/colors/theme-colors
+published: true
+date: '2024-11-04'
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+<Src src="themes/themedefs" />
+
+
+
+
+### light blue
+<div class="grid grid-4-auto grid-ytop grid-xstart g3">
+    <ColorSquare color="#edf0fe" name="20%" bordered annotation="blue 3" text="black" />
+    <ColorSquare color="#dbe2fd" name="40%" bordered annotation="blue 4" text="black" />
+    <ColorSquare color="#c9d3fd" name="60%" bordered annotation="blue 6" text="black" />
+    <ColorSquare color="#a5b6fb" name="100%" annotation="blue 7" text="black"/>
+</div>
+
+### light blue (radix)
+<div class="grid grid-4-auto grid-ytop grid-xstart g3">
+    <ColorSquare color="var(--kblue-3)" name="20%" bordered annotation="blue 3" text="black" />
+    <ColorSquare color="var(--kblue-4)" name="40%" bordered annotation="blue 4" text="black" />
+    <ColorSquare color="var(--kblue-6)" name="60%" bordered annotation="blue 6" text="black" />
+    <ColorSquare color="var(--kblue-7)" name="100%" annotation="blue 7" text="black"/>
+</div>
+
+<ColorScale color="tertiary" />
+<ColorScale color="blue" />
+<ColorScale color="indigo" />
+<ColorScale color="iris" />
+
+## Krible
+
+<div class="flex flex-ytop">
+    <ColorSquare color="#1e7641" name="success" />
+    <ColorSquare color="#ad0028" name="error" />
+    <ColorSquare color="#bb5100" name="warning" />
+    <ColorSquare color="#ffc219" name="info" />
+</div>
+
+<div class="flex flex-ytop">
+    <ColorSquare color="var(--kgreen-9)" name="success" />
+    <ColorSquare color="var(--kred-9)" name="error" />
+    <ColorSquare color="var(--korange-9)" name="warning" />
+    <ColorSquare color="var(--kyellow-9)" name="info" />
+</div>
+
+<div class="flex flex-ytop">
+    <ColorSquare color="#000025" name="text" />
+    <ColorSquare color="#fafaff" name="background" bordered />
+    <ColorSquare color="#e8e8fe" name="panel" bordered />
+</div>
+
+### primary
+
+<div class="flex flex-ytop">
+    <ColorSquare color="#430ca4" name="primary A" />
+    <ColorSquare color="#67126c" name="primary B" />
+    <Gradient name="primary" start="#430ca4" end="#67126c" />
+</div>
+
+### secondary
+
+<div class="flex flex-ytop">
+    <ColorSquare color="#d7c2fc" name="secondary A" />
+    <ColorSquare color="#c9d3fd" name="secondary B" bordered />
+    <Gradient name="secondary" start="#d7c2fc" end="#c9d3fd" />
+</div>
+
+### dark purple
+<div class="flex flex-ytop">
+    <ColorSquare color="#d8cdec" name="20%" bordered annotation="kviolet 5?" text="black" />
+    <ColorSquare color="#9e82cf" name="50%" bordered annotation="??" />
+    <ColorSquare color="#6537b5" name="80%" bordered annotation="kviolet 10" />
+    <ColorSquare color="#430ca4" name="100%" annotation="kviolet 9" />
+</div>
+
+### dark purple (radix)
+<div class="flex flex-ytop">
+    <ColorSquare color="#d8cdec" name="20%" bordered annotation="kviolet 5?" text="black" />
+    <ColorSquare color="#9e82cf" name="50%" bordered annotation="??" />
+    <ColorSquare color="#6537b5" name="80%" bordered annotation="kviolet 10" />
+    <ColorSquare color="#430ca4" name="100%" annotation="kviolet 9" />
+</div>
+
+## Theme colors
+
+<h3 class="accent-name">Accent</h3>
+<ColorScale color="accent" />
+
+<h3 class="neutral-name">Neutral</h3>
+<ColorScale color="neutral" />
+
+<h3 class="primary-name">Primary</h3>
+<ColorScale color="primary" />
+
+<h3 class="secondary-name">Secondary</h3>
+<ColorScale color="secondary" />
+
+
+<h3 class="tertiary-name">Tertiary</h3>
+
+<ColorScale color="tertiary" />
+
+### light blue
+<div>
+    <ColorSquare color="#edf0fe" name="20%" bordered />
+    <ColorSquare color="#dbe2fd" name="40%" bordered />
+    <ColorSquare color="#c9d3fd" name="60%" bordered />
+    <ColorSquare color="#a5b6fb" name="100%" annotation="blue 7"/>
+</div>
+
+### Semantic colors
+
+<Swatch color="success" />
+<Swatch color="warning" />
+<Swatch color="danger" />
+<Swatch color="info" />
+&nbsp;
+<Swatch color="neutral" />
+<Swatch color="negative" />
+<Swatch color="positive" />
+<Swatch color="default" />
+
+
+<Note type="todo" msg="Define standard elevation values" />
+
+<div class="spacer-12"></div>
+
+<script>
+    import Src from '$lib/Src.svelte'
+    import ColorScale from '$lib/ColorScale.svelte'
+    import ColorSample from '$lib/ColorSample.svelte'
+    import Swatch from '$lib/Swatch.svelte'
+    import Note from '$lib/Note.svelte'
+    import ColorSquare from '$lib/ColorSquare.svelte'
+    import Gradient from '$lib/Gradient.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+</script>

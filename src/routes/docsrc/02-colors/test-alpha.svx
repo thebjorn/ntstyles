@@ -1,0 +1,185 @@
+---
+title: Test alpha
+icon: fa-palette
+done: 65
+loc: 05/colors/test-alpha
+published: true
+date: '2024-10-23'
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+## linear color scale
+
+<div class="flex g3">
+    {#each [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as num}
+        <div class="box bordered p4" style="background-color: var(--linearb-{num});">
+            {num}
+        </div>
+    {/each}
+    
+</div>
+
+
+## blue % color-mix blue-12..blue-1
+
+<ColorMix color="var(--blue-9)" at={9} steps={12} light="var(--blue-1)" dark="var(--blue-12)" />
+xxx
+<ColorMix color="var(--blue-9)" at={10} steps={19} fn='linear' light="var(--blue-3)" dark="var(--blue-12)" />
+
+<ColorMix color="var(--blue-9)" at={7} steps={15} fn='linear' light="var(--blue-3)" dark="var(--blue-12)" />
+
+<div class="boxen flex g3"  style="--color: var(--blue-9); --light: var(--blue-1); --dark: var(--blue-12);">
+
+    {#each [0, 66, 90] as alpha}
+        <div class="alpha-dark box bordered p4" style="--alpha: {alpha}%; --dark: var(--blue-12); color: white;">
+            {(100 + alpha).toFixed(0)}
+        </div>
+    {/each}
+
+    <div class="box bordered p4" style="color: white;">
+        {(100).toString().padStart(3, '0')}
+    </div>
+
+    {#each [63, 45, 32, 22, 15, 10, 3, 0] as alpha}
+        <div class="alpha box bordered p4" style="--alpha: {alpha}%; color: {alpha > 70 ? 'white' : 'black'}">
+            {alpha.toString().padStart(3, '0')}
+        </div>
+    {/each}
+
+
+</div>
+
+<!-- ### white -->
+
+<!-- <div class="boxen flex "  style="--color: var(--blue-9); --light: var(--blue-1); --dark: var(--blue-12);">
+
+    {#each [0, 66, 90] as alpha}
+        <div class="alpha-dark box bordered p4" style="--alpha: {alpha}%; color: white;">
+            {(100 + alpha).toFixed(0)}
+        </div>
+    {/each}
+
+    <div class="box bordered p4" style="color: white;">
+        {(100).toString().padStart(3, '0')}
+    </div>
+
+
+    {#each [75, 60, 45, 30, 20, 14, 4, 3] as alpha}
+        <div class="alpha-white box bordered p4" style="--alpha: {alpha}%; color: {alpha > 70 ? 'white' : 'black'}">
+            {alpha.toString().padStart(3, '0')}
+        </div>
+    {/each}
+</div> -->
+
+### vs radix blue
+
+<div class="boxen flex g3 "  style="--color: var(--blue-9);">
+
+    {#each [12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1] as num}
+        <div class="box bordered p4" style="--color: var(--blue-{num}); color: {num > 8 ? 'white' : 'black'}">
+            {num.toString().padStart(3, '0')}
+        </div>
+    {/each}
+
+</div>
+
+## Mixing with transparent
+This causes problems on differently colored backgrounds.
+
+<div class="boxen flex g3" style="--color: var(--blue-9);">
+    {#each [0, 66, 90] as alpha}
+        <div class="alpha-dark box bordered p4" style="--alpha: {alpha}%; --dark: var(--blue-12); color: white;">
+            {(100 + alpha).toFixed(0)}
+        </div>
+    {/each}
+
+    <div class="box bordered p4" style="color: white;">
+        {(100).toString().padStart(3, '0')}
+    </div>
+
+    {#each [90, 80, 70, 60, 50, 40, 30, 20] as alpha}
+        <div class="alpha box transparent bordered p4" style="--alpha: {alpha}%; color: {alpha > 70 ? 'white' : 'black'}">
+            {alpha.toString().padStart(3, '0')}
+        </div>
+    {/each}
+</div>
+
+
+
+### html
+```html
+<div class="boxen flex g3 m4"  style="--color: var(--blue-9);">
+    <div class="box bordered p4">
+        Hello world
+    </div>
+
+    {#each [90, 80, 70, 60, 50, 40, 30, 20, 10, 5] as alpha}
+        <div class="alpha box bordered p4" style="--alpha: {alpha}%">
+            Hello alpha
+        </div>
+    {/each}
+</div>
+```
+
+### css
+```css
+    .box {
+        --size: 200px;
+        width: var(--size);
+        height: var(--size);
+        background-color: var(--color);
+    }
+
+    .alpha {
+        background-color: color-mix(in srgb, var(--color) var(--alpha), transparent);
+    }
+```
+
+
+<script>
+    import Note from '$lib/Note.svelte';
+    import Src from '$lib/Src.svelte';
+    import ColorMix from '$lib/ColorMix.svelte';
+    import DocsHeader from '$lib/DocsHeader.svelte';
+</script>
+
+
+
+<style lang="scss">
+    .boxen {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: var(--theme-space-md);
+        padding: var(--theme-space-md);
+        background-image: linear-gradient(to right, var(--red-9), var(--green-9));
+    }
+
+    .box {
+        --size: 65px;
+        width: var(--size);
+        height: var(--size);
+        background-color: var(--color);
+    }
+
+
+
+    // .alpha-white {
+    //     background-color: color-mix(in srgb, var(--color) var(--alpha), white);
+    // }
+
+    .alpha {
+        background-color: color-mix(in srgb, var(--color) var(--alpha), var(--light));
+    }
+
+    .alpha-dark {
+        background-color: color-mix(in srgb, var(--color) var(--alpha), var(--dark));
+    }   
+
+    .transparent {
+        background-color: color-mix(in srgb, var(--color) var(--alpha), transparent);
+    }
+</style>
+
+

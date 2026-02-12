@@ -1,0 +1,188 @@
+@use "sass:map";
+@use "sass:color";
+@use "sass:math";
+@use "make-theme" as *;
+@use "../../../scss/atoms/fonts" as *;
+
+
+// specify colors for light version of theme
+$pony2-theme: (
+    "colors": (
+        "theme-color": "pink",
+        "neutral-color": "gray",
+
+        "primary-color": "pink",
+        "secondary-color": "orange",
+        "tertiary-color": "crimson",
+
+        "semantic-colors": (
+            "success": "green",
+            "warning": "yellow",
+            "danger": "red",
+            "info": "blue",
+            "neutral": "gray",
+            "negative": "plum",
+            "positive": "mint",
+            "default": "gray",
+        ),
+
+        "context-colors": (
+            "active": "pink",
+            "selected": "pink",
+        ),
+
+        // color for checkboxes, radio buttons, etc.
+        "accent": "pink-9",
+        
+        "background": "pink-6",
+        "text": "gray-12",
+        "heading": "pink-12",
+        "hover": "pink-1",
+
+        "flash": "pink-6",
+
+        "text-shy": "gray-10",
+        "text-inverse": "gray-1",
+
+    ),
+    "fonts": (
+        "text": (
+            "name": "sans",
+            "base": $font-base-size,
+            "scale": $typographic-scale-minor-third,
+        ),
+        "headings": (
+            "name": "sans",
+            "base": $font-base-size,
+            "scale": $typographic-scale-minor-third,
+        ),
+    ),
+    "border": (
+        "color": "pink-9",
+        "width": 1px,
+        "radius": 12px,
+    ),
+
+    "layout": (
+        "space": (
+            "xs": var(--p1),        // --theme-space-xs  4px
+            "sm": var(--p2),        // --theme-space-sm  8px
+            "md": var(--p3),        // --theme-space-md  16px
+            "lg": var(--p4),        // --theme-space-lg  24px
+        ),
+        "button": (
+            "border": (
+                "radius": "var(--radius-round)",
+            ),
+            "padding": (
+                "xs": [2em, 0.25em],
+                "sm": [3em, 0.375em],
+                "md": [1em, 0.5em],
+                "lg": [1.25em, 0.75em],
+                "xl": [1em, 1em],
+            ),
+        ),
+    ),
+
+    // "containers": (
+    //     "a": ("pink", 8),
+    //     "b": ("orange", 4),
+    //     "c": ("crimson", 4),
+    //     "d": ("cyan", 7),
+    // ),
+
+    // "colors": (
+    //     "background": "pink-6",
+    //     "text": "gray-12",
+    //     "text-shy": "gray-10",
+    //     "text-inverse": "gray-1",
+    //     "heading": "pink-11",
+    //     "hover": "pink-1",
+    //     "border": "pink-9",
+    //     "accent": "pink-9",
+    //     "selected-color-text": "on-tertiary",
+    //     "selected-background": "tertiary",
+    //     "selected-border": "green-9",
+    //     "selected-accent": "cyan-6",
+    //     "selected-text": "text-color",
+    // ),
+);
+
+
+[data-theme="pony2"] {
+
+    @include make-theme($pony2-theme);
+
+    --theme-btn-border-radius: var(--radius-round);
+
+    // $primary-color: map.get($pony2-theme, "primary-color");
+    // $secondary-color: map.get($pony2-theme, "secondary-color");
+    // $tertiary-color: map.get($pony2-theme, "tertiary-color");
+
+    // @include defcolor-range("primary", y-color-minus($primary-color, 4), 5);
+    // @include defcolor-range("secondary", y-color-minus($secondary-color, 4), 5);
+    // @include defcolor-range("tertiary", y-color-minus($tertiary-color, 4), 5);
+
+    // @include defcolor-range("surface", y-color("pink", 2), 6);
+
+    // @include defcontainers($pony2-theme);
+
+    // --background-color:          var(--pink-6);
+    // --text-color:                var(--gray-12);
+    // --text-color-shy:            var(--gray-10); /* a bit less harsh */
+    // --text-color-shy2:            var(--gray-12); /* a bit less harsh */
+    // --heading-color:             var(--pink-11);
+
+    // --hover-color:               var(--pink-a3);
+    // --on-hover-color:            var(--on-pink-a3);
+
+    // --stripe-color:              var(--pink-3);
+    // --on-stripe-color:           var(--on-pink-3);
+
+    // --border-color:              var(--pink-9);
+    // --border-width:              1px;
+    // --border-radius:             12px;
+
+    // --accent-color:              var(--pink-9);
+    // --accent-color-hover:        var(--pink-9);
+
+    // --selected-color-text:       var(--on-tertiary);
+    // --selected-background-color: var(--tertiary);
+
+    // --selected-border-color:     var(--green-9);
+    // --selected-accent-color:     var(--cyan-6);
+    // --selected-text-color:       var(--text-color);
+
+    // --outline-xcolor:             var(--gray-5);
+
+    // // ---- setting actual values for the theme ----
+
+    // background-color: var(--background-color);
+    // color:            var(--text-color);
+    // accent-color: var(--accent-color);
+
+    // h1, h2, h3, h4, h5, h6 {
+    //     color: var(--heading-color);
+    // }
+
+    // ::placeholder {
+    //     color: var(--pink-8);
+    // }
+
+    // mark {
+    //     background-color: var(--selected-background-color);
+    //     color: var(--selected-color-text)
+    // }
+
+    // &.dark {
+    //     .hljs-tag, .hljs-name {
+    //         color: #998aff;
+    //     }
+    //     .hljs-attr {
+    //         color: #8a79ff;
+    //     }
+    //     .hljs-title { color: #ff4747; }
+    //     .hljs-string { color: #b5b4b4; }
+    // }
+
+}

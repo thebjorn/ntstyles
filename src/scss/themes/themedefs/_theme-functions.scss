@@ -1,0 +1,525 @@
+// @use 'sass:math';
+// @use 'sass:map';
+// @use 'sass:list';
+// @use 'sass:string';
+
+// @use "../../atoms" as *;
+
+
+// $defined-colors: (
+//     "amber",
+//     "blue",
+//     "bronze",
+//     "brown",
+//     "crimson",
+//     "cyan",
+//     "gold",
+//     "grass",
+//     "green",
+//     "indigo",
+//     "iris",
+//     "jade",
+//     "lime",
+//     "mint",
+//     "orange",
+//     "pink",
+//     "purple",
+//     "red",
+//     "ruby",
+//     "sage",
+//     "sky",
+//     "teal",
+//     "tomato",
+//     "violet",
+//     "yellow",
+
+//     "plum",
+//     "mauve",
+//     "slate",
+//     "sand",
+// );
+
+
+
+
+
+// /**
+//  * Mixin to define custom CSS variables for background color and its
+//  * corresponding text color.
+//  *
+//  * This mixin creates two CSS variables:
+//  *
+//  *   - `--foo`One for the background color, using the provided variable name.
+//  *   - `--on-foo` for the text color to be used on the background color, using a variation of the provided names.
+//  *
+//  * @param {String} $name - The base name of the CSS variable to define.
+//  * @param {String} $color - The base name of the color to use as the value of the variable.
+//  *
+//  * @example scss
+//  * .example {
+//  *     @include defcolor-name("my-background", "blue");
+//  *     background-color: var(--my-background);
+//  *     color: var(--on-my-background);
+//  * }
+//  */
+// @mixin defcolor-name($name, $color) {
+//     --#{$name}: var(--#{$color});
+//     --on-#{$name}: var(--on-#{$color});
+// }
+
+
+// @mixin defcolor-range($name, $start, $count, $step: 1) {
+//     //@debug "defcolor-range: #{$name} $start #{$count} #{$step}";
+//     $color: y-color-name($start);
+//     $cnum: y-color-num($start);
+//     $direction: 1;
+//     @if $step < 0 {
+//         $direction: -1;
+//     }
+//     $middle: $cnum + $direction * (math.floor(math.div($count + 1.5, 2)) - 1);
+
+//     @include defcolor-name(
+//         $name: $name,
+//         $color: #{$color}-#{$middle});
+
+//     $cur: $cnum;
+//     @for $i from 1 through $count {
+//         $cur: $cnum + $step * ($i - 1);
+//         @if $cur < 0 {
+//             @error "define-color-range: color index (#{$cur}) out of range (negative)";
+//         }
+//         @if $cur > 12 {
+//             @error "define-color-range: color index (#{$cur}) out of range (too large)";
+//         }
+//         @include defcolor-name(
+//             $name: #{$name}-#{$i},
+//             $color: #{$color}-#{$cur});
+//     }
+// }
+
+
+// @function y-color-name($color) {
+//     @if list.length($color) < 2 {
+//         @error "y-color-num: #{$color} is not a color tuple";
+//     }
+//     @return list.nth($color, 1);
+// }
+
+// @function y-color-num($color) {
+//     @if list.length($color) < 2 {
+//         @error "y-color-num: $color is not a color tuple";
+//     }
+//     @return list.nth($color, 2);
+// }
+
+// @function y-color($name, $num) {
+//     @return ($name, $num);
+// }
+
+// @function y-color-minus($color, $num) {
+//     $cnum: y-color-num($color);
+//     $cnum: $cnum - $num;
+//     @if $cnum < 0 {
+//         @error "y-color-minus(#{$color}, #{$num}): (#{$num}) out of range (negative)";
+//     }
+//     $res: y-color(y-color-name($color), $cnum);
+//     //@debug "y-color-minus: #{$color} #{$num} => $res";
+//     @return $res;
+// }
+
+// @function radix-color-minus($color, $num) {
+//     $color: radix2color($color);
+//     $cnum: y-color-num($color);
+//     $cnum: $cnum - $num;
+//     @if $cnum < 0 {
+//         @error "y-color-minus(#{$color}, #{$num}): (#{$num}) out of range (negative)";
+//     }
+//     $res: color2radix(y-color(y-color-name($color), $cnum));
+//     //@debug "y-color-minus: #{$color} #{$num} => $res";
+//     @return $res;
+// }
+
+// @function color2radix($color) {
+//     @return y-color-name($color) + "-" + y-color-num($color);
+//     //@return #{$color}-#{$num};
+// }
+
+
+// @function radix2color($radix) {
+//     $color-str-tuple: string.split($radix, "-");
+//     $color: list.nth($color-str-tuple, 1);
+//     $num: list.nth($color-str-tuple, 2);
+//     $colornums: (
+//         "0": 0,
+//         "1": 1,
+//         "2": 2,
+//         "3": 3,
+//         "4": 4,
+//         "5": 5,
+//         "6": 6,
+//         "7": 7,
+//         "8": 8,
+//         "9": 9,
+//         "10": 10,
+//         "11": 11,
+//         "12": 12,
+//     );
+//     @return y-color($color, map.get($colornums, $num));
+// }
+
+
+
+// //@mixin defcolor-alpha-range($name, $color, $count) {
+// //
+// //}
+
+
+// @mixin defcontainers($theme) {
+//     @each $container, $color in map.get($theme, "containers") {
+//         @include defcolor-range("container-#{$container}", $color, 5);
+//     }
+// }
+
+
+// /*
+// $red-theme: (
+//     "theme-color": "red",
+//     "accent-color": "crimson",
+
+//     "primary-color": ("crimson", 8),
+//     "secondary-color": ("orange", 5),
+//     "tertiary-color": ("sage", 5),
+
+//     "containers": (
+//         "a": ("crimson", 5),
+//         "b": ("sand", 5),
+//         "c": ("sky", 5),
+//         "d": ("grass", 5),
+//     ),
+
+//     "border": (
+//         "color": "crimson-8",
+//         "width": 1px,
+//         "radius": 6px,
+//     ),
+
+//     //"selected": (
+//     //    "background": "tertiary",
+//     //    "border": "green-9",
+//     //    "accent": "cyan-6",
+//     //    "text": "text-color",
+//     //),
+
+//     "colors": (
+//         "background": "red-2",
+
+//         "text": "gray-12",
+//         "heading": "crimson-11",
+//         "hover": "crimson-1",
+//         "accent": "crimson-9",
+
+//         "selected-background": "tertiary",
+//         "flash": "crimson-6",
+
+//         "selected-border": "green-9",
+//         "selected-accent": "cyan-6",
+//         "selected-text": "text-color",
+
+//         "text-shy": "gray-10",
+//         "text-inverse": "gray-1",
+
+
+//     ),
+// );
+
+//  */
+
+// @mixin theme-neutral-scale($theme) {
+//     $neutral-color: map.get($theme, "neutral-color");
+//     @for $i from 1 through 12 {
+//         --neutral-#{$i}: var(--#{$neutral-color}-#{$i});
+//         --on-neutral-#{$i}: var(--on-#{$neutral-color}-#{$i});
+//     }
+//     --neutral-base: var(--#{$neutral-color}-1);
+//     --on-neutral-base: var(--on-#{$neutral-color}-1);
+
+//     --neutral-bg-subtle: var(--#{$neutral-color}-2);
+//     --on-neutral-bg-subtle: var(--on-#{$neutral-color}-2);
+
+//     --neutral-bg: var(--#{$neutral-color}-3);
+//     --on-neutral-bg: var(--on-#{$neutral-color}-3);
+
+//     --neutral-bg-hover: var(--#{$neutral-color}-4);
+//     --on-neutral-bg-hover: var(--on-#{$neutral-color}-4);
+
+//     --neutral-bg-active: var(--#{$neutral-color}-5);
+//     --on-neutral-bg-active: var(--on-#{$neutral-color}-5);
+
+//     --neutral-line: var(--#{$neutral-color}-6);
+//     --on-neutral-line: var(--on-#{$neutral-color}-6);
+
+//     --neutral-border: var(--#{$neutral-color}-7);
+//     --on-neutral-border: var(--on-#{$neutral-color}-7);
+
+//     --neutral-border-hover: var(--#{$neutral-color}-8);
+//     --on-neutral-border-hover: var(--on-#{$neutral-color}-8);
+
+//     --neutral-solid: var(--#{$neutral-color}-9);
+//     --on-neutral-solid: var(--on-#{$neutral-color}-9);
+
+//     --neutral-solid-hover: var(--#{$neutral-color}-10);
+//     --on-neutral-solid-hover: var(--on-#{$neutral-color}-10);
+
+//     --neutral-text: var(--#{$neutral-color}-11);
+//     --on-neutral-text: var(--on-#{$neutral-color}-11);
+
+//     --neutral-text-contrast: var(--#{$neutral-color}-12);
+//     --on-neutral-text-contrast: var(--on-#{$neutral-color}-12);
+
+//     --neutral-surface: var(--#{$neutral-color}-a2);
+//     --on-neutral-surface: var(--#{$neutral-color}-a11);
+
+//     --neutral-border-color: var(--#{neutral-color}-a7);
+// }
+
+// @mixin theme-color-scale($theme) {
+//     $theme-color: map.get($theme, "theme-color");
+
+//     @for $i from 1 through 12 {
+//         --color-#{$i}: var(--#{$theme-color}-#{$i});
+//         --on-color-#{$i}: var(--on-#{$theme-color}-#{$i});
+//         --color-a#{$i}: var(--#{$theme-color}-a#{$i});
+//         --on-color-a#{$i}: var(--on-#{$theme-color}-a#{$i});
+//     }
+//     --base-color: var(--#{$theme-color}-1);
+//     --on-base-color: var(--on-#{$theme-color}-1);
+
+//     --accent-bg-subtle: var(--#{$theme-color}-2);
+//     --on-accent-bg-subtle: var(--on-#{$theme-color}-2);
+
+//     --accent-bg: var(--#{$theme-color}-3);
+//     --on-accent-bg: var(--on-#{$theme-color}-3);
+
+//     --accent-bg-hover: var(--#{$theme-color}-4);
+//     --on-accent-bg-hover: var(--on-#{$theme-color}-4);
+
+//     --accent-bg-active: var(--#{$theme-color}-5);
+//     --on-accent-bg-active: var(--on-#{$theme-color}-5);
+
+//     --accent-line: var(--#{$theme-color}-6);
+//     --on-accent-line: var(--on-#{$theme-color}-6);
+
+//     --accent-border: var(--#{$theme-color}-7);
+//     --on-accent-border: var(--on-#{$theme-color}-7);
+
+//     --accent-border-hover: var(--#{$theme-color}-8);
+//     --on-accent-border-hover: var(--on-#{$theme-color}-8);
+
+//     --accent-solid: var(--#{$theme-color}-9);
+//     --on-accent-solid: var(--on-#{$theme-color}-9);
+
+//     --accent-solid-hover: var(--#{$theme-color}-10);
+//     --on-accent-solid-hover: var(--on-#{$theme-color}-10);
+
+//     --accent-text: var(--#{$theme-color}-11);
+//     --on-accent-text: var(--on-#{$theme-color}-11);
+
+//     --accent-text-contrast: var(--#{$theme-color}-12);
+//     --on-accent-text-contrast: var(--on-#{$theme-color}-12);
+
+//     --accent-surface: var(--#{$theme-color}-a2);
+//     --on-accent-surface: var(--#{$theme-color}-a11);
+
+//     --accent-border-color: var(--#{$theme-color}-a7);
+
+// }
+
+// @mixin theme-semantic-colors($theme) {
+//     $semantic-colors: map.get($theme, "semantic-colors");
+//     @each $name, $color in $semantic-colors {
+//         --#{$name}-base: var(--#{$color}-1);
+//         --#{$name}-bg-subtle: var(--#{$color}-2);
+//         --on-#{$name}-bg-subtle: var(--on-#{$color}-2);
+//         --#{$name}-bg: var(--#{$color}-3);
+//         --on-#{$name}-bg: var(--on-#{$color}-3);
+//         --#{$name}-bg-hover: var(--#{$color}-4);
+//         --on-#{$name}-bg-hover: var(--on-#{$color}-4);
+//         --#{$name}-bg-active: var(--#{$color}-5);
+//         --on-#{$name}-bg-active: var(--on-#{$color}-5);
+//         --#{$name}-line: var(--#{$color}-6);
+//         --on-#{$name}-line: var(--on-#{$color}-6);
+//         --#{$name}-border: var(--#{$color}-7);
+//         --on-#{$name}-border: var(--on-#{$color}-7);
+//         --#{$name}-solid: var(--#{$color}-9);
+//         --on-#{$name}-solid: var(--on-#{$color}-9);
+//         --#{$name}-solid-hover: var(--#{$color}-10);
+//         --on-#{$name}-solid-hover: var(--on-#{$color}-10);
+//         --#{$name}-text: var(--#{$color}-11);
+//         --on-#{$name}-text: var(--on-#{$color}-11);
+//         --#{$name}-text-contrast: var(--#{$color}-12);
+//         --on-#{$name}-text-contrast: var(--on-#{$color}-12);
+//     }
+// }
+
+// @mixin theme-accent-color-scale($theme) {
+//     $accent-color: map.get($theme, "accent-color");
+//     @for $i from 1 through 12 {
+//         --accent-a#{$i}: var(--#{$accent-color}-#{$i});
+//         --focus-a#{$i}: var(--accent-a#{$i});
+//     }
+// }
+
+
+// @mixin theme-selected-colors($theme) {
+//     $selected-color: map.get($theme, "selected-color");
+
+//     --selected-base: var(--#{$selected-color}-a1);
+//     --selected-bg-subtle: var(--#{$selected-color}-a2);
+//     --selected-bg: var(--#{$selected-color}-a3);
+//     --selected-bg-hover: var(--#{$selected-color}-a4);
+//     --selected-bg-active: var(--#{$selected-color}-a5);
+//     --selected-line: var(--#{$selected-color}-a6);
+//     --selected-border: var(--#{$selected-color}-a7);
+//     --selected-border-hover: var(--#{$selected-color}-a8);
+//     --selected-solid: var(--#{$selected-color}-a9);
+//     --selected-solid-hover: var(--#{$selected-color}-a10);
+//     --selected-text: var(--#{$selected-color}-a12);
+//     --selected-text-contrast: var(--#{$selected-color}-a12);
+
+//     $hover-color: null;
+//     @if (map.has-key($theme, "hover-color")) {
+//         $hover-color: map.get($theme, "hover-color");
+//     } else {
+//         $hover-color: $selected-color;
+//     }
+//     --hover-base: var(--#{$hover-color}-1);
+//     --hover-bg-subtle: var(--#{$hover-color}-2);
+//     --hover-bg: var(--#{$hover-color}-3);
+//     --hover-bg-hover: var(--#{$hover-color}-4);
+//     --hover-bg-active: var(--#{$hover-color}-5);
+//     --hover-line: var(--#{$hover-color}-6);
+//     --hover-border: var(--#{$hover-color}-7);
+//     --hover-solid: var(--#{$hover-color}-9);
+//     --hover-solid-hover: var(--#{$hover-color}-10);
+//     --hover-text: var(--#{$hover-color}-11);
+//     --hover-text-contrast: var(--#{$hover-color}-12);
+// }
+
+
+// @mixin theme-fonts-headings($theme) {
+//     $headings: map.get($theme, "fonts", "headings");
+//     $name: map.get($headings, "name");
+//     $variant: map.get($headings, "variant");
+//     $weight: map.get($headings, "weight");
+
+//     @for $i from 1 through 6 {
+//         --font-family-h#{$i}: #{map.get($font-families, $name, $variant, $weight)};
+//     }
+
+//     @if (map.has-key($headings, "scale")) {
+//         $base: map.get($headings, "base");
+//         $scale: map.get($headings, "scale");
+//         @for $i from 1 through 6 {
+//             // @debug $i, $base, $scale, $base * math.pow($scale, (6 - $i));
+//             --font-size-h#{$i}: #{$base * math.pow($scale, (6 - $i))};
+//             --line-height-h#{$i}: 1.1;
+//         }
+//     }
+
+//     @if (map.has-key($headings, "size")) {
+//         $size: map.get($headings, "size");
+//         @each $header, $fsize in $size {
+//             $font-size: list.nth($fsize, 1);
+//             $line-height: list.nth($fsize, 2);
+//             --font-size-#{$header}: #{$font-size};
+//             --line-height-#{$header}: #{$line-height};
+//         }
+//     }
+// }
+
+
+// @mixin define-theme($theme) {
+//     $theme-color: map.get($theme, "theme-color");
+//     $primary-color: map.get($theme, "primary-color");
+//     $secondary-color: map.get($theme, "secondary-color");
+//     $tertiary-color: map.get($theme, "tertiary-color");
+
+//     @include defcolor-range("primary", y-color-minus($primary-color, 4), 5);
+//     @include defcolor-range("secondary", y-color-minus($secondary-color, 4), 5);
+//     @include defcolor-range("tertiary", y-color-minus($tertiary-color, 4), 5);
+
+//     @include defcolor-range("surface", y-color($theme-color, 1), 6);
+
+//     @each $container, $color in map.get($theme, "containers") {
+//         @include defcolor-range("container-#{$container}", y-color-minus($color, 4), 5);
+//     }
+
+//     --background-color: var(--#{map.get($theme, "colors", "background")});
+//     --text-color: var(--on-#{map.get($theme, "colors", "background")});
+
+//     --heading-color: var(--#{map.get($theme, "colors", "heading")});
+//     --hover-color: var(--#{map.get($theme, "colors", "hover")});
+
+//     $border-width: map.get($theme, "border", "width");
+//     $border-radius: map.get($theme, "border", "radius");
+
+//     --border-color: var(--#{map.get($theme, "border", "color")});
+//     --border-width: #{$border-width};
+//     --border-radius: #{$border-radius};
+
+//     $accent-color: map.get($theme, "colors", "accent");
+//     --accent-color: var(--#{$accent-color});
+
+//     --accent-color-hover: var(--#{radix-color-minus($accent-color, 1)});
+
+//     --selected-color: var(--#{map.get($theme, "colors", "selected-background")});
+//     --on-selected-color: var(--on-#{map.get($theme, "colors", "selected-background")});
+//     --flash: var(--#{map.get($theme, "colors", "flash")});
+//     --on-flash: var(--on-#{map.get($theme, "colors", "flash")});
+
+//     --selected-border-color: var(--green-9);
+//     --selected-accent-color: var(--cyan-6);
+
+//     --outline-xcolor: var(--gray-5);
+
+//     --text-color-shy: var(--gray-10);
+//     --text-color-inverse: var(--gray-12);
+
+//     // ---- setting actual values for the theme ----
+
+//     background-color: var(--background-color);
+//     color: var(--text-color);
+//     accent-color: var(--accent-color);
+
+//     @for $i from 1 through 12 {
+//         --accent-a#{$i}: var(--#{$theme-color}-a#{$i});
+//         --focus-a#{$i}: var(--accent-a#{$i});
+//     }
+
+//     //option {
+//     //    background-color: yellow;
+//     //    &:hover { background-color: orange; }
+//     //}
+//     //
+//     //option:active {
+//     //    background-color: black;
+//     //    color: white;
+//     //}
+//     //
+//     //option:checked {
+//     //    background-color: green; // var(--selected-color);
+//     //    color: white; // var(--on-selected-color);
+//     //}
+//     //
+//     //:focus option:checked {
+//     //    //background-color: selecteditem !important;
+//     //    background-color: red !important;
+//     //    color: selecteditemtext !important;
+//     //}
+
+
+//     h1, h2, h3, h4, h5, h6 {
+//         color: var(--heading-color);
+//     }
+
+// }

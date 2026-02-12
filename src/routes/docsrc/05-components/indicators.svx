@@ -1,0 +1,113 @@
+---
+title: indicator
+icon: fa-circle
+done: 15
+loc: 05/components/indicator
+published: false
+tags: [proof-of-concept]
+date: 2024-10-25
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+> Use the indicator component to show a number count, account status, or as a loading label positioned relative to the parent component coded with Tailwind CSS
+
+> The indicator component can be used as a small element positioned absolutely relative to another component such as a button or card and show a number count, account status (red for offline, green for online) and other useful information.
+
+> Check out the following examples for multiple sizes, colors, positionings, styles, and more all coded with Tailwind CSS and Flowbite.
+
+https://flowbite.com/docs/components/indicators/
+
+https://daisyui.com/components/status/
+
+
+## default indicator
+
+<CodeExample code={find_sample(raw_self, 'default-indicator')}>
+<div class="sample-code flex-row x-center y-center">
+    <div class="flex-row x-center y-center g2 bordered m1 p3 h-8">
+        <span class="indicator primary"></span>
+        <span class="indicator secondary"></span>
+        <span class="indicator success"></span>
+        <span class="indicator warning"></span>
+        <span class="indicator danger"></span>
+        <span class="indicator info"></span>
+        <span class="indicator light"></span>
+        <span class="indicator dark"></span>
+        <span class="indicator red"></span>
+    </div>
+</div>
+</CodeExample>
+
+## legend indicators
+
+## indicator count
+
+<CodeExample code={find_sample(raw_self, 'indicator-count')}>
+<div class="sample-code flex-row x-center y-center m4">
+    <button class="btn primary relative">
+        <i class="fa-solid fa-fw fa-envelope"></i>
+        Messages
+        <span class="indicator red count" aria-label="8 new messages">8</span>
+    </button>
+</div>
+</CodeExample>
+
+## status indicator
+
+
+## badge indicator
+
+## stepper indicator?
+
+## loading indicator?
+
+## spinner indicator?
+
+## indicator position
+
+<div class="spacer-12"></div>
+
+<script>
+    import Note from '$lib/Note.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+    import CodeExample from '$lib/CodeExample.svelte'
+    import raw_self from './indicators.svx?raw'
+    import { find_sample } from '$lib/find-sample.ts'
+</script>
+
+
+<style lang="scss">
+    .indicator {
+        --indicator-size: .75rem;
+        display: inline-block;
+        width: var(--indicator-size);
+        height: var(--indicator-size);
+        aspect-ratio: 1 / 1 !important;
+        border-radius: 50%;
+
+    }
+
+    .indicator.primary { background-color: var(--primary-9); }
+    .indicator.secondary { background-color: var(--secondary-9); }
+    .indicator.success { background-color: var(--success-9); }
+    .indicator.warning { background-color: var(--warning-9); }
+    .indicator.danger { background-color: var(--danger-9); }
+    .indicator.info { background-color: var(--info-9); }
+    .indicator.light { background-color: white; border: 1px solid var(--gray-6); }
+    .indicator.dark { background-color: black; border: 1px solid var(--gray-7); }
+    .indicator.red { background-color: var(--red-9); color: var(--on-red-9); }
+    .indicator.count {
+        --indicator-size: 1.5rem;   // 24px = 4 * 6
+        border: 2px solid white;
+        line-height: 16px;
+        font-size: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: -8px;
+        right: -8px;
+
+    }
+</style>

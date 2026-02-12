@@ -1,0 +1,71 @@
+// info: #f5be00
+
+.dark, .dark-theme {
+    --kyellow-1: #13110b;
+    --kyellow-2: #1c180f;
+    --kyellow-3: #2c2209;
+    --kyellow-4: #3b2a00;
+    --kyellow-5: #483400;
+    --kyellow-6: #554108;
+    --kyellow-7: #68531b;
+    --kyellow-8: #846a25;
+    --kyellow-9: #f5be00;
+    --kyellow-10: #eab400;
+    --kyellow-11: #ffcc30;
+    --kyellow-12: #fde8b6;
+  
+    --kyellow-a1: #bb110003;
+    --kyellow-a2: #fba6000c;
+    --kyellow-a3: #ffa7001d;
+    --kyellow-a4: #ff9f002d;
+    --kyellow-a5: #ffa9003b;
+    --kyellow-a6: #ffb90049;
+    --kyellow-a7: #fdc42c5e;
+    --kyellow-a8: #fdc83a7c;
+    --kyellow-a9: #fec500f5;
+    --kyellow-a10: #ffc400e9;
+    --kyellow-a11: #ffcc30;
+    --kyellow-a12: #ffeab7fd;
+  
+    --kyellow-contrast: #2a2009;
+    --kyellow-surface: #271f0e80;
+    --kyellow-indicator: #f5be00;
+    --kyellow-track: #f5be00;
+  }
+  
+  @supports (color: color(display-p3 1 1 1)) {
+    @media (color-gamut: p3) {
+      .dark, .dark-theme {
+        --kyellow-1: oklch(17.8% 0.012 87.47);
+        --kyellow-2: oklch(21.1% 0.0171 87.47);
+        --kyellow-3: oklch(25.7% 0.0416 87.47);
+        --kyellow-4: oklch(29.6% 0.068 87.47);
+        --kyellow-5: oklch(33.7% 0.0773 87.47);
+        --kyellow-6: oklch(38.7% 0.0747 87.47);
+        --kyellow-7: oklch(45.3% 0.0778 87.47);
+        --kyellow-8: oklch(53.6% 0.0918 87.47);
+        --kyellow-9: oklch(82.8% 0.1693 87.47);
+        --kyellow-10: oklch(79.6% 0.1693 87.47);
+        --kyellow-11: oklch(87.1% 0.1669 87.47);
+        --kyellow-12: oklch(93.5% 0.0681 87.47);
+  
+        --kyellow-a1: color(display-p3 0.9412 0.0667 0 / 0.009);
+        --kyellow-a2: color(display-p3 0.9804 0.7059 0 / 0.043);
+        --kyellow-a3: color(display-p3 0.9922 0.698 0 / 0.106);
+        --kyellow-a4: color(display-p3 1 0.6902 0 / 0.164);
+        --kyellow-a5: color(display-p3 1 0.7137 0 / 0.219);
+        --kyellow-a6: color(display-p3 1 0.7686 0.1255 / 0.274);
+        --kyellow-a7: color(display-p3 1 0.8118 0.2902 / 0.353);
+        --kyellow-a8: color(display-p3 1 0.8235 0.3373 / 0.467);
+        --kyellow-a9: color(display-p3 1 0.8118 0.2745 / 0.921);
+        --kyellow-a10: color(display-p3 1 0.8039 0.2627 / 0.879);
+        --kyellow-a11: color(display-p3 0.9961 0.8314 0.3373 / 0.967);
+        --kyellow-a12: color(display-p3 1 0.9373 0.7569 / 0.975);
+  
+        --kyellow-contrast: #2a2009;
+        --kyellow-surface: color(display-p3 0.1412 0.1176 0.0588 / 0.5);
+        --kyellow-indicator: oklch(82.8% 0.1693 87.47);
+        --kyellow-track: oklch(82.8% 0.1693 87.47);
+      }
+    }
+  }

@@ -1,0 +1,12 @@
+---
+title: Styles Introduction
+icon: fa-palette
+done: 0
+loc: 01/intro/introduction
+published: true
+date: '2024-10-23'
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+# Styles Introduction

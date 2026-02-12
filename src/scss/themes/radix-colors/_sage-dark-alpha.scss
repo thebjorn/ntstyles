@@ -1,0 +1,57 @@
+.dark, .dark-theme {
+  --sage-a1: #00000000;
+  --on-sage-a1: white;
+  --sage-a2: #f0f2f108;
+  --on-sage-a2: black;
+  --sage-a3: #f3f5f412;
+  --on-sage-a3: black;
+  --sage-a4: #f2fefd1a;
+  --on-sage-a4: black;
+  --sage-a5: #f1fbfa22;
+  --on-sage-a5: black;
+  --sage-a6: #edfbf42d;
+  --on-sage-a6: black;
+  --sage-a7: #edfcf73c;
+  --on-sage-a7: black;
+  --sage-a8: #ebfdf657;
+  --on-sage-a8: black;
+  --sage-a9: #dffdf266;
+  --on-sage-a9: black;
+  --sage-a10: #e5fdf674;
+  --on-sage-a10: black;
+  --sage-a11: #f4fefbb0;
+  --on-sage-a11: black;
+  --sage-a12: #fdfffeed;
+  --on-sage-a12: black;
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    .dark, .dark-theme {
+      --sage-a1: color(display-p3 0 0 0 / 0);
+      --on-sage-a1: white;
+      --sage-a2: color(display-p3 0.976 0.988 0.984 / 0.03);
+      --on-sage-a2: black;
+      --sage-a3: color(display-p3 0.992 0.945 0.941 / 0.072);
+      --on-sage-a3: black;
+      --sage-a4: color(display-p3 0.988 0.996 0.992 / 0.102);
+      --on-sage-a4: black;
+      --sage-a5: color(display-p3 0.992 1 0.996 / 0.131);
+      --on-sage-a5: black;
+      --sage-a6: color(display-p3 0.973 1 0.976 / 0.173);
+      --on-sage-a6: black;
+      --sage-a7: color(display-p3 0.957 1 0.976 / 0.233);
+      --on-sage-a7: black;
+      --sage-a8: color(display-p3 0.957 1 0.984 / 0.334);
+      --on-sage-a8: black;
+      --sage-a9: color(display-p3 0.902 1 0.957 / 0.397);
+      --on-sage-a9: black;
+      --sage-a10: color(display-p3 0.929 1 0.973 / 0.452);
+      --on-sage-a10: black;
+      --sage-a11: color(display-p3 0.969 1 0.988 / 0.688);
+      --on-sage-a11: black;
+      --sage-a12: color(display-p3 0.992 1 0.996 / 0.929);
+      --on-sage-a12: black;
+    }
+  }
+}

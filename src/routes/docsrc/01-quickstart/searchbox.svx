@@ -1,0 +1,373 @@
+---
+title: Search box example
+icon: fa-cube
+done: 70
+loc: 01/quickstart/searchbox
+published: false
+date: 2024-10-25
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+<img src="/img/search-results.png" class="elevation-3"
+     style="width:340px;float: right;border: 1px solid var(--border-color);"
+     alt="Search result component">
+
+Let's start by creating a simple search result component as seen to the right.
+
+## HTML structure
+
+We'll use the following HTML structure:
+
+```html
+<div class="search bordered">
+    <div class="search-header">
+        <button>back</button>
+        <hgroup class="search-header">
+            <h2>What are you looking for?</h2>
+            <p>Get help straight from the team at Norsk Test</p>
+        </hgroup>
+    </div>
+    <form class="search-form">
+        <label for="search">
+            <input type="search" placeholder="Search" name="q">
+            <span>Search</span>
+        </label>
+        <button type="submit">Search</button>
+    </form>
+    <div class="search-results">
+        <div class="search-result">
+            <h3>Creating and using canned replies</h3>
+            <p>Save time with canned replies for common questions.</p>
+        </div>
+        <div class="search-result">
+            <h3>6 steps to get started with Yerbu</h3>
+            <p>Just started your free trial? Here's how to get the most out of Yerbu.</p>
+        </div>
+    </div>
+</div>
+```
+
+<div class="grid grid-2 g4">
+    <div>
+
+        ### Unstyled:
+
+        <div class="example search1 bordered" style="width: 360px;">
+            <button>back</button>
+            <hgroup class="search-header">
+                <h2>What are you looking for?</h2>
+                <p>Get help straight from the team at Norsk Test</p>
+            </hgroup>
+            <form>
+                <label for="search">
+                    <input type="search" placeholder="Search" name="q">
+                    <span>Search</span>
+                </label>
+                <button type="submit">Search</button>
+            </form>
+            <div class="search-results">
+                <div class="search-result">
+                    <h3>Creating and using canned replies</h3>
+                    <p>Save time with canned replies for common questions.</p>
+                </div>
+                <div class="search-result">
+                    <h3>6 steps to get started with Yerbu</h3>
+                    <p>Just started your free trial? Here's how to get the most out of Yerbu.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+
+        ### The finished result
+
+        (use the theme switcher in the top right to see the different themes)
+
+        <div class="example search bordered mt4 elevation-3">
+            <div class="search-header">
+                <button class="sm btn ghost"><i class="fa-solid fa-chevron-left"></i><span class="sr-only">back</span></button>
+                <hgroup class="search-header">
+                    <h2 class="h4">What are you looking for?</h2>
+                    <p>Get help straight from the team at Norsk Test</p>
+                </hgroup>
+            </div>
+            <form class="search-form">
+                <label for="search">
+                    <input type="search" placeholder="Search" name="q" value="canned">
+                    <span class="sr-only">Search</span>
+                </label>
+                <button type="submit" class="sr-only">Search</button>
+            </form>
+            <div class="search-results">
+                <p class="search-results-count">2 search results for "canned".</p>
+                <div class="search-result">
+                    <h3>Creating and using canned replies</h3>
+                    <p>Save time with canned replies for common questions.</p>
+                </div>
+                <div class="search-result">
+                    <h3>6 steps to get started with Yerbu</h3>
+                    <p>Just started your free trial? Here's how to get the most out of Yerbu.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+## Add utility classes
+
+Add `bordered` and `p2` to the `.search` element. Hide interface elements needed for accessibility
+using `sr-only`.
+
+<div class="spacer-12"></div>
+
+<div class="example search-utility bordered p2 surface-1 elevation-3" style="float: right; position: relative; top: -50px; right:-50px">
+    <div class="search-header flex g3">
+        <button class="btn ghost">back</button>
+        <hgroup class="search-header">
+            <h2 class="h4">What are you looking for?</h2>
+            <p>Get help straight from the team at Norsk Test</p>
+        </hgroup>
+    </div>
+    <form class="search-form">
+        <label for="search">
+            <input type="search" placeholder="Search" name="q" value="canned">
+            <span class="sr-only">Search</span>
+        </label>
+        <button type="submit" class="sr-only">Search</button>
+    </form>
+    <div class="search-results">
+        <p class="search-results-count">2 search results for "canned".</p>
+        <div class="search-result">
+            <h3>Creating and using canned replies</h3>
+            <p>Save time with canned replies for common questions.</p>
+        </div>
+        <div class="search-result">
+            <h3>6 steps to get started with Yerbu</h3>
+            <p>Just started your free trial? Here's how to get the most out of Yerbu.</p>
+        </div>
+    </div>
+</div>
+
+```html
+<div class="search bordered p2">
+    <div class="search-header flex g3">
+        <button class="btn ghost">back</button>
+        <hgroup class="search-header">
+            <h2 class="h4">What are you looking for?</h2>
+            <p>Get help straight from the team at Norsk Test</p>
+        </hgroup>
+    </div>
+    <form class="search-form">
+        <label for="search">
+            <input type="search" placeholder="Search" name="q" value="canned">
+            <span class="sr-only">Search</span>
+        </label>
+        <button type="submit" class="sr-only">Search</button>
+    </form>
+    <div class="search-results">
+        <p class="search-results-count">2 search results for "canned".</p>
+        <div class="search-result">
+            <h3>Creating and using canned replies</h3>
+            <p>Save time with canned replies for common questions.</p>
+        </div>
+        <div class="search-result">
+            <h3>6 steps to get started with Yerbu</h3>
+            <p>Just started your free trial? Here's how to get the most out of Yerbu.</p>
+        </div>
+    </div>
+</div>
+```
+
+## CSS
+
+### steps
+
+1. defining and using css props
+2. padding and width
+3. proportions, spacing and rythm in the layout
+2. layout and colors header
+3. layout and colors search-form
+4. layout and colors search-results
+
+### Finished styling
+
+```scss
+    .search {
+        --search-width: 360px;
+        --search-padding: var(--p3);
+        --button-size: 2rem;
+
+        width: var(--search-width);
+        width: 360px;
+        overflow: hidden;
+        position: relative;
+        padding: var(--search-padding);
+
+        .ghost i { color: var(--on-accent-solid);}
+        
+        
+        .search-results {
+
+            .search-results-count {
+                font-size: var(--text-xxs);
+                font-weight: 500;
+                
+                margin-block: var(--search-padding);
+            }
+
+            .search-result {
+                padding-block: var(--p3);
+                background-color: var(--surface-1);
+                margin-block: calc(var(--search-padding) / 2);
+                box-shadow: var(--shadow-2);
+                border-radius: var(--border-radius);
+                padding: var(--search-padding);
+                border: 1px solid var(--neutral-border);
+            }
+            h3 {
+                font-size: var(--text-xs);
+                color: var(--link-color);
+                font-weight: 500;
+                margin-block: 0;
+                line-height: 1;
+            }
+        }
+
+        .search-header {
+            margin: calc(var(--p3) * -1);
+            background-color: var(--accent-solid);
+            color: var(--on-accent-solid);
+            padding-bottom: var(--p5);
+
+            button {
+                position: absolute;
+                left: var(--search-padding);
+                top: var(--search-padding);
+                width: var(--button-size);
+                height: var(--button-size);
+            }
+
+            hgroup {
+                margin-left: var(--m10);
+                margin-right: var(--m4);
+                padding-block: var(--p2) var(--p4);
+                h2 { color: var(--on-accent-solid); font-weight: 100 !important;}
+                p { 
+                    color: var(--on-accent-solid); 
+                    font-weight: 100 !important;
+                    font-size: 14px; 
+                    
+                }
+            }
+        }
+
+        .search-form {
+            width: 100%;
+
+            input {
+                width: 100%;
+            }
+        }
+
+    }
+```
+
+
+
+
+
+
+<div class="spacer-12"></div>
+<script>
+    import Note from '$lib/Note.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+</script>
+
+
+<style>
+    .search {
+        --search-width: 360px;
+        --search-padding: var(--p3);
+        --button-size: 2rem;
+
+        width: var(--search-width);
+        width: 360px;
+        overflow: hidden;
+        position: relative;
+        padding: var(--search-padding);
+
+        .ghost i { color: var(--on-accent-solid);}
+        
+        
+        .search-results {
+
+            .search-results-count {
+                font-size: var(--text-xxs);
+                font-weight: 500;
+                
+                margin-block: var(--search-padding);
+            }
+
+            .search-result {
+                padding-block: var(--p3);
+                background-color: var(--surface-1);
+                margin-block: calc(var(--search-padding) / 2);
+                box-shadow: var(--shadow-2);
+                border-radius: var(--border-radius);
+                padding: var(--search-padding);
+                border: 1px solid var(--neutral-border);
+            }
+            h3 {
+                font-size: var(--text-xs);
+                color: var(--link-color);
+                font-weight: 500;
+                margin-block: 0;
+                line-height: 1;
+            }
+        }
+
+        .search-header {
+            margin: calc(var(--p3) * -1);
+            background-color: var(--accent-solid);
+            color: var(--on-accent-solid);
+            padding-bottom: var(--p5);
+
+            button {
+                position: absolute;
+                left: var(--search-padding);
+                top: var(--search-padding);
+                width: var(--button-size);
+                height: var(--button-size);
+            }
+
+            hgroup {
+                margin-left: var(--m10);
+                margin-right: var(--m4);
+                padding-block: var(--p2) var(--p4);
+                h2 { color: var(--on-accent-solid); font-weight: 100 !important;}
+                p { 
+                    color: var(--on-accent-solid); 
+                    font-weight: 100 !important;
+                    font-size: 14px; 
+                    
+                }
+            }
+        }
+
+        .search-form {
+            width: 100%;
+
+            input {
+                width: 100%;
+            }
+        }
+
+    }
+
+    .search h2 { border: none;}
+</style>

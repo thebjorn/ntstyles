@@ -1,0 +1,57 @@
+.dark, .dark-theme {
+  --yellow-a1: #d1510004;
+  --on-yellow-a1: white;
+  --yellow-a2: #f9b4000b;
+  --on-yellow-a2: black;
+  --yellow-a3: #ffaa001e;
+  --on-yellow-a3: black;
+  --yellow-a4: #fdb70028;
+  --on-yellow-a4: black;
+  --yellow-a5: #febb0036;
+  --on-yellow-a5: black;
+  --yellow-a6: #fec40046;
+  --on-yellow-a6: black;
+  --yellow-a7: #fdcb225c;
+  --on-yellow-a7: black;
+  --yellow-a8: #fdca327b;
+  --on-yellow-a8: black;
+  --yellow-a9: #ffe629;
+  --on-yellow-a9: black;
+  --yellow-a10: #ffff57;
+  --on-yellow-a10: black;
+  --yellow-a11: #fee949f5;
+  --on-yellow-a11: black;
+  --yellow-a12: #fef6baf6;
+  --on-yellow-a12: black;
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    .dark, .dark-theme {
+      --yellow-a1: color(display-p3 0.973 0.369 0 / 0.013);
+      --on-yellow-a1: white;
+      --yellow-a2: color(display-p3 0.996 0.792 0 / 0.038);
+      --on-yellow-a2: black;
+      --yellow-a3: color(display-p3 0.996 0.71 0 / 0.11);
+      --on-yellow-a3: black;
+      --yellow-a4: color(display-p3 0.996 0.741 0 / 0.152);
+      --on-yellow-a4: black;
+      --yellow-a5: color(display-p3 0.996 0.765 0 / 0.202);
+      --on-yellow-a5: black;
+      --yellow-a6: color(display-p3 0.996 0.816 0.082 / 0.261);
+      --on-yellow-a6: black;
+      --yellow-a7: color(display-p3 1 0.831 0.263 / 0.345);
+      --on-yellow-a7: black;
+      --yellow-a8: color(display-p3 1 0.831 0.314 / 0.463);
+      --on-yellow-a8: black;
+      --yellow-a9: color(display-p3 1 0.922 0.22);
+      --on-yellow-a9: black;
+      --yellow-a10: color(display-p3 1 1 0.455);
+      --on-yellow-a10: black;
+      --yellow-a11: color(display-p3 0.948 0.885 0.392);
+      --on-yellow-a11: black;
+      --yellow-a12: color(display-p3 0.959 0.934 0.731);
+      --on-yellow-a12: black;
+    }
+  }
+}

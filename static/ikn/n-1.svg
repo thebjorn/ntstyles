@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+	<defs>
+		<style>
+			rect, line {
+				fill: none;
+				stroke: currentColor;
+				stroke-linecap: round;
+				stroke-linejoin: round;
+				stroke-width: 1.5px;
+			}
+			.submit {
+				stroke: var(--submit-color, var(--primary-9, #4EC244));
+				fill: var(--submit-color, var(--primary-9, #4EC244));
+			}
+		</style>
+	</defs>
+	<g>
+		<rect x="14.47" y="4.98" width="7.65" height="2.47"/>
+		<rect x="1.88" y="4.98" width="9.32" height="2.47"/>
+	</g>
+	<rect x="1.88" y="16.55" width="9.32" height="2.47" rx="1.23" ry="1.23" class="submit"/>
+	<g>
+		<rect x="10.47" y="10.77" width="11.66" height="2.47"/>
+		<rect x="2.08" y="10.77" width="5.21" height="2.47"/>
+	</g>
+</svg>

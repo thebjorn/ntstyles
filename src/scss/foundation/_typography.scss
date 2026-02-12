@@ -1,0 +1,233 @@
+@use "sass:map";
+@use "sass:math";
+@use "../atoms/fonts";
+@use "../atoms/raw-sizes";
+
+$font-weight: (
+    100: 100,
+    200: 200,
+    300: 300,
+    400: 400,
+    500: 500,
+    600: 600,
+    700: 700,
+    800: 800,
+    900: 900
+);
+
+// $font-size: (
+//     xxs: 0.5,    // 8px
+//     xs: 0.75,    // 12px
+//     sm: 0.875,   // 14px
+//     md: 1,       // 16px
+//     lg: 1.25,    // 20px
+//     xl: 1.5,     // 24px
+//     xxl: 2,      // 32px
+//     xxxl: 2.5,   // 40px
+// );
+
+
+$font-sizes: (
+    xxs: fonts.$font-size-10px,      // 10px
+    xs: fonts.$font-size-11px,       // 11px
+    sm: fonts.$font-size-0,          // 12px
+    md: fonts.$font-size-1,          // 16px
+    lg: fonts.$font-size-2,          // 20px
+    xl: fonts.$font-size-3,          // 24px
+    xxl: fonts.$font-size-4,         // 32px
+    xl2: fonts.$font-size-4,         // 32px
+    xxxl: fonts.$font-size-5,        // 40px
+    xl3: fonts.$font-size-5,         // 40px
+    xl4: fonts.$font-size-6,         // 49px
+    xl5: fonts.$font-size-7,         // 61px
+    xl6: fonts.$font-size-8,         // 76px
+    xl7: fonts.$font-size-9,         // 95px
+    xl8: fonts.$font-size-10,        // 120px
+);
+
+
+// --line-height-xs: .9;
+// --line-height-sm: 1;
+// --line-height: 1.1;
+// --line-height-lg: 1.25;
+// --line-height-xl: 1.5;
+
+$line-heights: (
+    xs: .9,
+    sm: 1,
+    "1": 1,
+    "none": 1,
+    md: 1.1,
+    lg: 1.25,
+    "tight": 1.25,
+    "snug": 1.375,
+    xl: 1.5,
+    "normal": 1.5,
+    "relaxed": 1.75,
+    "loose": 2,
+);
+
+
+@layer yoda-core {
+
+    :root {
+        --font-sans: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell,
+            Noto Sans, sans-serif, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans,
+            sans-serif;
+        --font-serif: ui-serif, serif;
+        --font-mono: Dank Mono, Operator Mono, Inconsolata, Fira Mono, ui-monospace,
+            SF Mono, Monaco, Droid Sans Mono, Source Code Pro, monospace;
+
+
+        @each $weight, $value in $font-weight {
+            --font-weight-#{$weight}: #{$value};
+            --fw#{math.div($weight, 100)}: #{$weight};
+        }
+
+        --font-size-h1: #{fonts.$font-size-h1};
+        --font-size-h2: #{fonts.$font-size-h2};
+        --font-size-h3: #{fonts.$font-size-h3};
+        --font-size-h4: #{fonts.$font-size-h4};
+        --font-size-h5: #{fonts.$font-size-h5};
+        --font-size-h6: #{fonts.$font-size-h6};
+
+        --fs-h1: #{fonts.$font-size-h1};
+        --fs-h2: #{fonts.$font-size-h2};
+        --fs-h3: #{fonts.$font-size-h3};
+        --fs-h4: #{fonts.$font-size-h4};
+        --fs-h5: #{fonts.$font-size-h5};
+        --fs-h6: #{fonts.$font-size-h6};
+
+
+        --font-family-heading: var(--font-sans);
+        --font-family-body: var(--font-sans);
+        --font-family-mono: var(--font-mono);
+
+        --font-family-h1: var(--font-family-heading);
+        --font-family-h2: var(--font-family-heading);
+        --font-family-h3: var(--font-family-heading);
+        --font-family-h4: var(--font-family-heading);
+        --font-family-h5: var(--font-family-heading);
+        --font-family-h6: var(--font-family-heading);
+
+        @each $size, $value in $font-sizes {
+            --fs-#{$size}: #{$value};
+        }
+
+        @each $size, $value in $line-heights {
+            --lh-#{$size}: #{$value};
+        }
+
+        --font-letterspacing-0: -0.05em;
+        --font-letterspacing-normal: 0;
+        --font-letterspacing-1: 0.025em;
+        --font-letterspacing-2: 0.05em;
+        --font-letterspacing-3: 0.075em;
+        --font-letterspacing-4: 0.15em;
+        --font-letterspacing-5: 0.5em;
+        --font-letterspacing-6: 0.75em;
+        --font-letterspacing-7: 1em;
+
+
+        // FIXME: ? https://codepen.io/jen4web/pen/KKGpKBM
+        /* keep */
+        // hmm... these are actually heavily in use...
+        --font-size-xs: 0.75rem;           // 12px fs-sm
+        --font-size-sm: 0.875rem;          // 14px missing
+        --font-size: 1rem;                 // 16px fs-md
+        --font-size-lg: 1.25rem;           // 20px fs-lg
+        --font-size-xl: 1.5rem;            // 24px fs-xl
+
+        --title-xs: 2.5rem;                // 40px fs-xl3
+        --title-sm: 3rem;                  // 48px fs-xl4 (49px)
+        --title: 3.5rem;                   // 56px (missing)
+        --title-lg: 4rem;                  // 64px fs-xl5 (61px)
+        --title-xl: 4.5rem;                // 72px fs-xl7 (76px)
+
+        --hero: 5rem;                      // 80px fs-xl8 (95px)
+
+
+        --font-size-fluid-0: clamp(0.75rem, 2vw, 1rem);
+        --font-size-fluid-1: clamp(1rem, 4vw, 1.5rem);
+        --font-size-fluid-2: clamp(1.5rem, 6vw, 2.5rem);
+        --font-size-fluid-3: clamp(2rem, 9vw, 3.5rem);
+
+
+        --content-width-sm: #{map.get(raw-sizes.$body-content-sizes, "sm")};
+        --content-width-md: #{map.get(raw-sizes.$body-content-sizes, "md")};
+        --content-width-lg: #{map.get(raw-sizes.$body-content-sizes, "lg")};
+
+        --header-width-sm: #{map.get(raw-sizes.$header-content-sizes, "sm")};
+        --header-width-md: #{map.get(raw-sizes.$header-content-sizes, "md")};
+        --header-width-lg: #{map.get(raw-sizes.$header-content-sizes, "lg")};
+    }
+}
+
+@layer yoda-typography {
+    .letter-spacing\:normal { letter-spacing: 0;}
+    .letter-spacing\:wide { letter-spacing: 0.025em;}
+    .letter-spacing\:wider { letter-spacing: 0.05em;}
+    .letter-spacing\:widest { letter-spacing: 0.1em;}
+    .letter-spacing\:tight { letter-spacing: -0.025em;}
+    .letter-spacing\:snug { letter-spacing: -0.05em;}
+    .letter-spacing\:relaxed { letter-spacing: 0.025em;}
+    .letter-spacing\:loose { letter-spacing: 0.05em;}
+
+    @each $size, $value in $font-sizes {
+        .fs-#{$size} { font-size: var(--fs-#{$size}); }
+        .text-#{$size} { font-size: var(--fs-#{$size}); }
+    }
+
+    @each $weight, $value in $font-weight {
+        .fw#{math.div($weight, 100)} {
+            font-weight: var(--font-weight-#{$weight});
+        }
+    }
+
+    @each $size, $value in $line-heights {
+        .lh-#{$size} { line-height: var(--lh-#{$size}); }
+    }
+
+    :root {
+        @each $weight, $value in $font-weight {
+            --fw#{math.div($weight, 100)}: #{$weight};
+        }
+    }
+
+    // content width
+    .content-width\:sm { max-width: var(--content-width-sm); }
+    .content-width\:md { max-width: var(--content-width-md); }
+    .content-width\:lg { max-width: var(--content-width-lg); }
+
+    // header width
+    .header-width-sm { max-width: var(--header-width-sm); }
+    .header-width-md { max-width: var(--header-width-md); }
+    .header-width-lg { max-width: var(--header-width-lg); }
+
+    // text-wrap
+    .wrap { text-wrap: wrap; }
+    .nowrap { text-wrap: nowrap; }
+    .wrap-balance { text-wrap: balance; }
+    .wrap-pretty { text-wrap: pretty; }
+
+    .uppercase { text-transform: uppercase; }
+    .lowercase { text-transform: lowercase; }
+    .capitalize { text-transform: capitalize; }
+    
+
+    // text-align
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .text-left { text-align: left; }
+
+    // display text on the border of its parent element
+    .border-title {
+        display: block;
+        font-size: var(--font-size-sm);
+        position: absolute;
+        top: calc(-.5lh - var(--p2));
+        left: 1ch;
+        background-color: var(--background-color);
+        padding: var(--p2);
+    }
+}

@@ -1,0 +1,180 @@
+@use "sass:map";
+@use "sass:color";
+@use "sass:math";
+@use "make-theme" as *;
+@use "../../atoms/fonts" as *;
+
+
+// specify theme
+$krible-theme: (
+    "colors": (
+        "theme-color": "kviolet",
+        "neutral-color": "slate",
+
+        "primary-color": "kviolet",
+        "secondary-color": "kviolet2",
+        "tertiary-color": "kblue",
+
+        "semantic-colors": (
+            "success": "kgreen",
+            "warning": "korange",
+            "danger": "kred",
+            "error": "kred",
+            "info": "kindigo",
+            "neutral": "slate",
+            "negative": "orange",
+            "positive": "mint",
+            "default": "gray",
+        ),
+
+        "backgrounds": (
+            "background": (
+                "background": var(--kbackground-1),
+            ),
+
+            // XXX: widgets..?
+            "panel": (
+                "background": var(--kbackground-2),
+                "color": var(--on-kbackground-2),
+                "padding": var(--theme-space-md),
+                "margin": var(--theme-space-md),
+                "hover": var(--accent-a6),
+                "active": var(--accent-a7),
+                "link-color": black,
+            ),
+        ),
+
+        "context-colors": (
+            "active": "kviolet",
+            "selected": "kviolet",
+            "hover": "kviolet",
+        ),
+
+        // color for checkboxes, radio buttons, etc.
+        "accent": "kviolet",
+
+        "text": "slate-12",
+        "heading": "slate-12",
+        "flash": "kviolet-6",
+        "text-shy": "gray-10",
+        "text-inverse": "gray-1",
+
+        "gradients": (
+            // available as --gradient-theme-1, --on-gradient-theme-1, ...
+            "theme-1": (
+                "gradient": "linear-gradient(to right, var(--kviolet-9), var(--kpurple-9))",
+                "text": "var(--on-kviolet-9)",
+            ),
+            "theme-2": (
+                "gradient": "linear-gradient(to right, #dcc1ff, #c5d3ff)",
+                "text": "black",
+            ),
+        ),
+    ),
+    "buttons": (
+        "gradient": "linear-gradient(to bottom, var(--kviolet-1), var(--kblue-1))",
+    ),
+    "fonts": (
+        "text": (
+            "name": "axiforma",
+            "base": $font-base-size,
+            "scale": $typographic-scale-minor-third,
+        ),
+        "headings": (
+            "name":  "axiforma",
+            "size": (
+                // font-size, line-height pairs
+                "h1": [30pt, 36pt],
+                "h2": [20pt, 24pt],
+                "h3": [16pt, 19pt],
+                "h4": [14pt, 17pt],
+                "h5": [12pt, 14pt],
+                "h6": [10pt, 12pt],
+            ),
+        ),
+    ),
+
+    "border": (
+        // --border-color
+        // "color": "crimson-8",
+        "color": "gray-7",
+        // --border-width
+        "width": 1px,
+        // --border-radius
+        "radius": 10px,
+    ),
+
+    "focus": (
+        "outline-color": "var(--kviolet-9)",
+        "outline-width": 2px,
+        "outline-offset": 2px,
+    ),
+
+    "layout": (
+        "space": (
+            "xs": var(--p1),        // --theme-space-xs  4px
+            "sm": var(--p2),        // --theme-space-sm  8px
+            "md": var(--p3),        // --theme-space-md  16px
+            "lg": var(--p4),        // --theme-space-lg  24px
+            "xl": var(--p5),        // --theme-space-xl  32px
+        ),
+        "button": (
+            "font": (
+                "family": "axiforma",
+                "size": 12pt,
+                "line-height": 1.25,
+                "weight": 600,
+            ),
+            "border": (
+                "radius": "var(--radius-round)",
+            ),
+            "background": (
+                "light": "white",
+            ),
+            "gradient": (
+                "primary": "linear-gradient(to right, var(--kviolet-9), var(--kpurple-9))",
+                "primary-hover": "linear-gradient(to right, var(--kviolet-11), var(--kpurple-9))",
+                "secondary": "linear-gradient(to right, var(--kviolet2-6), var(--kblue-6))",
+                "secondary-hover": "linear-gradient(to right, var(--kviolet2-5), var(--kblue-6))",
+                "secondary-text": "var(--on-kviolet2-6)",
+            ),
+            "shadow": (
+                "primary": "0px 4px 10px 0px rgba(73, 0, 168, 0.25)",
+                "primary-active": "none",
+                "light": "0px 4px 10px 0px rgba(73, 0, 168, 0.25)",
+                "light-active": "none",
+            )
+            // "padding": [1em, .75em],
+        )
+
+    ),
+
+);
+
+
+[data-theme="krible"] {
+
+    @include make-theme($krible-theme);
+
+    --link-color: var(--kviolet-11);
+    --text-color: var(--gray-12);
+
+    // --shadow-color: yellow;
+    // --shadow-strength: .1;
+
+    // --theme-space-md: 1rem;
+    // --theme-space-sm: 0.5rem;
+
+    // --background-color: #fafaff;
+    // --panel-background: #e8e8ff;
+
+    // --theme-btn-font-family: "axiforma";
+    // --theme-btn-font-size-md: 1rem;
+    // --theme-btn-line-height: 1.25;
+    // --theme-btn-font-weight: 600;
+    // --theme-btn-border-radius: 33px;
+    // --theme-btn-padding-md-x: 1em;
+    // --theme-btn-padding-md-y: 0.75em;
+
+}
+

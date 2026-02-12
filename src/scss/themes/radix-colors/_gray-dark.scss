@@ -1,0 +1,57 @@
+.dark, .dark-theme {
+  --gray-1: #111111;
+  --on-gray-1: white;
+  --gray-2: #191919;
+  --on-gray-2: white;
+  --gray-3: #222222;
+  --on-gray-3: white;
+  --gray-4: #2a2a2a;
+  --on-gray-4: white;
+  --gray-5: #313131;
+  --on-gray-5: white;
+  --gray-6: #3a3a3a;
+  --on-gray-6: white;
+  --gray-7: #484848;
+  --on-gray-7: white;
+  --gray-8: #606060;
+  --on-gray-8: white;
+  --gray-9: #6e6e6e;
+  --on-gray-9: white;
+  --gray-10: #7b7b7b;
+  --on-gray-10: white;
+  --gray-11: #b4b4b4;
+  --on-gray-11: black;
+  --gray-12: #eeeeee;
+  --on-gray-12: black;
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    .dark, .dark-theme {
+      --gray-1: color(display-p3 0.067 0.067 0.067);
+      --on-gray-1: white;
+      --gray-2: color(display-p3 0.098 0.098 0.098);
+      --on-gray-2: white;
+      --gray-3: color(display-p3 0.135 0.135 0.135);
+      --on-gray-3: white;
+      --gray-4: color(display-p3 0.163 0.163 0.163);
+      --on-gray-4: white;
+      --gray-5: color(display-p3 0.192 0.192 0.192);
+      --on-gray-5: white;
+      --gray-6: color(display-p3 0.228 0.228 0.228);
+      --on-gray-6: white;
+      --gray-7: color(display-p3 0.283 0.283 0.283);
+      --on-gray-7: white;
+      --gray-8: color(display-p3 0.375 0.375 0.375);
+      --on-gray-8: white;
+      --gray-9: color(display-p3 0.431 0.431 0.431);
+      --on-gray-9: white;
+      --gray-10: color(display-p3 0.484 0.484 0.484);
+      --on-gray-10: white;
+      --gray-11: color(display-p3 0.706 0.706 0.706);
+      --on-gray-11: black;
+      --gray-12: color(display-p3 0.933 0.933 0.933);
+      --on-gray-12: black;
+    }
+  }
+}

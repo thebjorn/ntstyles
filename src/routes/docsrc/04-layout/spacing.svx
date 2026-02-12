@@ -1,0 +1,93 @@
+---
+title: spacing
+icon: fa-table-pivot
+done: 50
+loc: 03/layout/spacing
+published: {{published}}
+date: 2024-10-24
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date}
+    src={["foundation/_spacing.scss"]}
+/>
+
+
+The spacing scale (for small sizes) is defined in `./src/scss/foundation/_spacing.scss`.
+It is:
+
+```scss
+$padding: (
+    0: 0,
+    1: 0.25rem, // 4px
+    2: 0.5rem,  // 8px
+    3: 1rem,    // 16px
+    4: 1.5rem,  // 24px
+    5: 2rem,    // 32px
+);
+```
+
+From this scale, css properties and classes are generated.
+
+## Padding
+
+`--p0` to `--p10` intended for padding, with corresponding `.p0` to `.p10` utility classes.
+
+```html
+<div class="grid g3 md:grid-4 sm:grid-2">
+    <div class="p0 bordered" style="width: 150px; height: 150px;display: inline-block;">var(--p0)</div>
+    <div class="p1 bordered" style="width: 150px; height: 150px;display: inline-block;">var(--p1)</div>
+    <div class="p2 bordered" style="width: 150px; height: 150px;display: inline-block;">var(--p2)</div>
+    <div class="p3 bordered" style="width: 150px; height: 150px;display: inline-block;">var(--p3)</div>
+    <div class="p4 bordered" style="width: 150px; height: 150px;display: inline-block;">var(--p4)</div>
+    <div class="p5 bordered" style="width: 150px; height: 150px;display: inline-block;">var(--p5)</div>
+</div>
+```
+
+<div class="padding boxes flex wrap g3">
+    <div class="p0 bordered"><div>var(--p0)</div></div>
+    <div class="p1 bordered"><div>var(--p1)</div></div>
+    <div class="p2 bordered"><div>var(--p2)</div></div>
+    <div class="p3 bordered"><div>var(--p3)</div></div>
+    <div class="p4 bordered"><div>var(--p4)</div></div>
+    <div class="p5 bordered"><div>var(--p5)</div></div>
+    <div class="p6 bordered"><div>var(--p6)</div></div>
+    <div class="p7 bordered"><div>var(--p7)</div></div>
+    <div class="p8 bordered"><div>var(--p8)</div></div>
+    <div class="p9 bordered"><div>var(--p9)</div></div>
+    <div class="p10 bordered"><div>var(--p10)</div></div>
+</div>
+
+
+
+## Margin
+
+`--m0` to `--m10` intended for margin, with corresponding `.m0` to `.m10` utility classes.
+
+
+
+## Gap
+
+`--g0` to `--g10` intended for gap, with corresponding `.g0` to `.g10` utility classes.
+
+
+
+<script>
+    import Note from '$lib/Note.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+</script>
+
+
+<style>
+    .bordered { overflow: clip; border-radius: 0;}
+    .padding.boxes>div {
+        background: white;
+
+        &>div {
+            background: var(--yellow-3);
+            width: 100%;
+            height: 100%;
+            min-width: var(--size-36);
+            min-height: var(--size-16);
+        }
+    }
+</style>

@@ -1,0 +1,191 @@
+---
+title: Font metrics
+icon: fa-font
+done: 85
+loc: 03/typography/font-metrics
+published: false
+date: '2024-11-04'
+---
+<svelte:head>
+    <link rel="stylesheet" type="text/css" href="https://static.datakortet.no/font/axiforma/yerbu-orig.css">
+</svelte:head>
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+This page exists as documentation of how `ascent-overrid: 100%` was added to the `@font-face {...}` declarartion
+for the Axiforma font to make it behave more like "normal" fonts.
+
+Since this is a commercial font, this is technically outside the scope of the license, but I already had to
+change the css file to give all the weights/italics the _same_ font name...
+
+## Axiforma fixed
+
+<Themed theme="red">
+    <FontMetric 
+        font_family="Axiforma" 
+        text="Helloxj"
+        ascent={55}
+        cap_height={57}
+        x_height={90}
+        baseline={177}
+        descent={212}
+        />
+</Themed>
+
+<div class="grid grid-2-auto g4">
+    <FontUsage 
+        font_family="Axiforma" 
+        theme="krible"
+        dark={false}
+        />
+
+    <FontUsage 
+        font_family="Axiforma0" 
+        theme="krible"
+        dark={false}
+        />
+</div>
+
+
+## Axiforma original
+
+<FontMetric 
+    font_family="Axiforma0" 
+    text="Helloxj"
+    ascent={15}
+    cap_height={17}
+    x_height={50}
+    baseline={135}
+    descent={172}
+    />
+
+
+
+
+
+
+## Sans-serif
+
+<FontMetric 
+    font_family="sans-serif" 
+    text="Helloxj"
+    ascent={33}
+    cap_height={33}
+    x_height={64}
+    baseline={147}
+    descent={180}
+    />
+
+### Table (sans-serif)
+
+<div style="font-family: sans-serif;">
+
+| header1   | header2   | header3   | header4   | header5   |
+|-----------|-----------|-----------|-----------|-----------|
+| cell1     | cell2     | cell3     | cell4     | cell5     |
+| cell1     | cell2     | cell3     | cell4     | cell5     |
+| cell1     | cell2     | cell3     | cell4     | cell5     |
+
+</div>
+
+
+## Times
+
+<FontMetric 
+    font_family="serif" 
+    text="Helloxj"
+    ascent={35}
+    cap_height={40}
+    x_height={75}
+    baseline={145}
+    descent={180}
+    />
+
+### Table (Times)
+
+<div style="font-family: Times;">
+
+| header1   | header2   | header3   | header4   | header5   |
+|-----------|-----------|-----------|-----------|-----------|
+| cell1     | cell2     | cell3     | cell4     | cell5     |
+| cell1     | cell2     | cell3     | cell4     | cell5     |
+| cell1     | cell2     | cell3     | cell4     | cell5     |
+
+</div>
+
+### Sans-serif
+<div class="line sans-serif">
+    <span class="word">Hello</span>
+    <span class="word">JjgyfpqMdfhijklpqtyYIJAVM</span>
+</div>
+
+### Axiforma
+<div class="line axiforma">
+    <span class="word">Hello</span>
+    <span class="word">JjgyfpqMdfhijklpqtyYIJAVM</span>
+</div>
+
+### Serif
+<div class="line serif">
+    <span class="word">Hello</span>
+    <span class="word">JjgyfpqMdfhijklpqtyYIJAVM</span>
+</div>
+
+### Kalnia Glaze
+<div class="line kalnia">
+    <span class="word">Hello</span>
+    <span class="word">JjgyfpqMdfhijklpqtyYIJAVM</span>
+</div>
+
+
+
+
+## cursive
+
+<FontMetric 
+    font_family="cursive" 
+    text="Helloxj"
+    ascent={50}
+    cap_height={55}
+    x_height={93}
+    baseline={178}
+    descent={222}
+    />
+
+<script>
+    import FontMetric from '$lib/FontMetric.svelte'
+    import FontUsage from '$lib/FontUsage.svelte'
+    import Themed from '$lib/Themed.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+</script>
+
+<style lang="scss">
+    // .line {
+    //     font-size: 300%;
+    //     margin-block: 2rem;
+    //     border: 4px solid #ccc;
+    //  //     .word {
+    //         border: 1px solid #00f;
+    //     }
+    // }
+    
+    //.axiforma {
+    //    font-family: 'Axiforma', sans-serif;
+    //}
+
+    //.axiforma0 {
+    //    font-family: 'Axiforma0', sans-serif;
+    //}
+
+    //.serif {
+    //    font-family: 'serif', sans-serif;
+    //}
+
+    //.kalnia {
+    //    font-family: 'Kalnia Glaze', sans-serif;
+    //}
+
+    //.yerbu {
+    //    font-family: 'Yerbu', sans-serif;
+    //}
+</style>

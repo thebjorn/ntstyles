@@ -1,0 +1,73 @@
+@use "sass:math";
+@use "sass:color";
+@use "sass:map";
+@use "../../atoms/contrast" as *;
+
+
+@function validate-color($colors) {
+    //@each $i, $color in $colors {
+    //    @if color.is-dark($color) {
+    //        @error "Color #{color.to-string($color)} at position #{map.get($colors, $i)} is too dark.";
+    //    }
+    //    @if color.is-light($color) {
+    //        @error "Color #{color.to-string($color)} at position #{map.get($colors, $i)} is too light.";
+    //    }
+    //}
+    @return $colors;
+}
+
+/*
+    define-color returns a map from 1-12, with the given color
+    at position $center with the lightest shade at 1 and the darkest at 12.
+
+    Example usage:
+
+        $orange: define-color(#f76b15, 9);
+        $violet: define-color(#6e56cf, 8);
+
+ */
+@function define-color($color, $center, $distance: 4%) {
+    $space: lch;
+    $result: ();
+    $low: $center - 1;
+    $high: $center + 1;
+    $result: map.set($result, $center, $color);
+    $distance: math.div(100%, $center);
+    @for $i from 1 through $low {
+        $color-step: color.scale($color, $lightness: $i * $distance, $space: $space);
+        $result: map.set($result, $low + 1 - $i, $color-step);
+    }
+    $distance: math.div(100%, 12 - $center + 3);
+    @for $i from $high through 12 {
+        //$color-step: color.scale($color, $lightness: ($i - $high + 1) * math.div(-$distance, 2), $space: $space);
+        //$color-step: color.scale($color, $lightness: ($i - $high + 1) * -$distance, $space: $space);
+        $color-step: color.scale($color, $lightness: ($i - $high + 1) * -$distance, $space: $space);
+        $result: map.set($result, $i, $color-step);
+    }
+    //validate-color($result);
+    @return $result;
+}
+
+@function define-dark-color($color, $center, $distance: 4%) {
+    $result: ();
+    $low: $center - 1;
+    $high: $center + 1;
+    $result: map.set($result, $center, $color);
+    @for $i from 1 through $low {
+        $color-step: color.adjust($color, $lightness: $i * -$distance, $space: oklch);
+        $result: map.set($result, $low + 1 - $i, $color-step);
+    }
+    @for $i from $high through 12 {
+        $color-step: color.adjust($color, $lightness: ($i - $high + 1) * $distance, $space: oklch);
+        $result: map.set($result, $i, $color-step);
+    }
+    @return $result;
+}
+
+@function text-colors($colors) {
+    $result: ();
+    @each $i, $color in $colors {
+        $result: map.set($result, $i, recommend-text-color-safe($color));
+    }
+    @return $result;
+}

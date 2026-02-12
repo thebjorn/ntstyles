@@ -1,0 +1,46 @@
+@use 'sass:list';
+
+$named-neutral-colors: [
+    "gray",
+    "mauve",
+    "slate",
+    "sage",
+    "olive",
+    "sand",
+];
+
+$named-overlays: [
+    "black-alpha",
+    "white-alpha",
+];
+
+$named-colors: [
+    "amber",
+    "blue",
+    "bronze",
+    "brown",
+    "crimson",
+    "cyan",
+    "gold",
+    "grass",
+    "green",
+    "indigo",
+    "iris",
+    "jade",
+    "lime",
+    "mint",
+    "orange",
+    "pink",
+    "purple",
+    "red",
+    "ruby",
+    "sky",
+    "teal",
+    "tomato",
+    "violet",
+    "yellow",
+    "plum",
+];
+
+$all-named-colors: $named-neutral-colors + $named-colors;
+// $all-std-colors: list.append($named-neutral-colors, $named-overlays, $named-colors, $separator= auto);

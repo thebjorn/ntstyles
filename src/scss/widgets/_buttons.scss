@@ -1,0 +1,401 @@
+@layer yoda-components {
+    :where(button, .btn, .button, input[type="submit"], button[type="submit"], input[type="reset"], button[type="reset"]):not(.tab, .action-icon) {
+
+        // padding
+        --btn-padding-x: var(--theme-btn-padding-x, 1.5em);
+        --btn-padding-y: var(--theme-btn-padding-y, .75em);
+
+        --btn-padding-x-xs: var(--theme-btn-padding-xs-x, calc(var(--btn-padding-x) / 3));
+        --btn-padding-y-xs: var(--theme-btn-padding-xs-y, calc(var(--btn-padding-y) / 3));
+
+        --btn-padding-x-sm: var(--theme-btn-padding-sm-x, calc(var(--btn-padding-x) / 2));
+        --btn-padding-y-sm: var(--theme-btn-padding-sm-y, calc(var(--btn-padding-y) / 2));
+
+        --btn-padding-x-md: var(--theme-btn-padding-md-x, var(--btn-padding-x));
+        --btn-padding-y-md: var(--theme-btn-padding-md-y, var(--btn-padding-y));
+
+        --btn-padding-x-lg: var(--theme-btn-padding-lg-x, calc(var(--btn-padding-x) * 1.25));
+        --btn-padding-y-lg: var(--theme-btn-padding-lg-y, calc(var(--btn-padding-y) * 1.25));
+
+        --btn-padding-x-xl: var(--theme-btn-padding-xl-x, calc(var(--btn-padding-x) * 1.25));
+        --btn-padding-y-xl: var(--theme-btn-padding-xl-y, calc(var(--btn-padding-y) * 1.25));
+
+
+        // font
+        --btn-font-family: var(--theme-btn-font-family, var(--font-sans));
+        --btn-line-height: var(--theme-btn-line-height, 1);
+        --btn-font-weight: var(--theme-btn-font-weight, var(--font-weight-semibold));
+
+        --btn-font-size: var(--theme-btn-font-size, 1rem);
+        --btn-font-size-xs: var(--theme-btn-font-size-xs, calc(var(--btn-font-size) * .75));
+        --btn-font-size-sm: var(--theme-btn-font-size-sm, calc(var(--btn-font-size) * .875));
+        --btn-font-size-md: var(--theme-btn-font-size-md, var(--btn-font-size));
+        --btn-font-size-lg: var(--theme-btn-font-size-lg, calc(var(--btn-font-size) * 1.5));
+        --btn-font-size-xl: var(--theme-btn-font-size-xl, calc(var(--btn-font-size) * 1.75));
+
+        // border
+        --btn-border-width: var(--border-width);
+        --btn-border-color: transparent;
+        --_btn-ghost-border-color: var(--btn-ghost-border-color, var(--border-color));
+        --_btn-ghost-color: var(--btn-ghost-color, var(--color));
+        --_border-radius: var(--theme-btn-border-radius, var(--border-radius));
+
+        // let the user override corner radii
+        --btn-border-radius:
+            var(--btn-border-top-left-radius, var(--_border-radius))
+            var(--btn-border-top-right-radius, var(--_border-radius))
+            var(--btn-border-bottom-right-radius, var(--_border-radius))
+            var(--btn-border-bottom-left-radius, var(--_border-radius));
+
+        --btn-hover-border-color: transparent;
+        --btn-gradient: var(--theme-btn-gradient);
+
+        // shadow
+        --btn-box-shadow: var(--shadow-0);
+
+        // disabled
+        --btn-disabled-opacity: .5;
+        --btn-focus-box-shadow: var(--shadow-3);
+
+        // colors
+        --btn-bg: var(--theme-btn-background, transparent);
+        --btn-color: var(--accent-text);
+
+        // end-of css vars
+
+        display: inline-block;
+        padding:  calc(0.9 * var(--btn-padding-y)) var(--btn-padding-x) var(--btn-padding-y);
+        border: var(--btn-border-width) solid var(--btn-border-color);
+        border-radius: var(--btn-border-radius);
+
+        background-color: var(--btn-bg);
+        background-image: var(--btn-gradient);
+        color: var(--btn-color);
+
+        font-weight: var(--btn-font-weight);
+        line-height: var(--btn-line-height);
+        font-family: var(--btn-font-family);
+        font-size: var(--btn-font-size);
+        box-shadow: var(--btn-box-shadow);
+
+        transition: box-shadow var(--duration-fast-02) var(--motion-standard-productive),
+                    color var(--duration-fast-02) var(--motion-standard-productive),
+                    background-color var(--duration-fast-02) var(--motion-standard-productive),
+                    border-color var(--duration-fast-02) var(--motion-standard-productive),
+                    background-image var(--duration-fast-02) var(--motion-standard-productive);
+
+        // button states
+        &:not(.menu) :where(&:hover, &.hover) {
+            box-shadow: var(--btn-focus-box-shadow);
+            background-color: color-mix(in srgb, var(--btn-bg), white 5%);
+        }
+
+        &:not(.menu) :where(&:focus-visible, &:active, &.active) {
+            box-shadow: var(--btn-focus-box-shadow);
+            background-color: var(--btn-bg);
+        }
+
+        &.disabled, &:disabled {
+            opacity: var(--btn-disabled-opacity);
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        // active, focus, etc.
+
+        // button sizes
+        &.xs {
+            padding: calc(.5 * var(--btn-padding-y-xs)) var(--btn-padding-x-xs) var(--btn-padding-y-xs);
+            font-size: var(--btn-font-size-xs);
+            letter-spacing: .6px;
+        }
+
+        &.sm {
+            padding: var(--btn-padding-y-sm) var(--btn-padding-x-sm);
+            font-size: var(--btn-font-size-sm);
+            letter-spacing: .5px;
+        }
+
+        &.lg {
+            padding: calc(0.8 * var(--btn-padding-y-lg)) var(--btn-padding-x-lg) var(--btn-padding-y-lg);
+            font-size: var(--btn-font-size-lg);
+        }
+
+        &.xl {
+            padding: calc(0.8 * var(--btn-padding-y-xl)) var(--btn-padding-x-xl) var(--btn-padding-y-xl);
+            font-size: var(--btn-font-size-xl);
+            letter-spacing: -.2px;
+        }
+
+        // button types
+
+        // .btn.icon only contains an icon and should be square'ish
+        &.icon {
+            --btn-padding-x: var(--btn-padding-y);
+        }
+
+        &.icon-left {
+            :first-child {
+                margin-right: .5ch;
+            }
+        }
+
+        &.icon-right {
+            :last-child {
+                margin-left: .5ch;
+            }
+        }
+
+        &.surface {
+            --btn-bg: var(--accent-surface);
+            //--btn-color: var(--on-accent-surface);
+            --btn-border-color: var(--accent-border);
+
+            &:active, &:hover {
+                //--btn-bg: var(--accent-surface-hover);
+                //--btn-color: var(--on-accent-surface-hover);
+                --btn-border-color: var(--accent-border-hover);
+            }
+        }
+
+        &.solid {
+            --btn-bg: var(--accent-solid);
+            --btn-color: var(--on-accent-solid);
+
+            &:active, &:hover {
+                --btn-bg: var(--accent-solid-hover);
+                --btn-color: var(--on-accent-solid-hover);
+            }
+        }
+
+        @each $style in (default, positive, neutral, negative, success, warning, error, info, danger) {
+            &.#{$style} {
+                --btn-bg: var(--#{$style});
+                --btn-color: var(--on-#{$style});
+
+                &:hover {
+                    --btn-bg: var(--#{$style}-hover);
+                    --btn-color: var(--on-#{$style}-hover);
+                }
+
+                &:active, &:focus-visible {
+                    --btn-bg: var(--#{$style}-active);
+                    --btn-color: var(--on-#{$style}-active);
+
+                    &:hover {
+                        --btn-bg: var(--#{$style}-active-hover);
+                        --btn-color: var(--on-#{$style}-active-hover);
+                    }
+                }
+
+                &:disabled {
+                    --btn-bg: var(--#{$style}-disabled);
+                    --btn-color: var(--on-#{$style}-disabled);
+                }
+            }
+        }
+
+
+        &.ghost {
+            --btn-border-color: var(--_btn-ghost-border-color);
+            --btn-color: var(--_btn-ghost-color);
+        }
+
+        // &.success {
+        //     --btn-bg: var(--success);
+        //     --btn-color: var(--on-success);
+        // }
+
+        // &.danger {
+        //     --btn-bg: var(--danger);
+        //     --btn-color: var(--on-danger);
+        // }
+
+        // &.warning {
+        //     --btn-bg: var(--warning);
+        //     --btn-color: var(--on-warning);
+        // }
+
+        // &.info {
+        //     --btn-bg: var(--info);
+        //     --btn-color: var(--on-info);
+        // }
+
+        &.primary, &[type="submit"] {
+            --btn-bg: var(--primary-solid);
+            --btn-color: var(--on-primary-solid);
+            --btn-border-color: var(--primary-solid);
+
+            --btn-gradient: var(--theme-btn-gradient-primary);
+            --btn-box-shadow: var(--theme-btn-shadow-primary);
+
+            &:hover {
+                --btn-gradient: var(--theme-btn-gradient-primary-hover);
+                --btn-bg: var(--primary-solid-hover);
+                --btn-color: var(--on-primary-solid-hover);
+            }
+
+            &:active {
+                --btn-box-shadow: var(--theme-btn-shadow-active);
+            }
+        }
+
+        &.secondary {
+            --btn-bg: var(--secondary-solid);
+            --btn-border-color: var(--secondary-border);
+            --btn-gradient: var(--theme-btn-gradient-secondary);
+            --btn-box-shadow: var(--theme-btn-shadow-secondary);
+            --btn-color: var(--theme-btn-gradient-secondary-text, var(--on-secondary-solid));
+
+            &:hover {
+                --btn-gradient: var(--theme-btn-gradient-secondary-hover);
+                --btn-bg: var(--secondary-solid-hover);
+                --btn-color: var(--on-secondary-solid-hover);
+            }
+
+            &:active {
+                --btn-box-shadow: var(--theme-btn-shadow-secondary-active);
+            }
+        }
+
+        &.tertiary {
+            --btn-bg: var(--tertiary-solid);
+            --btn-color: var(--on-tertiary-solid);
+            --btn-border-color: var(--tertiary-border);
+        }
+
+        &.menu {
+            //--btn-bg:      var(--primary);
+            //--btn-color:   var(--on-primary);
+            padding-right: 1em;
+
+            &:after {
+                display: inline-block;
+                width: 0;
+                height: 0;
+                margin-left: .255em;
+                vertical-align: .255em;
+                content: "";
+                border-top: .3em solid;
+                border-right: .3em solid transparent;
+                border-bottom: 0;
+                border-left: .3em solid transparent;
+            }
+        }
+
+
+        // not sure how to categorize these
+        // NOTE: light/dark changes colorscheme!!
+        &.light {
+            --btn-bg: var(--theme-btn-background-light);
+            --btn-color: var(--on-gray-3);
+            --btn-box-shadow: var(--theme-btn-shadow-light);
+            --btn-border-color: transparent;
+
+            &:hover {
+                --btn-border-color: var(--theme-btn-background-light);
+                outline: 1px solid var(--gray-7);
+            }
+
+            &:active {
+                --btn-box-shadow: var(--theme-btn-shadow-light-active);
+            }
+        }
+
+        &.dark {
+            --btn-bg: var(--gray-3);
+            --btn-color: var(--on-gray-3);
+        }
+
+        &.link {
+            --btn-bg: transparent;
+            --btn-color: var(--link);
+        }
+
+        &:where(.icon-after, .icon-before) {
+            display: grid;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1ch;
+        }
+
+        &.icon-after {
+            grid-template-columns: 1fr 1em;
+        }
+
+        &.icon-before {
+            grid-template-columns: 1em 1fr;
+        }
+    }
+
+    a.btn {
+        text-decoration: none !important;
+    }
+
+    button[type="submit"] {
+        box-shadow: var(--shadow-4);
+    }
+
+    // For use where buttons are used as purely clickable ui-elements (and shouldn't look like buttons)
+    button.clickable, button[type="button"] {
+        display: inline-block;
+        position: relative;
+        text-align: left;
+        white-space: break-spaces;
+        border: none;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+    }
+
+    button.action-icon {
+        --size: 24px;
+        display: inline-grid;
+        place-self: center;
+        background-color: var(--primary);
+        width: var(--size);
+        height: var(--size);
+        color: var(--on-primary);
+        border-radius: 50%;
+        border: none;
+        box-shadow: none;
+        aspect-ratio: 1 / 1;
+
+        &:hover {
+            outline: 1px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        & > .icn {
+            font-size: var(--size);
+            line-height: .80;
+            text-align: center;
+            vertical-align: middle;
+        }
+    }
+
+    .button-group {
+        --margin-y: var(--theme-space-md, 1em);
+        --gap: var(--theme-space-md, 1em);
+
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--gap);
+        margin-block: var(--margin-y);
+
+        .right {
+            margin-left: auto;
+        }
+
+
+        &.lg {
+            --gap: var(--theme-space-lg, 1em);
+            --margin-y: var(--theme-space-lg, 1em);
+        }
+
+        &.sm {
+            --margin-y: var(--theme-space-sm, 1em);
+            --gap: var(--theme-space-sm, 1em);
+        }
+    }
+}

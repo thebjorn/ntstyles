@@ -1,0 +1,57 @@
+.dark, .dark-theme {
+  --iris-a1: #3636fe0e;
+  --on-iris-a1: white;
+  --iris-a2: #564bf916;
+  --on-iris-a2: white;
+  --iris-a3: #525bff3b;
+  --on-iris-a3: white;
+  --iris-a4: #4d58ff5a;
+  --on-iris-a4: white;
+  --iris-a5: #5b62fd6b;
+  --on-iris-a5: white;
+  --iris-a6: #6d6ffd7a;
+  --on-iris-a6: white;
+  --iris-a7: #7777fe8e;
+  --on-iris-a7: white;
+  --iris-a8: #7b7afeac;
+  --on-iris-a8: white;
+  --iris-a9: #6a6afed4;
+  --on-iris-a9: white;
+  --iris-a10: #7d79ffdc;
+  --on-iris-a10: white;
+  --iris-a11: #b1a9ff;
+  --on-iris-a11: black;
+  --iris-a12: #e1e0fffe;
+  --on-iris-a12: black;
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    .dark, .dark-theme {
+      --iris-a1: color(display-p3 0.224 0.224 0.992 / 0.051);
+      --on-iris-a1: white;
+      --iris-a2: color(display-p3 0.361 0.314 1 / 0.08);
+      --on-iris-a2: white;
+      --iris-a3: color(display-p3 0.357 0.373 1 / 0.219);
+      --on-iris-a3: white;
+      --iris-a4: color(display-p3 0.325 0.361 1 / 0.337);
+      --on-iris-a4: white;
+      --iris-a5: color(display-p3 0.38 0.4 1 / 0.4);
+      --on-iris-a5: white;
+      --iris-a6: color(display-p3 0.447 0.447 1 / 0.454);
+      --on-iris-a6: white;
+      --iris-a7: color(display-p3 0.486 0.486 1 / 0.534);
+      --on-iris-a7: white;
+      --iris-a8: color(display-p3 0.502 0.494 1 / 0.652);
+      --on-iris-a8: white;
+      --iris-a9: color(display-p3 0.431 0.431 1 / 0.799);
+      --on-iris-a9: white;
+      --iris-a10: color(display-p3 0.502 0.486 1 / 0.832);
+      --on-iris-a10: white;
+      --iris-a11: color(display-p3 0.685 0.662 1);
+      --on-iris-a11: black;
+      --iris-a12: color(display-p3 0.878 0.875 0.986);
+      --on-iris-a12: black;
+    }
+  }
+}

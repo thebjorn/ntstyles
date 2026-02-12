@@ -1,0 +1,399 @@
+---
+title: "Radio"
+icon: "icons8:form"
+done: 30
+loc: 05a/forms/radio
+published: false
+date: 2025-03-07
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+## Radio
+
+Overridable properties:
+
+<div class="properties">
+
+name | description
+--- | ---
+`--gap` | x and y gap (default: `var(--g1)`)
+`--gap-x` | x gap - between radio and label (default: `--gap`)
+`--gap-y` | y gap - between lines (default: `--gap`)
+
+</div>
+
+### Basic radio list
+
+<div class="sample radio-list">
+<div class="sample-code max-w-xxxs">
+    <ul class="radio-list">
+        <li>
+            <label>
+                <input name="cb-list" value="1" type="radio" checked>
+                input inside label
+            </label>
+        </li>
+        <li>
+            <label>
+                <input name="cb-list" value="2" type="radio">
+                this is a long label that should wrap
+            </label>
+        </li>
+        <li>
+            <label>
+                <input name="cb-list" value="3" type="radio">
+                Choice C
+            </label>
+        </li>
+    </ul>
+</div>
+
+```html
+<ul class="radio-list">
+    <li>
+        <label>
+            <input name="cb-list" value="1" type="radio" checked> input inside label
+        </label>
+    </li>
+    <li>
+        <label>
+            <input name="cb-list" value="2" type="radio"> This is a long label that should wrap
+        </label>
+    </li>
+    <li>
+        <label>
+            <input name="cb-list" value="3" type="radio"> Choice C
+        </label>
+    </li>
+</ul>
+```
+</div>
+
+### layout="grid"
+
+<div class="sample radio-list">
+<div class="sample-code w-xxs">
+<form data-layout="grid">
+    <div class="form-field">
+        <label for="id_cb-list">Label</label>
+        <ul class="radio-list" id="id_cb-list">
+            <li>
+                <label>
+                    <input name="cb-list" value="1" type="radio" checked>
+                    input inside label
+                </label>
+            </li>
+            <li>
+                <label>
+                    <input name="cb-list" value="2" type="radio">
+                    this is a longer label that should wrap at some point
+                </label>
+            </li>
+            <li>
+                <label>
+                    <input name="cb-list" value="3" type="radio">
+                    Choice C
+                </label>
+            </li>
+        </ul>
+        <span>help text</span>
+    </div>
+</form>
+</div>
+
+```html
+<form data-layout="grid">
+    <div class="form-field">
+        <label for="id_cb-list">Label</label>
+        <ul class="radio-list" id="id_cb-list">
+            <li>
+                <label>
+                    <input name="cb-list" value="1" type="radio" checked>
+                    input inside label
+                </label>
+            </li>
+            <li>
+                <label>
+                    <input name="cb-list" value="2" type="radio">
+                    this is a longer label that should wrap at some point
+                </label>
+            </li>
+            <li>
+                <label>
+                    <input name="cb-list" value="3" type="radio">
+                    Choice C
+                </label>
+            </li>
+        </ul>
+        <span>help text</span>
+    </div>
+</form>
+```
+</div>
+
+### layout="stacked"
+
+<div class="sample radio-list">
+<div class="sample-code w-xxs">
+<form data-layout="stacked">
+    <div class="form-field">
+        <label for="id_cb-list">Label</label>
+        <ul class="radio-list" id="id_cb-list">
+            <li>
+                <label>
+                    <input name="cb-list" value="1" type="radio" checked>
+                    input inside label
+                </label>
+            </li>
+            <li>
+                <label>
+                    <input name="cb-list" value="2" type="radio">
+                    this is a longer label that should wrap at some point
+                </label>
+            </li>
+            <li>
+                <label>
+                    <input name="cb-list" value="3" type="radio">
+                    Choice C
+                </label>
+            </li>
+        </ul>
+        <span>help text</span>
+    </div>
+</form>
+</div>
+
+```html
+<form data-layout="stacked">
+    <div class="form-field">
+        <label for="id_cb-list">Label</label>
+        <ul class="radio-list" id="id_cb-list">
+            <li>
+                <label>
+                    <input name="cb-list" value="1" type="radio" checked>
+                    input inside label
+                </label>
+            </li>
+            <li>
+                <label>
+                    <input name="cb-list" value="2" type="radio">
+                    this is a longer label that should wrap at some point
+                </label>
+            </li>
+            <li>
+                <label>
+                    <input name="cb-list" value="3" type="radio">
+                    Choice C
+                </label>
+            </li>
+        </ul>
+        <span>help text</span>
+    </div>
+</form>
+```
+</div>
+
+
+### stacked with fieldset
+
+<div class="sample radio-list">
+<div class="sample-code w-xxs">
+<form data-layout="stacked">
+    <div class="form-field">
+        <fieldset>
+            <legend for="id_cb-list">Label</legend>
+            <ul class="radio-list" id="id_cb-list">
+                <li>
+                    <label>
+                        <input name="cb-list" value="1" type="radio" checked>
+                        input inside label
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input name="cb-list" value="2" type="radio">
+                        this is a longer label that should wrap at some point
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input name="cb-list" value="3" type="radio">
+                        Choice C
+                    </label>
+                </li>
+            </ul>
+        </fieldset>
+        <span>help text</span>
+    </div>
+</form>
+</div>
+
+```html
+<form data-layout="stacked">
+    <div class="form-field">
+        <label for="id_cb-list">Label</label>
+        <ul class="radio-list" id="id_cb-list">
+            <li>
+                <label>
+                    <input name="cb-list" value="1" type="radio" checked>
+                    input inside label
+                </label>
+            </li>
+            <li>
+                <label>
+                    <input name="cb-list" value="2" type="radio">
+                    this is a longer label that should wrap at some point
+                </label>
+            </li>
+            <li>
+                <label>
+                    <input name="cb-list" value="3" type="radio">
+                    Choice C
+                </label>
+            </li>
+        </ul>
+        <span>help text</span>
+    </div>
+</form>
+```
+</div>
+
+
+
+### layout="rows"
+
+When placing radio widgets in a row layout, it can be useful to wrap the radio
+list in a `fieldset` with a `legend`.
+
+Annotate groups that shouldn't wrap with the `nowrap` class.
+
+<div class="sample radio-list">
+<div class="sample-code w-xxs">
+<form data-layout="rows">
+    <div class="form-row">
+        <div class="form-field">
+            <fieldset>
+                <legend for="id_cb-list">Field One</legend>
+                <ul class="radio-list nowrap" id="id_cb-list">
+                    <li>
+                        <label>
+                            <input name="cb-list" value="1" type="radio" checked>
+                            Choice A
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input name="cb-list" value="2" type="radio">
+                            Choice B
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input name="cb-list" value="3" type="radio">
+                            Choice C
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input name="cb-list" value="4" type="radio">
+                            Choice D
+                        </label>
+                    </li>
+                </ul>
+            </fieldset>
+            <span>help text</span>
+        </div>
+
+        <div class="form-field">
+            <fieldset>
+                <legend for="id_cb2-list">Field Two</legend>
+                <ul class="radio-list" id="id_cb2-list">
+                    <li>
+                        <label>
+                            <input name="cb2-list" value="1" type="radio" checked>
+                            input inside label
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input name="cb2-list" value="2" type="radio">
+                            this is a somewhat longer label that shouldn't wrap
+                        </label>
+                    </li>
+                </ul>
+            </fieldset>
+            <span>help text</span>
+        </div>
+    </div>
+</form>
+</div>
+
+```html
+<form data-layout="rows">
+    <div class="form-row">
+        <div class="form-field">
+            <fieldset>
+                <legend for="id_cb-list">Field One</legend>
+                <ul class="radio-list nowrap" id="id_cb-list">
+                    <li>
+                        <label>
+                            <input name="cb-list" value="1" type="radio" checked>
+                            Choice A
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input name="cb-list" value="2" type="radio">
+                            Choice B
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input name="cb-list" value="3" type="radio">
+                            Choice C
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input name="cb-list" value="4" type="radio">
+                            Choice D
+                        </label>
+                    </li>
+                </ul>
+            </fieldset>
+            <span>help text</span>
+        </div>
+
+        <div class="form-field">
+            <fieldset>
+                <legend for="id_cb2-list">Field Two</legend>
+                <ul class="radio-list" id="id_cb2-list">
+                    <li>
+                        <label>
+                            <input name="cb2-list" value="1" type="radio" checked>
+                            input inside label
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input name="cb2-list" value="2" type="radio">
+                            this is a somewhat longer label that shouldn't wrap
+                        </label>
+                    </li>
+                </ul>
+            </fieldset>
+            <span>help text</span>
+        </div>
+    </div>
+</form>
+```
+</div>
+
+
+<div class="spacer"></div>
+
+<script>
+    import Note from '$lib/Note.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+</script>

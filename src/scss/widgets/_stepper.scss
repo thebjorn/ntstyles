@@ -1,0 +1,57 @@
+
+
+
+.stepper {
+    position: relative;
+    list-style: none;
+    counter-reset: step;
+    border-left: 1px solid currentColor;
+    
+
+    .step-number {
+        position: absolute;
+        left: -1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--accent-solid);
+        background-color: var(--accent-solid);
+        color: var(--on-accent-solid);
+        border-radius: 50%;
+        padding: 0.25rem;
+        width: 2rem;
+        aspect-ratio: 1;
+    }
+
+    .step-number svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    li {
+        margin-bottom: var(--m4);
+        margin-left: var(--m3);
+        clear: both;
+    }
+
+    &.lg {
+        margin-left: var(--m5);
+        border-left: 2px solid currentColor;
+
+        li {
+            margin-left: var(--m4);
+        }
+        .step-number {
+            left: -1.5rem;
+            width: 3rem;
+            font-size: 150%;
+            font-weight: 100;
+
+            svg {
+                width: 24px;
+                height: 24px;
+            }
+        }
+    }
+}
+

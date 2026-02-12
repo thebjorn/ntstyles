@@ -1,0 +1,78 @@
+---
+title: Fiver Icons
+icon: fa-circle-5
+done: 85
+loc: 09/misc/fiver-icons
+published: {{published}}
+date: 2024-10-24
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+<div class="fiver-icons grid grid-2-auto g4" style="max-width: 400px;">
+<div class="">
+    {#each [5, 6, 7, 8, 9, 10] as i}
+        <h2>j-{i}.svg</h2>
+        <img src="/ikn/j-{i}.svg" alt="" width={size} height={size}>
+        <img src="/ikn/j-{i}.svg" alt="" width={size/2} height={size/2}>
+    {/each}
+</div>
+<div class="">
+    {#each [1,2,3,4] as i}
+        <h2>n-{i}.svg</h2>
+        <img src="/ikn/n-{i}.svg" alt="" width={size} height={size}>
+        <img src="/ikn/n-{i}.svg" alt="" width={size/2} height={size/2}>
+    {/each}
+</div>
+</div>
+
+---
+
+<div class="fiver-icons grid grid-2-auto g4" style="max-width: 400px;">
+    <div class="regular">
+        {#each icons as icon}
+            <h2>{icon}</h2>
+            <div class="fiver-icon">
+                <img src="/ikn/{icon}.svg" alt="" width={size} height={size} />
+            </div>
+        {/each}
+    </div>
+    <div class="regular">
+        {#each icons2 as icon}
+            <h2>{icon}</h2>
+            <div class="fiver-icon">
+                <img src="/ikn/{icon}.svg" alt="" width={size} height={size} />
+            </div>
+        {/each}
+    </div>
+</div>
+
+<script>
+    import DocsHeader from "$lib/DocsHeader.svelte"
+
+    let size = 80
+
+    let icons = [
+        "Grid",
+        "Inline",
+        "Rows",
+        "Stacked",
+    ]
+    let icons2 = [
+        "Grid_02",
+        "Inline_02",
+        "Rows_02",
+        "Stacked_02",
+    ]
+</script>
+
+<style>
+    .fiver-icons {
+        img {
+            outline: 1px solid red;
+        }
+    }
+    img { display: inline; }
+</style>
+
+

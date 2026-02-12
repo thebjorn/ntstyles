@@ -1,0 +1,100 @@
+---
+title: "layout=inline"
+icon: docikn:Inline
+done: 25
+loc: 05a/forms/35-layout-inline
+published: false
+date: 2025-03-08
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+## Layout
+Different layouts can be achieved by setting the `data-layout` property of the form.
+
+
+
+
+### layout=inline (single)
+
+<Note type="todo">
+    <p>Define a button type that automatically fits
+    size-wise to the inline layout.</p>
+</Note>
+
+<div class="sample">
+    <div class="sample-code">
+        <form data-layout="inline">
+            <div class="form-field">
+                <label for="email-theme">Email</label>
+                <input type="email" id="email-theme">
+                <span>work email</span>
+            </div>
+
+            <div class="form-field">
+                <label for="password-theme">Password</label>
+                <input type="password" id="password-theme">
+                <span>At least 12 characters</span>
+            </div>
+
+            <div class="form-field">
+                <button type="submit">Submit</button>
+            </div>
+        </form>
+
+        <hr class="my4">
+
+        <p class="my4">Inline layouts work well with placeholders instead of labels.
+        (<strong>note:</strong> the label must still be present for accessibility, but
+        it can be hidden with `sr-only`)</p>
+
+        <form data-layout="inline">
+            <div class="form-field">
+                <label class="sr-only" for="email-theme">Email</label>
+                <input type="email" id="email-theme" placeholder="Email">
+                <span>work email</span>
+            </div>
+
+            <div class="form-field">
+                <label class="sr-only" for="password-theme">Password</label>
+                <input type="password" id="password-theme" placeholder="Password">
+                <span>At least 12 characters</span>
+            </div>
+
+            <div class="form-field">
+                <button type="submit">Submit</button>
+            </div>
+        </form>
+
+        <span class="form-legend">layout=inline</span>
+
+    </div>
+
+```html
+<form data-layout="inline">
+    <div class="form-field">
+        <label for="email-theme">Email</label>
+        <input type="email" id="email-theme">
+        <span>work email</span>
+    </div>
+
+    <div class="form-field">
+        <label for="password-theme">Password</label>
+        <input type="password" id="password-theme">
+        <span>At least 12 characters</span>
+    </div>
+
+    <div class="form-field">
+        <button type="submit">Submit</button>
+    </div>
+</form>
+```
+</div>
+
+
+
+<script>
+    import DocIcon from '$lib/DocIcon.svelte'
+    import Note from '$lib/Note.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+</script>

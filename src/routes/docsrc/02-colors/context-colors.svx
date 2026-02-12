@@ -1,0 +1,58 @@
+---
+title: Context colors
+icon: fa-palette
+done: 55
+loc: 05/colors/context-colors
+published: true
+date: '2024-10-23'
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+
+<div class="grid grid-2-auto g4">
+
+```html
+<div class="flex">
+    <div class="bordered box active elevation-2">active</div>
+    <div class="bordered box active selected elevation-3">active selected</div>
+</div>
+```
+
+    <div class="flex">
+        <div class="bordered box active elevation-2">active</div>
+        <div class="bordered box active selected elevation-3">active selected</div>
+    </div>
+</div>
+
+<div class="grid grid-2-auto g4">
+
+```html
+<div class="flex">
+    <div class="bordered box">selected</div>
+    <div class="bordered box selected">selected</div>
+    <div class="bordered box">selected</div>
+</div>
+```
+
+    <div class="flex">
+        <div class="bordered box">selected</div>
+        <div class="bordered box selected">selected</div>
+        <div class="bordered box">selected</div>
+    </div>
+
+</div>
+
+<style>
+    .box {
+        padding: var(--p4);
+        margin: var(--p2);
+        width: 200px;
+    }
+</style>
+
+<script>
+    import Src from "$lib/Src.svelte";
+    import DocsHeader from "$lib/DocsHeader.svelte";
+</script>
+

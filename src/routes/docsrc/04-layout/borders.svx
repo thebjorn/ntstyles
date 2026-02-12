@@ -1,0 +1,81 @@
+---
+title: Borders
+icon: fa-border-all
+done: 85
+loc: 04/layout/borders
+published: {published}
+date: 2024-10-27
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date}
+    src={["utils/_borders.scss"]}
+/>
+
+## Simple single borders
+
+These classes are distinct from the `.bordered` class (which picks up border radius etc. from the theme).
+
+They can be use e.g. for
+
+<CodeExample>
+<div>
+    <div class="border-bottom fs-xl3 fw6">
+        text
+    </div>
+</div>
+</CodeExample>
+
+By default they get the theme's (accent) border color.
+(note: the boxes below are styled with `background-color: var(--accent-bg);`)
+
+<CodeExample>
+    <div class="p4 bg-neutral-1">
+        <div class="box border-left">.border-left</div>
+        <div class="box border-right">.border-right</div>
+        <div class="box border-top">.border-top</div>
+        <div class="box border-bottom">.border-bottom</div>
+    </div>
+</CodeExample>
+
+## Double borders
+
+<CodeExample divider={70}>
+    <div class="p4 bg-neutral-1 flex-row">
+        <div class="box border-left border-right">.border-left<br>.border-right</div>
+        <div class="box border-top border-bottom">.border-top<br>.border-bottom</div>
+    </div>
+</CodeExample>
+
+## Custom colors
+
+Use the `data-accent-color` attribute to set the border color (and the background color).
+
+<CodeExample divider={70}>
+    <div class="p4 bg-neutral-1">
+        <div data-accent-color="red" class="box border-left">.border-left</div>
+        <div data-accent-color="green" class="box border-right">.border-right</div>
+        <div data-accent-color="blue" class="box border-top">.border-top</div>
+        <div data-accent-color="yellow" class="box border-bottom">.border-bottom</div>
+    </div>
+</CodeExample>
+
+
+<script>
+    import Note from '$lib/Note.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+    import CodeExample from '$lib/CodeExample.svelte'
+    import { dedent } from '$lib/dedent'
+</script>
+
+<style>
+    .box {
+        --size: 110px;
+        display: inline-block;
+        margin: var(--m4);
+        padding: var(--p1);
+        width: var(--size);
+        height: var(--size);
+        background-color: var(--accent-bg);
+        font-size: var(--fs-sm);
+    }
+</style>

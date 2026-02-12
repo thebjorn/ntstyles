@@ -1,0 +1,165 @@
+---
+title: elevation
+icon: fa-sharp fa-regular fa-send-backward
+done: 85
+loc: 06/utilities/elevation
+published: {{published}}
+date: 2024-10-25
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+Elevation is the distance between two surfaces on the z-axis.
+
+Shadows express the degree of distance between two surfaces.
+
+Higher elevation indicates a greater importance of the element.
+
+
+
+## Levels
+
+### Raised
+
+<section class="elevation boxes on-hover my4">
+    <div class="bordered surface-2 elevation-0">elevation-0<small><br>(none)</small></div>
+    <div class="bordered surface-2 elevation-1">elevation-1<small><br>(sunken)</small></div>
+    <div class="bordered surface-2 elevation-2">elevation-2</div>
+    <div class="bordered surface-2 elevation-3">elevation-3</div>
+    <div class="bordered surface-2 elevation-4">elevation-4</div>
+    <div class="bordered surface-2 elevation-5">elevation-5</div>
+    <div class="bordered surface-2 elevation-6">elevation-6</div>
+</section>
+
+
+## When to use
+
+Use elevation to create a sense of depth between surfaces.
+
+Use elevation when a surface should be "over" another surface.
+
+<div class="grid grid-2-auto g4">
+    <div>
+        <div class="background">
+            <div class="context-menu flex flex-y" style="width: 300px;">
+                <button class="btn solid menu">
+                    menu
+                </button>
+                <menu>
+                    <li>menu item 1</li>
+                    <li>menu item 2</li>
+                    <hr>
+                    <li>menu item 3</li>
+                </menu>
+            </div>
+        </div>
+    </div>
+    <div>
+
+```html
+    <div class="context-menu flex flex-y" style="width: 300px;">
+        <button class="btn solid menu">
+            menu
+        </button>
+        <menu>
+            <li>menu item 1</li>
+            <li>menu item 2</li>
+            <hr>
+            <li>menu item 3</li>
+        </menu>
+    </div
+```
+
+    </div>
+</div>
+
+## When not to use
+
+Don't use elevation for decoration only.
+
+<div class="example background tall" id="example-decoration">
+    <div class="card relative surface-2 bordered p3 flex flex-y" style="width: 300px;height:300px;">
+        <img src="/img/sad-yerbu.png" alt="sad yerbu" class="card-image elevation-4" style="width: 180px;margin-inline: auto;">
+        <footer class="card-footer" style="position: absolute;bottom: 0;width: 100%; border-top: 1px solid var(--border-color);margin-inline: calc(-1 * var(--p3));padding: var(--p3);">
+            Don't use elevation for decoration only.
+        </footer>
+    </div>
+</div>
+
+## Changes in elevation
+
+
+
+
+
+## Themeing
+
+There are two parameters that control the shadow:
+
+- `--shadow-color` the color of the shadow
+- `--shadow-strength` the opacity of the shadow
+
+
+<section class="elevation boxes on-hover my4">
+
+
+    <div class="bordered surface-2 elevation-0">elevation-0</div>
+    <div class="bordered surface-2 elevation-1">elevation-1</div>
+    <div class="bordered surface-2 elevation-2">elevation-2</div>
+    <div class="bordered surface-2 elevation-3">elevation-3</div>
+    <div class="bordered surface-2 elevation-4">elevation-4</div>
+    <div class="bordered surface-2 elevation-5">elevation-5</div>
+
+
+</section>
+
+
+<script>
+    import Note from '$lib/Note.svelte'
+    import Src from '$lib/Src.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+</script>
+
+
+<style>
+    .background {
+        width: 600px;
+        height: 280px;
+        background-color: var(--accent-bg-subtle);
+        border: 1px solid var(--accent-border);
+        border-radius: var(--border-radius);
+        padding: var(--p4);
+        margin-block: var(--m4);
+        overflow: hidden;
+    }
+
+    .background.tall {
+        height: 400px;
+    }
+
+    .boxes {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-gap: 1rem;
+        margin-bottom: 1rem;
+        margin-inline: 1rem;
+    }
+
+    .boxes > div {
+        padding: 2rem 1rem;
+        position: relative;
+        border-collapse: collapse;
+    }
+
+    .elevation {
+        grid-template-columns: repeat(7, 1fr);
+        row-gap: 3rem;
+    }
+
+    @container (width < 800px) {
+
+        .boxes {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+</style>

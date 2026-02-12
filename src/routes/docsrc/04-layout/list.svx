@@ -1,0 +1,196 @@
+---
+title: list
+icon: fa-list
+done: 85
+loc: 04/layout/list
+published: {{published}}
+date: 2024-10-24
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date}
+    alt="" src={["layout/_layout-tokens.scss"]}
+/>
+
+## list (second column grows - default)
+
+<CodeExample code={find_sample(raw_self, 'list-second-column-grows')}>
+<ul class="list bg-base-100 bordered rounded-box elevation-3">
+    <li class="px3 pt3 pb0 text-sm opacity-60 letter-spacing:wider">Most played songs this week</li>
+    <li class="list-row">
+        <div><img class="size-10 rounded-box" alt="" src="https://img.daisyui.com/images/profile/demo/1@94.webp" /></div>
+        <div>
+            <div>Dio Lupa</div>
+            <div class="text-xs uppercase font-semibold opacity-60">Remaining Reason</div>
+        </div>
+        <button class="p0 btn btn-square btn-ghost">
+            {@html play}
+        </button>
+        <button class="p0 btn btn-square btn-ghost">
+            {@html like}
+        </button>
+    </li>
+    <li class="list-row">
+        <div><img class="size-10 rounded-box" alt="" src="https://img.daisyui.com/images/profile/demo/4@94.webp" /></div>
+        <div>
+            <div>Ellie Beilish</div>
+            <div class="text-xs uppercase font-semibold opacity-60">Bears of a fever</div>
+        </div>
+        <button class="p0 btn btn-square btn-ghost">
+            {@html play}
+        </button>
+        <button class="p0 btn btn-square btn-ghost">
+            {@html like}
+        </button>
+    </li>
+    <li class="list-row">
+        <div><img class="size-10 rounded-box" alt="" src="https://img.daisyui.com/images/profile/demo/3@94.webp" /></div>
+        <div>
+            <div>Sabrino Gardener</div>
+            <div class="text-xs uppercase font-semibold opacity-60">Cappuccino</div>
+        </div>
+        <button class="p0 btn btn-square btn-ghost">
+            {@html play}
+        </button>
+        <button class="p0 btn btn-square btn-ghost">
+            {@html like}
+        </button>
+    </li>
+</ul>
+</CodeExample>
+
+## list
+(example originally from daisyui: https://daisyui.com/components/list/)
+
+<CodeExample code={find_sample(raw_self, 'list')}>
+<ul class="list bordered rounded-box elevation-3" style="xwidth: 577px;background-color: var(--neutral-1);">
+    <li class="px3 pt3 pb0 text-sm opacity-60 letter-spacing:wider">Most played songs this week</li>
+    <li class="list-row">
+        <div>
+            <img class="size-10 rounded-box" alt="" src="https://img.daisyui.com/images/profile/demo/1@94.webp">
+        </div>
+        <div class="list-col-wrap">
+            <div>Dio Lupa</div>
+            <div class="text-xs uppercase fw4 opacity-60">Remaining Reason</div>
+        </div>        
+        <p class="list-col-wrap text-sm">"Remaining Reason" became an instant hit, praised for its haunting sound and
+            emotional depth. A viral performance brought it widespread recognition, making it one of Dio Lupa’s most
+            iconic tracks.
+        </p> 
+        <button class="p0 btn btn-square btn-ghost">
+            {@html play}
+        </button>
+        <button class="p0 btn btn-square btn-ghost">
+            {@html like}
+        </button>
+    </li>
+    <li class="list-row">
+        <div><img class="size-10 rounded-box" alt="" src="https://img.daisyui.com/images/profile/demo/4@94.webp"></div>
+        <div class="list-col-wrap">
+            <div>Ellie Beilish</div>
+            <div class="text-xs uppercase fw4 opacity-60">Bears of a fever</div>
+        </div>
+        <p class="list-col-wrap text-sm">
+            "Bears of a Fever" captivated audiences with its intense energy and mysterious
+            lyrics. Its popularity skyrocketed after fans shared it widely online, earning Ellie critical acclaim.
+        </p>
+        <button class="p0 btn btn-square btn-ghost">
+            {@html play}
+        </button> 
+        <button class="p0 btn btn-square btn-ghost">
+            {@html like}
+        </button>
+    </li>
+    <li class="list-row">
+        <div><img class="size-10 rounded-box" alt="" src="https://img.daisyui.com/images/profile/demo/3@94.webp"></div>
+        <div class="list-col-wrap">
+            <div>Sabrino Gardener</div>
+            <div class="text-xs uppercase fw4 opacity-60">Cappuccino</div>
+        </div>
+        <p class="list-col-wrap text-sm">"Cappuccino" quickly gained attention for its smooth melody and relatable
+            themes. The song’s success propelled Sabrino into the spotlight, solidifying their status as a rising star.
+        </p> 
+        <button class="p0 btn btn-square btn-ghost">
+            {@html play}
+        </button>
+        <button class="p0 btn btn-square btn-ghost">
+            {@html like}
+        </button>
+    </li>
+</ul>
+</CodeExample>
+
+
+<style lang="scss">
+
+
+    .btn-square { aspect-ratio: 1; }
+
+    ul.list {
+        list-style: none;
+        margin-block: 1em;
+        
+        padding-inline-start: 0px;
+    }
+
+    .list {
+        display: flex;
+        flex-direction: column;
+        font-size: 0.875rem;
+        padding: 0;
+
+        li:last-child {
+            margin-bottom: var(--m3);
+        }
+
+
+        .list-row {
+            display: grid;
+            grid-auto-flow: column;
+            grid-template-columns: minmax(0, auto) 1fr;
+            gap: var(--g3);
+            border-radius: var(--radius-box);
+            padding: var(--p2) var(--p3);
+            position: relative;
+            word-break: break-word;
+
+            :not(.list-col-wrap) {
+                grid-row-start:1;
+            }
+        }
+
+        .list-col-wrap {
+            grid-column-start: 2;
+        }
+    }
+    
+    :is(.list>:not(:last-child).list-row,.list>:not(:last-child) .list-row):after {
+        content: "";
+        border-bottom: 1px solid;
+        inset-inline: var(--radius-box);
+        border-color:  color-mix(in srgb, var(--primary-9) 5%, transparent);
+        position: absolute;
+        bottom: 0;
+    }
+    
+    .size-10 {
+        height: var(--size-10);
+        width: var(--size-10);
+    }
+</style>
+
+
+<script>
+    import DocsHeader from "$lib/DocsHeader.svelte";
+    import YCollapsible from "$lib/components/YCollapsible.svelte";
+    import raw_self from './list.svx?raw'
+    import { find_sample } from '$lib/find-sample.ts'
+    import CodeExample from '$lib/CodeExample.svelte'
+
+    const list = [
+        { title: 'Item 1', description: 'Description 1' },
+        { title: 'Item 2', description: 'Description 2' },
+        { title: 'Item 3', description: 'Description 3' },
+    ]
+    const play = `<svg style="width: 1.2em; height: 1.2em;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" stroke="currentColor"> <path d="M6 3L20 12 6 21 6 3z"></path> </g> </svg>`
+    const like = `<svg style="width: 1.2em; height: 1.2em;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" stroke="currentColor"> <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"> </path> </g> </svg>`
+</script>

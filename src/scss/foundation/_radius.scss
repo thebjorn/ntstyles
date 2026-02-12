@@ -1,0 +1,71 @@
+@use "../atoms/raw-sizes" as *;
+
+:root {
+
+    // FIXME: use values from atoms/_raw-sizes.scss
+    @each $num, $size in $radius {
+        --radius-#{$num}: #{$size};
+    }
+
+    --radius-box: var(--radius-4);
+    --radius-field: var(--radius-2);
+    --radius-selector: var(--radius-4);
+    --radius-pill: var(--radius-round);
+    --radius-chip: var(--radius-4);
+
+    // AI suggestions:
+    --radius-button: var(--radius-2);
+    --radius-card: var(--radius-4);
+    --radius-modal: var(--radius-6);
+    --radius-tooltip: var(--radius-2);
+    
+    /* border radii that disappears when the item touches the edge of the screen */
+    --radius-conditional-1: clamp(
+        0px,
+        calc(100vw - 100%) * 1e5,
+        var(--radius-1)
+    );
+    --radius-conditional-2: clamp(
+        0px,
+        calc(100vw - 100%) * 1e5,
+        var(--radius-2)
+    );
+    --radius-conditional-3: clamp(
+        0px,
+        calc(100vw - 100%) * 1e5,
+        var(--radius-3)
+    );
+    --radius-conditional-4: clamp(
+        0px,
+        calc(100vw - 100%) * 1e5,
+        var(--radius-4)
+    );
+    --radius-conditional-5: clamp(
+        0px,
+        calc(100vw - 100%) * 1e5,
+        var(--radius-5)
+    );
+    --radius-conditional-6: clamp(
+        0px,
+        calc(100vw - 100%) * 1e5,
+        var(--radius-6)
+    );
+}
+
+@layer yoda-layout {
+    .pill {
+        border-radius: var(--radius-pill);
+    }
+
+    .rounded-box {
+        border-radius: var(--radius-box);
+    }
+
+    .radius-0, .square { border-radius: 0; }
+    @each $size, $px in $radius {
+        .radius-#{$size} { 
+            --border-radius: #{$px};
+            // border-radius: $px; 
+        }
+    }
+}

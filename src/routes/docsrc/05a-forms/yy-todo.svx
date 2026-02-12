@@ -1,0 +1,55 @@
+---
+title: "Forms: TODO"
+icon: "icons8:form"
+done: 3
+loc: 05a/forms/yy-todo
+published: false
+date: 2025-03-07
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+## Base widgets:
+
+- [x] groups of checkboxes/radios
+- [x] singular switches/checkboxes
+- [ ] overlays: dropdowns/popovers (select, datepicker, etc)
+
+## Specialty (native) widgets
+- [ ] file input
+- [ ] range input
+- [ ] color input
+- [ ] textarea
+- [ ] submit button..?
+
+## Widgets
+
+- [ ] (7) validation states
+- [ ] (8) error/validation messages, per field/widget/form
+- [ ] (9) hint/help text
+- [ ] (10) placeholders
+- [ ] (11) labels
+- [ ] (12) legends
+- [ ] (13) fieldsets
+- [ ] (14) layout
+
+## Specialty (non-native) widgets
+
+- [ ] (15) rating
+- [ ] (16) slider
+- [x] (18) switch
+- [ ] (19) toggle
+- [ ] (20) stepper
+- [ ] (21) spinner
+
+## UI flair
+- [x] (22) textfields with icon (pre/post)
+- [ ] (23) textfields with button (pre/post)
+
+
+
+<script>
+    
+    import Note from '$lib/Note.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+</script>

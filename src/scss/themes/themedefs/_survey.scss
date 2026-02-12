@@ -1,0 +1,161 @@
+// path: packages/styles/src/scss/themes/themedefs/_survey.scss
+@use "sass:map";
+@use "sass:color";
+@use "sass:math";
+@use "make-theme" as *;
+@use "../../atoms/fonts" as *;
+
+
+/*
+main: #01404F (dark blue)
+main-10pct: #e6eced (10% main)
+main-20pct: #ccd9dc (20% main)
+main-80pct: #346672 (80% main)
+
+contrast: #8ffdd4 (light green)
+text: #1b1212 (dark gray)
+background: #ffffff (white)
+
+# semantic colors
+
+success-text: #144d2b (dark green)
+success-background: #d2ffe4 (light green)
+success-graphic: #147b2f (dark green)
+
+error-text: #ad0028 (dark red)
+error-background: #ffb7c8 (light red)
+error-graphic: #c60028 (dark red)
+
+*/
+
+// specify theme
+$survey-theme: (
+    "colors": (
+        "theme-color": "runner-blue",
+        "neutral-color": "slate",
+
+        "primary-color": "runner-blue",
+        "secondary-color": "kgreen-contrast",
+        "tertiary-color": "kblue",
+
+        "semantic-colors": (
+            "success": "runner-green-passed",
+            "warning": "korange",
+            "danger": "runner-red-failed",
+            "error": "kred",
+            "info": "kindigo",
+            "neutral": "slate",
+            "negative": "orange",
+            "positive": "mint",
+            "default": "gray",
+        ),
+
+        "backgrounds": (
+            "background": (
+                "background": var(--runner-blue-1),
+            ),
+
+            // XXX: widgets..?
+            "panel": (
+                "background": var(--runner-blue-2),
+                "color": var(--on-runner-blue-2),
+                "padding": var(--theme-space-md),
+                "margin": var(--theme-space-md),
+                "hover": var(--accent-a6),
+                "active": var(--accent-a7),
+                "link-color": var(--runner-black-9),
+            ),
+        ),
+
+        "context-colors": (
+            "active": "runner-blue",
+            "selected": "runner-blue",
+            // "hover": "runner-blue",
+        ),
+
+        // color for checkboxes, radio buttons, etc.
+        "accent": "runner-blue",
+
+        "text": "runner-black-9",
+        "heading": "runner-black-9",
+        "flash": "runner-black-6",
+        "text-shy": "runner-black-11",
+        "text-inverse": "runner-black-1",
+
+        "gradients": (
+        ),
+    ),
+    "buttons": (
+    ),
+    "fonts": (
+        "text": (
+            "name": "axiforma",
+            "base": $font-base-size,
+            "scale": $typographic-scale-minor-third,
+        ),
+        "headings": (
+            "name":  "axiforma",
+            "size": (
+                // font-size, line-height pairs
+                "h1": (30pt, 36pt),
+                "h2": (20pt, 24pt),
+                "h3": (16pt, 19pt),
+                "h4": (14pt, 17pt),
+                "h5": (12pt, 14pt),
+                "h6": (10pt, 12pt)
+            ),
+        ),
+    ),
+
+    "border": (
+        // --border-color
+        // "color": "crimson-8",
+        "color": "gray-7",
+        // --border-width
+        "width": 1px,
+        // --border-radius
+        "radius": 0,
+    ),
+
+    "layout": (
+        "space": (
+            "xs": var(--p1),        // --theme-space-xs  4px
+            "sm": var(--p2),        // --theme-space-sm  8px
+            "md": var(--p3),        // --theme-space-md  16px
+            "lg": var(--p4),        // --theme-space-lg  24px
+            "xl": var(--p5),        // --theme-space-xl  32px
+        ),
+        "button": (
+            "font": (
+                "family": "axiforma",
+                "size": 12pt,
+                "line-height": 1.55,
+                "weight": 600,
+            ),
+            "border": (
+                "radius": "var(--radius-none)",
+            ),
+            "background": (
+                "light": "gray-1",
+            ),
+            "gradient": (
+            ),
+            "shadow": (
+            )
+            // "padding": [1em, .75em],
+        )
+
+    ),
+
+);
+
+
+[data-theme="survey"] {
+
+    @include make-theme($survey-theme);
+
+    --link-color: var(--kgreen-contrast-9);
+    --text-color: var(--runner-black-9);
+
+}
+

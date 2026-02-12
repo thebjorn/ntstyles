@@ -1,0 +1,67 @@
+---
+title: Content widths
+icon: fa-font
+done: 25
+loc: 03/typography/content-width
+published: false
+date: '2024-11-06'
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+Use the `content-width` utility class to set the maximum width of the (text) content.
+
+## content-width:sm
+
+<CodeExample code={dedent`
+    <div class="bordered content-width:sm">
+        {lorem.slice(0, 300)}
+    </div>
+`}>
+    <div class="content-width:sm bordered radius-0">
+        {lorem.slice(0, 300)}
+    </div>
+</CodeExample>
+
+## content-width:md
+
+<CodeExample divider={50} code={dedent`
+    <div class="content-width:md">
+        {lorem.slice(0, 500)}
+    </div>
+`}>
+    <div class="content-width:md bordered radius-0">
+        {lorem.slice(0, 500)}
+    </div>
+</CodeExample>
+
+## content-width:lg
+
+<CodeExample divider={30} code={dedent`
+    <div class="content-width:lg">
+        {lorem}
+    </div>
+`}>
+    <div class="content-width:lg bordered radius-0">
+        {lorem}
+    </div>
+</CodeExample>
+
+
+
+<script>
+    import Src from '$lib/Src.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+    import CodeExample from '$lib/CodeExample.svelte'
+    import { dedent } from '$lib/dedent'
+
+
+    const lorem = `
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent nec enim sit amet lorem laoreet suscipit. 
+        Duis quis rhoncus ligula. Morbi vel purus fringilla, fringilla libero facilisis, malesuada odio. Maecenas 
+        malesuada eu lorem vel cursus. Vivamus ac mollis turpis. Quisque vel tincidunt urna, non ultricies lacus. 
+        Nullam arcu ipsum, tristique vulputate felis eu, blandit dictum massa. Vestibulum ut orci a lorem convallis 
+        mollis malesuada sed augue. Praesent efficitur, arcu eu pulvinar imperdiet, lorem mauris auctor nisl, vitae 
+        tincidunt nisl arcu a quam. Vestibulum vitae auctor erat. Praesent blandit mauris sit amet augue imperdiet 
+        feugiat. Ut iaculis ultricies orci, sit amet venenatis lacus scelerisque sed.`
+</script>

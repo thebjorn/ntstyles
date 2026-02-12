@@ -1,0 +1,71 @@
+@use "sass:list";
+@use "../atoms" as *;
+
+$data-colors: (
+    1: "crimson",
+    2: "blue",
+    3: "brown",
+    4: "cyan",
+    5: "gold",
+    6: "orange",
+    7: "grass",
+    8: "pink",
+    9: "red",
+    10: "ruby",
+    11: "violet",
+    12: "purple",
+    13: "amber",
+);
+
+$pale-colors: (
+    1: "lightyellow",
+    2: "lightblue",
+    3: "lightgreen",
+    4: "lightcyan",
+    5: "lightgoldenrodyellow",
+    6: "lightgray",
+    7: "lightpink",
+    8: "lightsalmon",
+    9: "lightskyblue",
+    10: "lightsteelblue",
+    11: "lightcoral",
+    12: "lightseagreen",
+    13: "palegoldenrod",
+    14: "palegreen",
+    15: "paleturquoise",
+    16: "palevioletred",
+);
+
+$pale-background-colors: (
+    lightyellow,
+    #c3effd,
+    #bffabf,
+    lightcyan,
+    lightgoldenrodyellow,
+    #fddde4,
+    #fde4d0,
+    #cce9ff,
+    #d5e8ff,
+    #ffe0e0,
+    #5ffbef,
+    palegoldenrod,
+    palegreen,
+    #a1f6f6,
+    #ffe0ec,
+);
+$pale-background-colors-count: list.length($pale-background-colors);
+
+:root {
+    // pale colors for placeholders
+    @for $i from 1 through $pale-background-colors-count {
+        $color: list.nth($pale-background-colors, $i);
+        --on-pale-color-#{$i}: #{recommend-text-color($color)};
+        --pale-color-#{$i}: #{$color};
+    }
+
+    // colors usable for distinguishing different data categories
+    @each $num, $color in $data-colors {
+        --data-color-#{$num}: var(--#{$color}-10);
+        --on-data-color-#{$num}: var(--on-#{$color}-10);
+    }
+}

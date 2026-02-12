@@ -1,0 +1,213 @@
+/*
+    The concrete themes are imported BEFORE this file!
+*/
+
+
+/* utility classes (expects a theme to be in effect) */
+
+:root {
+    --brand-color-nt: #FDB827;
+    --brand-color-nt-text: black;
+    --brand-color-dk: #3A5FA2;
+    --brand-color-dk-text: white;
+
+    --brand-color: var(--brand-color-nt);
+    --brand-color-text: var(--brand-color-nt-text);
+
+    --color-white: white;
+    --color-black: black;
+
+    --text-color: var(--gray-12);
+    --background-color: var(--surface-1);
+    --border: var(--border-width) solid var(--border-color);
+
+
+    --elevation-5: var(--elevation-color-1) 0px 3px 5px -1px, var(--elevation-color-2) 0px 5px 8px 0px, var(--elevation-color-3) 0px 1px 14px 0px;
+    /* background-color: var(--dk-color-gray-10);
+    color: var(--dk-color-gray-1); */
+
+
+}
+
+input {
+    accent-color: var(--accent-color);
+}
+
+
+
+/* .elevation-0 {} */
+
+
+
+/*.elevation-1 {*/
+/*    !*box-shadow: var(--elevation-color-1) 0px 2px 1px -1px, var(--elevation-color-2) 0px 1px 1px 0px, var(--elevation-color-3) 0px 1px 3px 0px;*!*/
+/*    box-shadow: var(--shadow-1);*/
+/*}*/
+
+/*.elevation-2 {*/
+/*    !*box-shadow: var(--elevation-color-1) 0px 3px 1px -2px, var(--elevation-color-2) 0px 2px 2px 0px, var(--elevation-color-3) 0px 1px 5px 0px;*!*/
+/*    box-shadow: var(--shadow-2);*/
+/*}*/
+
+/*.elevation-3 {*/
+/*    !*box-shadow: var(--elevation-color-1) 0px 3px 3px -2px, var(--elevation-color-2) 0px 3px 4px 0px, var(--elevation-color-3) 0px 1px 8px 0px;*!*/
+/*    box-shadow: var(--shadow-3);*/
+/*}*/
+
+/*.elevation-4 {*/
+/*    !*box-shadow: var(--elevation-color-1) 0px 2px 4px -1px, var(--elevation-color-2) 0px 4px 5px 0px, var(--elevation-color-3) 0px 1px 10px 0px;*!*/
+/*    box-shadow: var(--shadow-4);*/
+/*}*/
+
+/*.elevation-5 {*/
+/*    !*box-shadow: var(--elevation-color-1) 0px 3px 5px -1px, var(--elevation-color-2) 0px 5px 8px 0px, var(--elevation-color-3) 0px 1px 14px 0px;*!*/
+/*    box-shadow: var(--shadow-5);*/
+/*}*/
+
+/*.elevation-6 {*/
+/*    !*box-shadow: var(--elevation-color-1) 0px 3px 5px -1px, var(--elevation-color-2) 0px 5px 8px 0px, var(--elevation-color-3) 0px 1px 14px 0px;*!*/
+/*    box-shadow: var(--shadow-6);*/
+/*}*/
+
+/*.on\:hover:where(.elevation-1, .elevation-2, .elevation-3, .elevation-4, .elevation-5, .elevation-6) {*/
+/*    box-shadow: #000000 0 0 0 0;*/
+/*    transition: box-shadow 0.3s;*/
+/*}*/
+
+/*.on\:hover:where(.elevation-1, .elevation-2, .elevation-3, .elevation-4, .elevation-5, .elevation-6):hover {*/
+/*    box-shadow: inherit;*/
+/*    transition: box-shadow 0.3s;*/
+/*}*/
+
+    /*@for $i from 1 through 6 {*/
+    /*    .elevation-#{$i} {*/
+    /*        box-shadow: var(--shadow-#{$i});*/
+    /*    }*/
+    /*    .on\:hover.elevation-#{$i} {*/
+    /*        box-shadow: black 0 0 0 0;*/
+    /*        transition: box-shadow 159ms cubic-bezier(0.4, 0, 0.2, 1);*/
+    /*    }*/
+    /*    .on\:hover.elevation-#{$i}:hover {*/
+    /*        box-shadow: var(--shadow-#{$i});*/
+    /*    }*/
+    /*}*/
+
+
+
+.elevation-1 {
+  box-shadow: var(--shadow-1);
+}
+.on\:hover.elevation-1 {
+  box-shadow: black 0 0 0 0;
+  transition: box-shadow 159ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.on\:hover.elevation-1:hover {
+  box-shadow: var(--shadow-1);
+}
+.elevation-2 {
+  box-shadow: var(--shadow-2);
+}
+.on\:hover.elevation-2 {
+  box-shadow: black 0 0 0 0;
+  transition: box-shadow 159ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.on\:hover.elevation-2:hover {
+  box-shadow: var(--shadow-2);
+}
+.elevation-3 {
+  box-shadow: var(--shadow-3);
+}
+.on\:hover.elevation-3 {
+  box-shadow: black 0 0 0 0;
+  transition: box-shadow 159ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.on\:hover.elevation-3:hover {
+  box-shadow: var(--shadow-3);
+}
+.elevation-4 {
+  box-shadow: var(--shadow-4);
+}
+.on\:hover.elevation-4 {
+  box-shadow: black 0 0 0 0;
+  transition: box-shadow 159ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.on\:hover.elevation-4:hover {
+  box-shadow: var(--shadow-4);
+}
+.elevation-5 {
+  box-shadow: var(--shadow-5);
+}
+.on\:hover.elevation-5 {
+  box-shadow: black 0 0 0 0;
+  transition: box-shadow 159ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.on\:hover.elevation-5:hover {
+  box-shadow: var(--shadow-5);
+}
+.elevation-6 {
+  box-shadow: var(--shadow-6);
+}
+.on\:hover.elevation-6 {
+  box-shadow: black 0 0 0 0;
+  transition: box-shadow 159ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.on\:hover.elevation-6:hover {
+  box-shadow: var(--shadow-6);
+}
+
+
+
+/* should be renamed to float-bottom? */
+.radius-top-0 {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-left: none;
+    border-bottom: none;
+    border-right: none;
+}
+
+
+/*
+ * Remove text-shadow in selection highlight:
+ * https://twitter.com/miketaylr/status/12228805301
+ *
+ * Customize the background color to match your design.
+ */
+
+::-moz-selection {
+    /*background: oklch(var(--color-primary-oklch) / .5) !important;*/
+    background: var(--color-primary);
+    color: var(--color-primary-text);
+    text-shadow: none;
+}
+
+::selection {
+    background: var(--color-primary);
+    color: var(--color-primary-text);
+    text-shadow: none;
+}
+
+
+
+
+
+/*
+ * A better looking default horizontal rule
+ */
+
+hr {
+    display: block;
+    height: var(--size-000);
+    border: 0;
+    border-top: var(--border-size-1) solid var(--gray-6);
+    margin: var(--size-3) 0;
+    padding: 0;
+}
+
+input:placeholder-shown {
+    text-overflow: ellipsis;
+}
+
+.drawer__panel {
+    background-color: var(--background-color-1);
+}

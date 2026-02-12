@@ -1,0 +1,38 @@
+/* fix ugly chrome scrollbar */
+
+// The chromium class is set on the body.
+.chromium {
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+
+    /* scrollbar = the background */
+    ::-webkit-scrollbar {
+        width: 5px;
+        // border-radius: calc(var(--border-radius) - 2px);
+    }
+
+    // ::webkit-scrollbar-track { }
+    // ::webkit-scrollbar-track-piece { }
+    /* corner = the part where two scrollbars meet (bottom-right) */
+    //::-webkit-scrollbar-corner { }
+
+
+    /* thumb = the part that moves */
+    ::-webkit-scrollbar-thumb {
+        background: transparent;
+        -webkit-border-radius: var(--border-radius);
+    }
+
+    :hover::-webkit-scrollbar-thumb {
+        background: #999;
+        -webkit-box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.75);
+        border-radius: 4px;
+    }
+}
+
+.firefox {
+    input[type="radio"] {
+        position: relative;
+        top: -2px;
+    }
+}

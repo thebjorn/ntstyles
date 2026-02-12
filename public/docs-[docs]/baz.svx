@@ -1,0 +1,10 @@
+---
+title: MDSVEX Test
+path: xx/testing/baz
+published: true
+date: '2024-10-23'
+---
+
+# MDSVEX Test
+
+This is a test of the mdsvex preprocessor.

@@ -1,0 +1,12 @@
+
+.elevation-0 {
+    box-shadow: none;
+}
+@for $i from 1 through 6 {
+    .elevation-#{$i} {
+        box-shadow: var(--shadow-#{$i});
+    }
+    .sink-#{$i} {
+        box-shadow: var(--inner-shadow-#{$i});
+    }
+}

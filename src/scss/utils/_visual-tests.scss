@@ -1,0 +1,32 @@
+
+
+@layer yoda-debug {
+    .debug {
+        border: 1px solid red;
+    }
+
+    .alignment {
+        --line-position: var(--line-pos, 50%);
+        --line-color: rgba(255, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        position: relative;
+        zoom: var(--zoom, 1);
+        background-color: white !important;
+        background: 
+            linear-gradient(to bottom, lightblue, lightblue 1px, transparent 1px, transparent), 
+            linear-gradient(to top, lightblue, lightblue 1px, transparent 1px, transparent);
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: calc(var(--line-position) - 0.5px);
+            width: 100%;
+            height: 1px;
+            background-color: var(--line-color);
+        }
+    }
+}
+
+

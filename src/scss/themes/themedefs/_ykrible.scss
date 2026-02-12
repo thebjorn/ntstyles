@@ -1,0 +1,126 @@
+@use "sass:map";
+@use "sass:color";
+@use "sass:math";
+@use "make-theme" as *;
+@use "../../atoms/fonts" as *;
+
+
+// specify colors for light version of theme
+$ykrible-theme: (
+    "colors": (
+        "theme-color": "kviolet",
+        "neutral-color": "slate",
+
+        "primary-color": "kviolet",
+        "secondary-color": "kviolet2",
+        "tertiary-color": "kblue",
+
+        "semantic-colors": (
+            "success": "kgreen",
+            "warning": "korange",
+            "danger": "kred",
+            "info": "kindigo",
+            "neutral": "slate",
+            "negative": "orange",
+            "positive": "mint",
+            "default": "gray",
+        ),
+
+        "context-colors": (
+            "active": "kviolet",
+            "selected": "kviolet",
+            "hover": "kviolet",
+        ),
+
+        // color for checkboxes, radio buttons, etc.
+        "accent": "kviolet",
+        "background": "kviolet-1",
+        // "background": "#e8e8ff",
+        "text": "slate-12",
+        "heading": "slate-12",
+
+        "flash": "kviolet-6",
+        "text-shy": "gray-10",
+        "text-inverse": "gray-1",
+
+        "gradients": ( // available as --gradient-theme-1, --on-gradient-theme-1, ...
+            "theme-1": ("gradient": "linear-gradient(to right, var(--kviolet-9), var(--kpurple-9))",
+                "text": "var(--on-kviolet-9)",
+            ),
+            "theme-2": ("gradient": "linear-gradient(to right, #dcc1ff, #c5d3ff)",
+                "text": "black",
+            ),
+        ),
+    ),
+    "buttons": (
+        "gradient": "linear-gradient(to bottom, var(--kviolet-1), var(--kblue-1))",
+    ),
+    "fonts": (
+        "text": (
+            "name": "sans",
+            "base": $font-base-size,
+            "scale": $typographic-scale-minor-third,
+        ),
+        "headings": (
+            "name": "sans",
+            "base": $font-base-size,
+            "scale": $typographic-scale-minor-third,
+        ),
+    ),
+
+    "border": ("color": "crimson-8",
+        "width": 1px,
+        "radius": 10px,
+    ),
+
+    "layout": (
+        "space": (
+            "sm": var(--p2),
+            "md": var(--p3),
+            "lg": var(--p4),
+        ),
+        "button": (
+            "font": (
+                "family": "sans",
+                "size": 12pt,
+                "line-height": 1.25,
+                "weight": 600,
+            ),
+            "border": (
+                "radius": "var(--radius-round)",
+            ),
+            // "padding": [1em, .75em],
+        )
+    ),
+);
+
+
+[data-theme="ykrible"] {
+
+    @include make-theme($ykrible-theme);
+
+    --background-color: #fafaff;
+    --panel-background: #e8e8ff;
+
+    // @include define-theme($ykrible-theme);
+
+
+    // @include theme-color-scale($ykrible-theme);
+    // @include theme-accent-color-scale($ykrible-theme);
+    // @include theme-neutral-scale($ykrible-theme);
+    // @include theme-semantic-colors($ykrible-theme);
+    // @include theme-fonts-headings($ykrible-theme);
+
+    // --border-color: var(--neutral-border);
+
+    // --font-family-heading: #{map.get($axiforma-fontdef, 'normal', 'semibold')};
+
+    // --font-family-h1: #{map.get($axiforma-fontdef, 'normal', 'semibold')};
+    // --font-family-h2: #{map.get($axiforma-fontdef, 'normal', 'semibold')};
+    // --font-family-h3: #{map.get($axiforma-fontdef, 'normal', 'semibold')};
+    // --font-family-h4: #{map.get($axiforma-fontdef, 'normal', 'semibold')};
+    // --font-family-h5: #{map.get($axiforma-fontdef, 'normal', 'semibold')};
+    // --font-family-h6: #{map.get($axiforma-fontdef, 'normal', 'semibold')};
+
+
+}

@@ -1,0 +1,40 @@
+@use '../atoms/color-names' as *;
+
+@layer yoda-utils {
+
+    @each $color in $defined-colors {
+        @for $i from 1 through 5 {
+            .bg-#{$color}-#{$i} {
+                background-color: var(--#{$color}-#{$i});
+            }
+        }
+    }
+    @each $color in ('primary', 'secondary', 'tertiary', 'accent', 'neutral') {
+        @for $i from 1 through 5 {
+            .bg-#{$color}-#{$i} {
+                background-color: var(--#{$color}-#{$i});
+            }
+        }
+    }
+    .bg-transparent {
+        background-color: transparent;
+    }
+    .bg-current {
+        background-color: currentColor;
+    }
+    .bg-inherit {
+        background-color: inherit;
+    }
+    .bg-black {
+        background-color: var(--black, $black);
+    }
+    .on-black {
+        color: var(--on-black, $white);
+    }
+    .bg-white {
+        background-color: var(--white, $white);
+    }
+    .on-white {
+        color: var(--on-white, $black);
+    }
+}

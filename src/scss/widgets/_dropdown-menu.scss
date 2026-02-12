@@ -1,0 +1,136 @@
+@layer yoda-components {
+
+    // bits-ui dropdown-menu styles
+
+    [data-dropdown-menu-trigger] {
+
+        // defaults (you should override the --theme-xxx variables)
+        --dropdown-menu-trigger-padding: var(--theme-dropdown-menu-trigger-padding, var(--p2));
+        --dropdown-menu-trigger-gap: var(--theme-dropdown-menu-trigger-gap, var(--g1));
+        --dropdown-menu-trigger-border-radius: var(--theme-dropdown-menu-trigger-border-radius, var(--border-radius));
+        --dropdown-menu-trigger-border-width: var(--theme-dropdown-menu-trigger-border-width, var(--border-width));
+        --dropdown-menu-trigger-border-color: var(--theme-dropdown-menu-trigger-border-color, var(--border-color));
+        --dropdown-menu-trigger-background-color: var(--theme-dropdown-menu-trigger-background-color, var(--color-background));
+        --dropdown-menu-trigger-color: var(--theme-dropdown-menu-trigger-color, var(--color-text));
+        --dropdown-menu-trigger-font-size: var(--theme-dropdown-menu-trigger-font-size, var(--font-size-sm));
+        --dropdown-menu-trigger-font-weight: var(--theme-dropdown-menu-trigger-font-weight, var(--font-weight-semibold));
+        --dropdown-menu-trigger-line-height: var(--theme-dropdown-menu-trigger-line-height, var(--line-height-sm));
+        --dropdown-menu-trigger-box-shadow: var(--theme-dropdown-menu-trigger-box-shadow, var(--shadow-0));
+        --dropdown-menu-trigger-hover-box-shadow: var(--theme-dropdown-menu-trigger-hover-box-shadow, var(--shadow-1));
+        --dropdown-menu-trigger-active-box-shadow: var(--theme-dropdown-menu-trigger-active-box-shadow, var(--shadow-2));
+        --dropdown-menu-trigger-focus-box-shadow: var(--theme-dropdown-menu-trigger-focus-box-shadow, var(--shadow-3));
+        --dropdown-menu-trigger-disabled-opacity: var(--theme-dropdown-menu-trigger-disabled-opacity, var(--disabled-opacity));
+        --dropdown-menu-trigger-disabled-color: var(--theme-dropdown-menu-trigger-disabled-color, var(--color-text-disabled));
+        --dropdown-menu-trigger-disabled-background-color: var(--theme-dropdown-menu-trigger-disabled-background-color, var(--color-background-disabled));
+        --dropdown-menu-trigger-disabled-border-color: var(--theme-dropdown-menu-trigger-disabled-border-color, var(--color-border-disabled));
+        --dropdown-menu-trigger-disabled-border-width: var(--theme-dropdown-menu-trigger-disabled-border-width, var(--border-width));
+        --dropdown-menu-trigger-disabled-border-radius: var(--theme-dropdown-menu-trigger-disabled-border-radius, var(--border-radius));
+        --dropdown-menu-trigger-disabled-border-style: var(--theme-dropdown-menu-trigger-disabled-border-style, var(--border-style));
+        --dropdown-menu-trigger-disabled-border-color: var(--theme-dropdown-menu-trigger-disabled-border-color, var(--color-border-disabled));
+        --dropdown-menu-trigger-disabled-border-width: var(--theme-dropdown-menu-trigger-disabled-border-width, var(--border-width));
+        --dropdown-menu-trigger-disabled-border-radius: var(--theme-dropdown-menu-trigger-disabled-border-radius, var(--border-radius));
+        --dropdown-menu-trigger-disabled-border-style: var(--theme-dropdown-menu-trigger-disabled-border-style, var(--border-style));
+
+        // end of defaults
+
+        // dropdown menu trigger
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--dropdown-menu-trigger-gap);
+        padding: var(--dropdown-menu-trigger-padding) calc(2ch + var(--dropdown-menu-trigger-padding)) var(--dropdown-menu-trigger-padding) var(--dropdown-menu-trigger-padding) !important;
+        border-radius: var(--dropdown-menu-trigger-border-radius);
+        border: var(--dropdown-menu-trigger-border-width) solid var(--dropdown-menu-trigger-border-color) !important;
+
+        background-color: var(--dropdown-menu-trigger-background-color);
+        color: var(--dropdown-menu-trigger-color);
+        font-size: var(--dropdown-menu-trigger-font-size);
+        font-weight: var(--dropdown-menu-trigger-font-weight);
+        line-height: var(--dropdown-menu-trigger-line-height);
+        text-align: right !important;
+
+        // content: "▲▼△▽";
+
+        &:after {
+            content: "▼";   // should point down when closed
+            color: var(--primary-9);
+            display: block;
+            position: absolute;
+            top: 50%;
+            right: 1.5ch;
+            transform: translateY(-50%);
+        }
+
+        &[data-state="open"]:after {
+            content: "▲";   // should point up when open
+        }
+    }
+
+    [data-dropdown-menu-content] {
+        --dropdown-content-border-width: var(--theme-dropdown-content-border-width, var(--border-width));   
+        --dropdown-content-border-color: var(--theme-dropdown-content-border-color, var(--border-color));
+        --dropdown-content-border-radius: var(--theme-dropdown-content-border-radius, 0);
+        --dropdown-content-border-style: var(--theme-dropdown-content-border-style, solid);
+        --dropdown-content-box-shadow: var(--theme-dropdown-content-box-shadow, var(--shadow-3));
+
+        border: var(--dropdown-content-border-width) solid var(--dropdown-content-border-color);
+        border-radius: var(--dropdown-content-border-radius);
+        border-style: var(--dropdown-content-border-style);
+        box-shadow: var(--dropdown-content-box-shadow);
+
+        [data-dropdown-menu-item] {
+            cursor: pointer;
+
+            --dropdown-item-background-color: var(--theme-dropdown-item-background-color, var(--gray-1));
+            --dropdown-item-color: var(--theme-dropdown-item-color, var(--text-color));
+            --dropdown-item-padding: var(--theme-dropdown-item-padding, var(--p2));
+            --dropdown-item-border-radius: var(--theme-dropdown-item-border-radius, 0);
+            --dropdown-item-border-width: var(--theme-dropdown-item-border-width, var(--border-width));
+            --dropdown-item-border-color: var(--theme-dropdown-item-border-color, var(--color-border));
+            
+            background-color: var(--dropdown-item-background-color);
+            color: var(--dropdown-item-color);
+            padding: var(--dropdown-item-padding) calc(2 * var(--dropdown-item-padding));
+            border-radius: var(--dropdown-item-border-radius);
+            border: var(--dropdown-item-border-width) solid var(--dropdown-item-border-color);
+
+            &:hover {
+                --dropdown-item-background-color-hover: var(--theme-dropdown-item-background-color-hover, var(--hover-color, var(--primary-4)));
+                background-color: var(--dropdown-item-background-color-hover);
+            }
+        }   
+    }
+}
+
+:root {
+    --animate-accordion-down: accordion-down 0.2s ease-out;
+	--animate-accordion-up: accordion-up 0.2s ease-out;
+	--animate-caret-blink: caret-blink 1s ease-out infinite;
+	--animate-scale-in: scale-in 0.2s ease;
+	--animate-scale-out: scale-out 0.15s ease;
+	--animate-fade-in: fade-in 0.2s ease;
+	--animate-fade-out: fade-out 0.15s ease;
+	--animate-enter-from-left: enter-from-left 0.2s ease;
+	--animate-enter-from-right: enter-from-right 0.2s ease;
+	--animate-exit-to-left: exit-to-left 0.2s ease;
+	--animate-exit-to-right: exit-to-right 0.2s ease;
+
+    @keyframes accordion-down {
+		from {
+			height: 0;
+		}
+		to {
+			height: var(--bits-accordion-content-height);
+		}
+	}
+ 
+	@keyframes accordion-up {
+		from {
+			height: var(--bits-accordion-content-height);
+		}
+		to {
+			height: 0;
+		}
+	}
+ 
+}

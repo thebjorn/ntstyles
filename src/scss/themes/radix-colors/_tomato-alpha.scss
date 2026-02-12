@@ -1,0 +1,57 @@
+:root, .light, .light-theme {
+  --tomato-a1: #ff000003;
+  --on-tomato-a1: white;
+  --tomato-a2: #ff200008;
+  --on-tomato-a2: white;
+  --tomato-a3: #f52b0018;
+  --on-tomato-a3: white;
+  --tomato-a4: #ff35002c;
+  --on-tomato-a4: white;
+  --tomato-a5: #ff2e003d;
+  --on-tomato-a5: white;
+  --tomato-a6: #f92d0050;
+  --on-tomato-a6: white;
+  --tomato-a7: #e7280067;
+  --on-tomato-a7: white;
+  --tomato-a8: #db250084;
+  --on-tomato-a8: white;
+  --tomato-a9: #df2600d1;
+  --on-tomato-a9: white;
+  --tomato-a10: #d72400da;
+  --on-tomato-a10: white;
+  --tomato-a11: #cd2200ea;
+  --on-tomato-a11: white;
+  --tomato-a12: #460900e0;
+  --on-tomato-a12: white;
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    :root, .light, .light-theme {
+      --tomato-a1: color(display-p3 0.675 0.024 0.024 / 0.012);
+      --on-tomato-a1: white;
+      --tomato-a2: color(display-p3 0.757 0.145 0.02 / 0.032);
+      --on-tomato-a2: white;
+      --tomato-a3: color(display-p3 0.831 0.184 0.012 / 0.091);
+      --on-tomato-a3: white;
+      --tomato-a4: color(display-p3 0.976 0.192 0.004 / 0.165);
+      --on-tomato-a4: white;
+      --tomato-a5: color(display-p3 0.918 0.192 0.004 / 0.232);
+      --on-tomato-a5: white;
+      --tomato-a6: color(display-p3 0.847 0.173 0.004 / 0.302);
+      --on-tomato-a6: white;
+      --tomato-a7: color(display-p3 0.788 0.165 0.004 / 0.389);
+      --on-tomato-a7: white;
+      --tomato-a8: color(display-p3 0.749 0.153 0.004 / 0.499);
+      --on-tomato-a8: white;
+      --tomato-a9: color(display-p3 0.78 0.149 0 / 0.769);
+      --on-tomato-a9: white;
+      --tomato-a10: color(display-p3 0.757 0.141 0 / 0.8);
+      --on-tomato-a10: white;
+      --tomato-a11: color(display-p3 0.755 0.259 0.152);
+      --on-tomato-a11: white;
+      --tomato-a12: color(display-p3 0.335 0.165 0.132);
+      --on-tomato-a12: white;
+    }
+  }
+}

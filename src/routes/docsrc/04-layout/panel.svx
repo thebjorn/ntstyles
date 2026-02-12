@@ -1,0 +1,205 @@
+---
+title: Panel
+icon: fa-square
+done: 5
+loc: 04/layout/panel
+published: true
+date: 2024-11-12
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date}
+    src={["themes/_borders.scss"]}
+/>
+
+
+## Panel
+
+Panels are defined in `$theme.colors.backgrounds.panel.panel` 
+(they should be moved to `$theme.widgets`/`$theme.containers`/`$theme.layout`...)
+
+
+<YCollapsible label="The current definition for krible theme is...">
+
+```scss
+"panel": (
+    "background": var(--kbackground-2),
+    "color": var(--on-kbackground-2),
+    "padding": var(--theme-space-md),
+    "margin": var(--theme-space-md),
+    "hover": var(--accent-a6),
+    "active": var(--accent-a7),
+    "link-color": black,
+),
+```
+
+</YCollapsible>
+
+
+
+
+The current implementation is in `themes/_borders.scss` (should be moved to `themes/_containers.scss`...)
+
+```scss
+.panel {
+    --padding: var(--panel-padding, var(--theme-space-md));     // A
+    --margin: var(--panel-margin, var(--theme-space-md));       // B
+    --accent-bg-hover: var(--panel-hover);                      // C
+    --accent-bg-active: var(--panel-active);                    // D
+
+    position: relative;
+    padding: var(--padding);
+    margin: var(--margin);
+    border-radius: var(--border-radius);
+    background-color: var(--panel-background);
+    color: var(--on-panel-background);
+
+    a { color: var(--on-panel-background) !important; }
+
+    // redefine .full-width in panel context
+    .full-width { margin-inline: calc(-1 * var(--margin)); }
+    &.full-width { margin-inline: 0; border-radius: 0; }
+    &.full-height { margin-block: 0; border-radius: 0; }
+
+    .panel-header { margin-bottom: var(--theme-space-sm); }
+}
+```
+
+### Default panel
+
+<CodeExample>
+    <div class="bordered">
+        <div class="panel">
+            content (notice default padding (A) and margin (B) )
+        </div>
+    </div>
+</CodeExample>
+
+
+
+#### with header
+
+Note that the `.panel-header` class adds a `--theme-space-sm` below the header.
+
+<CodeExample>
+    <div class="bordered">
+        <div class="panel">
+            <div class="panel-header h3 my0">header</div>
+            content
+        </div>
+    </div>
+    <div class="bordered">
+        <div class="panel full-width">
+            content (notice that the border radius is 0)
+        </div>
+    </div>
+</CodeExample>
+
+#### Full height (no y-margins) panel
+
+<CodeExample>
+    <div class="bordered">
+        <div class="panel full-height h-full">
+            content (notice that the border radius is 0)
+        </div>
+    </div>
+</CodeExample>
+
+#### Full height panel
+
+To take up the entire height of the containing element, you can use the `h-full` class.
+
+<CodeExample>
+    <div class="bordered">
+        <div class="panel full-height h-full">
+            content (notice that the border radius is 0)
+        </div>
+    </div>
+</CodeExample>
+
+
+#### Cover containing element.
+
+To take up the entire containing element, use the four classes `full-height`, `full-width`, `h-full` and `w-full`.
+
+**NOTE:** it is intentional that the panel overflows the containing elements border radius in this case.
+
+<CodeExample>
+    <div class="bordered">
+        <div class="panel full-height full-width h-full w-full">
+            content (notice that the border radius is 0)
+        </div>
+    </div>
+</CodeExample>
+
+
+##### Width
+
+<CodeExample>
+    <div class="bordered" style="min-width:300px;">
+        <div class="panel">
+            <div class="full-width bg-red-5"
+                 style="--border-color:red; height:100px;">
+                content
+            </div>
+        </div>
+    </div>
+</CodeExample>
+
+
+##### Height
+
+
+<CodeExample>
+    <div class="bordered" style="min-width:300px;">
+        <div class="panel">
+            <div class="full-height bg-red-5"
+                 style="--border-color:red; height:100px;">
+                content
+            </div>
+        </div>
+    </div>
+</CodeExample>
+
+#### Full width/height can be set on children...
+
+This can be used to implement elements that e.g. need a horizontal line across 
+the width of the containing element.
+
+Here 
+- the `.panel-header` adds a `--theme-space-sm` below the header.
+- the `.full-width` and  `.border-bottom` classes creates a horizontal line.
+- the `style="padding-inline:var(--padding)"` ensures that the padding inside the header
+  returned to the panel default.
+
+<CodeExample code={find_sample(raw_self, 'full-width-height')}>
+    <div class="bordered" style="min-width:300px;">
+        <div class="panel">
+            <div class="full-width panel-header border-bottom" style="padding-inline:var(--padding)">
+                header {foo}
+            </div>
+            <div class="panel-content">
+                content
+            </div>
+        </div>
+    </div>
+</CodeExample>
+
+
+<script>
+    import YCollapsible from "$lib/components/YCollapsible.svelte";
+    import DocsHeader from "$lib/DocsHeader.svelte";
+    import CodeExample from "$lib/CodeExample.svelte";
+    import raw_self from './panel.svx?raw'
+    import { find_sample } from '$lib/find-sample.ts'
+
+    const foo = $state(42)
+
+    $effect(() => {
+        console.log("HMR happened")
+    })
+
+</script>
+
+<YCollapsible label="The raw code for this page is...">
+    <pre>{raw_self}</pre>
+</YCollapsible>

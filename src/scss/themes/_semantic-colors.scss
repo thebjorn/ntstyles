@@ -1,0 +1,170 @@
+@use "sass:list";
+
+@use "radix-colors" as *;
+
+// sentiment-usage-prominence-interaction
+
+// $tw-blue-200: rgb(191 219 254);         // #bfd3fe
+// $on-tw-blue-200: rgb(0 45 101);
+// $tw-blue-300: rgb(147 197 253);         // #93c5fd
+// $on-tw-blue-300: rgb(0 37 93);
+// $tw-blue-400: rgb(96 165 250);          // #60a5fa
+// $on-tw-blue-400: rgb(255 255 255);
+// $tw-blue-500: rgb(59 130 246);          // #3b82f6
+// $on-tw-blue-500: rgb(255 255 255);
+
+
+$semantic-sentiments: (
+    "positive": "grass-9",     // (green) default positive action: e.g. next in a stepping context
+    "neutral": "blue-9",       // (blue/primary/secondary) neutral actions include: navigation, cancel
+    "negative": "red-9",       // (red) undo-able actions: delete
+);
+
+// // from: https://summit.calgary.ca/visual-identity/colour/semantic-colour-palette.html
+// /*
+//     Danger and error red is for destructive interactive elements, errors,
+//     and critical messages that require users' immediate attention.
+//  */
+// $danger: #a6192e;
+// $on-danger: #fff;
+
+// /*
+//     Caution yellow lets users know there is a risk factor if they continue
+//     their action without making adjustments. Users may still be able to
+//     proceed without detrimental consequences.
+//  */
+// $caution: #ff9900;
+// $on-caution: #000;
+
+// /*
+//     Success green indicates positive state and outcome. Some examples would be
+//     a severe situation is resolved, a user action is completed or data
+//     visualization that express growth.
+//  */
+// $success: #04b34f;
+// $on-success: #000;
+
+// /*
+//     Information blue highlights important messages or elements that don't require
+//     immediate user actions. Examples include a notification banner that draws
+//     attention to a relevant new message on the page, progress bar or data
+//     visualization that express neutral information.
+//  */
+// $info: #0057b8;
+// $on-info: #fff;
+
+
+
+$semantic-colors: (
+    //          color           base    active   hover   active-hover disabled
+    "danger":   ("amber",       4,      5,       6,      7,          7,  ),
+    "warning":  ("orange",      6,      7,       8,      9,          7,  ),
+    "error":    ("red",         5,      6,       7,      8,          7,  ),
+    "success":  ("grass",       6,      7,       8,      9,          7,  ),
+    "info":     ("indigo",      6,      7,       8,      9,          7,  ),
+    "default":  ("slate",       12,     12,      11,     11,          7,  ),
+    "positive": ("grass",       9,      9,       10,     11,          7,  ),
+    "neutral":  ("slate",       11,     9,       10,     11,          7,  ),
+    "negative": ("red",         9,      9,       10,     11,          7,  ),
+);
+
+$semantic-text: (
+    //          color           base    active  hover   active-hover disabled
+    "link":     ("blue",        9,      10,     10,     11,          7,  ),
+    "action":   ("indigo",      9,      10,     10,     11,          7,  ),
+    // "shy":      ("indigo",      9,      10,     10,     11,          7,  ),     // FIXME: shy is overriden by the theme
+);
+
+@layer yoda-colors {
+    :root {
+        /* ---- semantic colors ---- */
+
+        // @each $status, $color in $semantic-text {
+        //     $name: list.nth($color, 1);
+        //     $base: list.nth($color, 2);
+        //     $active: list.nth($color, 3);
+        //     $hover: list.nth($color, 4);
+        //     $active-hover: list.nth($color, 5);
+        //     $disabled: list.nth($color, 6);
+
+        //     --text-#{$status}: var(--#{$name}-#{$base});
+        //     --text-#{$status}-active: var(--#{$name}-#{$active});
+        //     --text-#{$status}-hover: var(--#{$name}-#{$hover});
+        //     --text-#{$status}-active-hover: var(--#{$name}-#{$active-hover});
+        //     --text-#{$status}-disabled: var(--#{$name}-#{$disabled});
+        // }
+
+
+        // @each $status, $color in $semantic-colors {
+        //     $name: list.nth($color, 1);
+        //     $base: list.nth($color, 2);
+        //     $active: list.nth($color, 3);
+        //     $hover: list.nth($color, 4);
+        //     $active-hover: list.nth($color, 5);
+        //     $disabled: list.nth($color, 6);
+
+        //     --#{$status}: var(--#{$name}-#{$base});
+        //     --on-#{$status}: var(--on-#{$name}-#{$base});
+        //     --#{$status}-active: var(--#{$name}-#{$active});
+        //     --on-#{$status}-active: var(--on-#{$name}-#{$active});
+        //     --#{$status}-hover: var(--#{$name}-#{$hover});
+        //     --on-#{$status}-hover: var(--on-#{$name}-#{$hover});
+        //     --#{$status}-active-hover: var(--#{$name}-#{$active-hover});
+        //     --on-#{$status}-active-hover: var(--on-#{$name}-#{$active-hover});
+        //     --#{$status}-disabled: var(--#{$name}-#{$disabled});
+        //     --on-#{$status}-disabled: var(--on-#{$name}-#{$disabled});
+        // }
+
+        --color-light:      var(--gray-1);
+        --on-color-light:   var(--on-gray-1);
+
+        --color-dark:       var(--gray-12);
+        --on-color-dark:    var(--on-gray-12);
+    }
+
+    // define .danger, .warning, .error, .success, .info classes
+    @each $status, $color in $semantic-text {
+        .#{$status} {
+            color: var(--text-#{$status});
+
+            &on\:hover {
+               color: var(--text-#{$status}-hover);
+            }
+        }
+    }
+    .link:hover, .link.hover {
+        cursor: pointer;
+        text-decoration: underline;
+    }
+    .action:hover, .action.hover {
+        cursor: pointer;
+        outline: 1px dotted var(--gray-10);
+        border-radius: var(--border-radius);
+    }
+    .disabled {
+        cursor: default;
+        pointer-events: none;
+    }
+
+
+    @each $status, $color in $semantic-colors {
+        // @debug "status: #{$status}, color: #{$color}";
+        .#{$status} {
+            background-color: var(--#{$status});
+            color: var(--on-#{$status});
+
+            &on\:hover {
+               background-color: var(--#{$status}-hover);
+               color: var(--on-#{$status}-hover);
+            }
+
+            &:disabled, &.disabled {
+                background-color: var(--#{$status}-disabled);
+                color: var(--on-#{$status}-disabled);
+                opacity: 0.7;
+
+            }
+
+        }
+    }
+}

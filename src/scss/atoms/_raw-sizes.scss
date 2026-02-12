@@ -1,0 +1,147 @@
+
+$aspect-ratios: (
+    square: "1/1",
+    landscape: "16/9",
+    "2\\:1": "2/1",
+    "1\\:2": "1/2",
+    portrait: "4/3",
+    widescreen: "16/9",
+    ultrawide: "18/5",
+);
+
+// base spacing unit
+$space: 0.25rem;    // 4px
+
+// for breakpoints / media queries
+$screen-sizes: (
+    xxs: 240px,      // 15rem
+    xs: 360px,       // 22.5rem
+    sm: 640px,       // 40rem
+    md: 768px,       // 48rem
+    lg: 1024px,      // 64rem
+    xl: 1440px,      // 90rem
+    xxl: 1536px      // 96rem
+);
+
+// for container sizes / grid / container queries
+// 960px / 12 = 80px
+// 80px * 4 = 320px (the smallest size where it's useful to have a grid)
+$container-sizes: (
+    xs: 160px,      // 10rem
+    sm: 320px,      // 20rem
+    md: 480px,      // 30rem
+    lg: 640px,      // 40rem
+    xl: 850px,      // 53.125rem
+    xxl: 1060px,    // 66.25rem
+    xxxl: 1280px,   // 80rem
+);
+
+// for content blocks (e.g. cards, panels, forms, etc.)
+$block-sizes: (
+    9xs: 4rem,      // 64px
+    8xs: 6rem,      // 96px
+    7xs: 8rem,      // 128px
+    6xs: 10rem,     // 160px
+    5xs: 12rem,     // 192px
+    4xs: 14rem,     // 224px
+    xxxs: 16rem,    // 256px
+    xxs: 18rem,     // 288px
+    xs: 20rem,      // 320px
+    sm: 24rem,      // 384px
+    md: 28rem,      // 448px
+    lg: 32rem,      // 512px
+    xl: 36rem,      // 576px
+    xxl: 42rem,     // 672px
+    xxxl: 48rem,    // 768px
+    4xl: 56rem,     // 896px
+    5xl: 64rem,     // 1024px
+    6xl: 72rem,     // 1152px
+    7xl: 80rem,     // 1280px
+    8xl: 96rem,     // 1536px
+    9xl: 112rem,    // 1792px
+);
+
+$body-content-sizes: (
+    "sm": 20ch,
+    "md": 45ch,
+    "lg": 60ch,
+);
+
+$header-content-sizes: (
+    "sm": 20ch,
+    "md": 25ch,
+    "lg": 35ch,
+);
+
+
+$radius: (
+    0: 0,
+    1: 2px,
+    2: 4px,
+    3: 6px,
+    4: 8px,
+    5: 10px,
+    6: 12px,
+    7: 14px,
+    8: 16px,
+    9: 20px,
+    10: 24px,
+    11: 28px,
+    12: 34px,
+    round: 9999px,
+);
+
+
+$padding: (
+    0: 0,
+    1: 0.25rem,    // 4px
+    2: 0.5rem,     // 8px
+    3: 1rem,       // 16px
+    4: 1.5rem,     // 24px
+    5: 2rem,       // 32px
+    6: 2.5rem,     // 40px
+
+    7: 3rem,       // 48px (-)
+    8: 3.5rem,     // 56px (-)
+    9: 4rem,       // 64px (-)
+
+    10: 4.5rem,    // 72px (+)
+);
+
+$margin: (
+    0: 0,
+    1: 0.25rem,    // 4px
+    2: 0.5rem,     // 8px
+    3: 1rem,       // 16px
+    4: 1.5rem,     // 24px
+    5: 2rem,       // 32px
+
+    6: 2.5rem,     // 40px (-)
+    7: 3rem,       // 48px (-)
+    8: 3.5rem,     // 56px (-)
+    9: 4rem,       // 64px (-)
+
+    10: 4.5rem,    // 72px (+)
+);
+
+$gaps: (
+    0: 0,
+    1: 0.25rem,    // 4px
+    2: 0.5rem,     // 8px
+    3: 1rem,       // 16px
+    4: 1.5rem,     // 24px
+    5: 2rem,       // 32px
+    6: 2.5rem,     // 40px (-)
+    7: 3rem,       // 48px (-)
+    8: 3.5rem,     // 56px (-)
+    9: 4rem,       // 64px (-)
+);
+
+
+
+:root {
+    @each $size, $width in $container-sizes {
+        --container-#{$size}: #{$width};
+        --screen-#{$size}: #{$width};
+    }
+}

@@ -1,0 +1,482 @@
+@use "sass:map";
+@use "sass:math";
+@use "sass:meta";
+@use "sass:list";
+@use "../../atoms/fonts" as *;
+
+
+$color-usage-names: (
+    "base": "1",
+    "bg-subtle": "2",
+
+    "bg": "3",
+    "bg-hover": "4",
+    "bg-active": "5",
+    
+    "surface-1": "3",
+    "surface-2": "4",
+    "surface-3": "5",
+
+    "line": "6",
+    "border": "7",
+    "border-hover": "8",
+    "solid": "9",
+    "solid-hover": "10",
+    "text": "11",
+    "text-contrast": "12",
+);
+
+
+/** 
+ * Name a color with variations (with semantix suffixes, numbers, and alpha versions) 
+ * based on another color.
+ *
+ * @param {string} $name - the name of the color
+ * @param {string} $color - the color to name
+ */
+@mixin name-color($name, $color) {
+    @each $usage, $number in $color-usage-names {
+        --#{$name}-#{$usage}: var(--#{$color}-#{$number});
+        --#{$name}-#{$number}: var(--#{$color}-#{$number});
+        --#{$name}-a#{$number}: var(--#{$color}-a#{$number});
+
+        --on-#{$name}-#{$usage}: var(--on-#{$color}-#{$number});
+        --on-#{$name}-#{$number}: var(--on-#{$color}-#{$number});
+    }
+}
+
+@mixin create-context-colors($theme) {
+    $context-colors: map.get($theme, "colors", "context-colors");
+    @each $name, $color in $context-colors {
+        @include name-color($name, $color);
+    }
+}
+
+
+@mixin color-name-number($name, $color) {
+    @for $i from 1 through 12 {
+        --#{$name}-#{$i}: var(--#{$color}-#{$i});
+        --on-#{$name}-#{$i}: var(--on-#{$color}-#{$i});
+        --#{$name}-a#{$i}: var(--#{$color}-a#{$i});
+        --on-#{$name}-a#{$i}: var(--on-#{$color}-a#{$i});
+    }
+}
+
+
+// get key from map, or return default if key is not found
+
+@function get-default($map, $key, $default: null) {
+    $res: map.get($map, $key);
+    @if $res == null {
+        @return $default;
+    }
+    @else {
+        @return $res;
+    }
+}
+
+
+// validate that the theme has all required elements
+// FIXME: (and fill in missing elements with defaults...?)
+@mixin validate-theme($theme) {
+    $theme-colors: map.get($theme, "colors");
+    $theme-color: map.get($theme-colors, "theme-color");
+    @if $theme-color == null {
+        @error "Theme color is not defined.";
+    }
+    $theme-neutral-color: map.get($theme-colors, "neutral-color");
+    @if $theme-neutral-color == null {
+        @error "Theme neutral color is not defined.";
+    }
+    // validate fonts
+    $theme-fonts: map.get($theme, "fonts");
+    @if $theme-fonts == null {
+        @error "Theme fonts are not defined.";
+    }
+    
+}
+
+
+
+/** 
+ *   set standard color names suffixes for theme, accent, neutral, 
+ *   selected, hover, primary, secondary, tertiary
+ */
+@mixin std-color-names($theme) {
+    $theme-colors: map.get($theme, "colors");
+    $theme-color: map.get($theme-colors, "theme-color");
+    $theme-neutral-color: map.get($theme-colors, "neutral-color");
+    $theme-selected-color: map.get($theme-colors, "selected-color");
+    $theme-hover-color: get-default($theme-colors, "hover-color", $theme-selected-color);
+    $theme-primary-color: map.get($theme-colors, "primary-color");
+    $theme-secondary-color: map.get($theme-colors, "secondary-color");
+    $theme-tertiary-color: map.get($theme-colors, "tertiary-color");
+
+    @include name-color("theme", $theme-color);
+    @include name-color("accent", $theme-color);
+
+    @include name-color("neutral", $theme-neutral-color);
+    @include name-color("selected", $theme-selected-color);
+    @include name-color("hover", $theme-hover-color);
+    
+    @include name-color("primary", $theme-primary-color);
+
+    @include name-color("secondary", $theme-secondary-color);
+    @include color-name-number("secondary", $theme-secondary-color);
+
+    @include name-color("tertiary", $theme-tertiary-color);
+
+
+    // provide a way to get the color name to the page/docs
+    // usage: <h3 class="accent-name">Accent</h3>
+    .accent-name::after {
+        font-size: 80%;
+        color: var(--gray-10);
+        content: " (#{$theme-color})";
+    }
+    .neutral-name::after {
+        font-size: 80%;
+        color: var(--gray-10);
+        content: " (#{$theme-neutral-color})";
+    }
+    .primary-name::after {
+        font-size: 80%;
+        color: var(--gray-10);
+        content: " (#{$theme-primary-color})";
+    }
+    .secondary-name::after {
+        font-size: 80%;
+        color: var(--gray-10);
+        content: " (#{$theme-secondary-color})";
+    }
+    .tertiary-name::after {
+        font-size: 80%;
+        color: var(--gray-10);
+        content: " (#{$theme-tertiary-color})";
+    }
+}
+
+
+/** set font variables for regular text for theme */
+@mixin theme-fonts-text($theme) {
+    $theme-fonts: map.get($theme, "fonts");
+
+    $text-font: map.get($theme-fonts, "text");
+    $text-font-name: map.get($text-font, "name");
+    $text-font-family: map.get($font-families, $text-font-name);
+    --font-family-text: #{$text-font-family};
+    --font-size-text: #{get-default($text-font, "base", $font-base-size)};
+    --font-weight-text: #{get-default($text-font, "weight", "normal")};
+    --font-lineheight-text: #{get-default($text-font, "lineheight", 1.5)};
+
+    // FIXME: move concrete values somewhere else?
+    font-family: var(--font-family-text);
+    font-size: var(--font-size-text);
+    font-weight: var(--font-weight-text);
+    line-height: var(--font-lineheight-text);
+}
+
+/** set font variables for headings for theme */
+@mixin theme-fonts-headings($theme) {
+    $theme-fonts: map.get($theme, "fonts");
+
+    $headings-font: map.get($theme-fonts, "headings");
+    $headings-font-name: map.get($headings-font, "name");
+    $headings-font-family: map.get($font-families, $headings-font-name);
+    --font-family-headings: #{$headings-font-family};
+
+    @for $i from 1 through 6 {
+        --font-family-h#{$i}: #{$headings-font-family};
+    }
+
+    @if (map.has-key($headings-font, "scale")) {
+        $base: map.get($headings-font, "base");
+        $scale: map.get($headings-font, "scale");
+        @for $i from 1 through 6 {
+            // @debug $i, $base, $scale, $base * math.pow($scale, (6 - $i));
+            --font-size-h#{$i}: #{$base * math.pow($scale, (6 - $i))};
+            --line-height-h#{$i}: 1.1;
+        }
+    }
+
+    @if (map.has-key($headings-font, "size")) {
+        $size: map.get($headings-font, "size");
+        @each $header, $fsize in $size {
+            $font-size: list.nth($fsize, 1);
+            $line-height: list.nth($fsize, 2);
+            --font-size-#{$header}: #{$font-size};
+            --line-height-#{$header}: #{$line-height};
+        }
+    }
+}
+
+/** set basic color variables for theme */
+@mixin theme-basics($theme) {
+    $theme-colors: map.get($theme, "colors");
+    $theme-color: map.get($theme, "colors", "theme-color");
+
+    $background-color: get-default($theme-colors, "background", "theme-base");
+}
+
+/** set semantic color variables for theme */
+@mixin theme-semantic-colors($theme) {
+    $semantic-colors: map.get($theme, "colors","semantic-colors");
+    @each $name, $color in $semantic-colors {
+        $base: 9;
+        $active: $base + 1;
+        $hover: $base + 2;
+        --#{$name}: var(--#{$color}-#{$base});
+        --on-#{$name}: var(--on-#{$color}-#{$base});
+        --#{$name}-active: var(--#{$color}-#{$active});
+        --on-#{$name}-active: var(--on-#{$color}-#{$active});
+        --#{$name}-hover: var(--#{$color}-#{$hover});
+        --on-#{$name}-hover: var(--on-#{$color}-#{$hover});
+
+        @include name-color($name, $color);
+
+        // provide a way to get the color name to the page/docs
+        // usage: <h3 class="success-name">Success</h3>
+        .#{$name}-name::after {
+            font-size: 80%;
+            color: var(--gray-10);
+            content: " (#{$color})";
+        }
+    }
+}
+
+/** 
+ * Create --<name>-1 through --<name>-n 
+ * corresponding to --<$color>-<$start> through --<$color>-<$end>
+ */
+@mixin named-color-range($name, $color, $start, $end) {
+    @for $i from $start through $end {
+        --#{$name}-#{$i - $start + 1}: var(--#{$color}-#{$i});
+    }
+}
+
+/** set colors for theme */
+@mixin set-colors($theme) {
+    $theme-colors: map.get($theme, "colors");
+    $primary-color: map.get($theme-colors, "primary-color");
+    $secondary-color: map.get($theme-colors, "secondary-color");
+    $tertiary-color: map.get($theme-colors, "tertiary-color");
+
+    --background-color: var(--#{map.get($theme, "colors", "background")});
+    --text-color: var(--on-#{map.get($theme, "colors", "background")});
+
+    --heading-color: var(--#{map.get($theme, "colors", "heading")});
+    --hover-color: var(--#{map.get($theme, "colors", "hover")});
+    --accent-color: var(--#{map.get($theme, "colors", "accent")});
+
+    @include named-color-range("primary", $primary-color, 1, 12);
+    @include named-color-range("secondary", $secondary-color, 1, 12);
+    @include named-color-range("tertiary", $tertiary-color, 1, 12);
+    @include named-color-range("surface", $primary-color, 1, 4);
+    @include named-color-range("container-a", $primary-color, 2, 6);
+    @include named-color-range("container-b", $secondary-color, 2, 9);
+    @include named-color-range("container-d", $tertiary-color, 2, 9);
+
+    // --accent-color: var(--#{map.get($theme, "colors", "accent-color")});
+    // --selected-color: var(--#{map.get($theme, "colors", "selected-background")});
+    // --on-selected-color: var(--on-#{map.get($theme, "colors", "selected-color-text")});
+    --text-color-shy: var(--gray-10);
+    --text-color-inverse: var(--gray-12);
+
+    // FIXME: move concrete values somewhere else?
+    background-color: var(--background-color);
+    color: var(--text-color);
+    accent-color: var(--accent-color);
+
+    // FIXME: move concrete values somewhere else?
+    h1, h2, h3, h4, h5, h6 {
+        color: var(--heading-color);
+    }
+}
+
+/** set container colors for theme */
+@mixin container-colors($theme) {
+    $theme-colors: map.get($theme, "colors");
+    $theme-primary-color: map.get($theme-colors, "primary-color");
+    $theme-secondary-color: map.get($theme-colors, "secondary-color");
+    $theme-tertiary-color: map.get($theme-colors, "tertiary-color");
+
+
+    @each $container, $color in $theme-containers {
+        --container-#{$container}-color: var(--#{$color});
+    }
+}
+
+/** set border variables for theme */
+@mixin set-border($theme) {
+    $theme-border: map.get($theme, "border");
+    --border-color: var(--#{map.get($theme, "border", "color")});
+    --border-width: #{map.get($theme, "border", "width")};
+    --border-radius: #{map.get($theme, "border", "radius")};
+    --border-solid: var(--border-width) solid var(--border-color);
+    --border-solid-hover: var(--border-width) solid var(--border-color-hover);
+    --border-solid-neutral: var(--border-width) solid var(--neutral-border);
+    --border-solid-hover-neutral: var(--border-width) solid var(--neutral-border-hover);
+    --border: var(--border-solid);
+}
+
+/** set focus ring variables for theme 
+    to disable, set theme config to:
+    "focus": (
+        "outline-color": none,
+        "outline-width": 0,
+        "outline-offset": 0,
+    ),
+*/
+@mixin set-focus($theme) {
+    $theme-focus: map.get($theme, "focus");
+    @if $theme-focus != null {
+        --focus-outline-color: #{map.get($theme-focus, "outline-color")};
+        --focus-outline-width: #{map.get($theme-focus, "outline-width")};
+        --focus-outline-offset: #{map.get($theme-focus, "outline-offset")};
+    }
+    @else {
+        --focus-outline-color: var(--accent-9);
+        --focus-outline-width: 2px;
+        --focus-outline-offset: 2px;
+    }
+}
+
+/** set gradient variables for theme */
+@mixin theme-gradients($theme) {
+    $theme-gradients: map.get($theme, "colors", "gradients");
+    @if $theme-gradients != null {
+        @each $gradient-name, $gradient in $theme-gradients {
+            --gradient-#{$gradient-name}: #{map.get($gradient, "gradient")};
+            --on-gradient-#{$gradient-name}: #{map.get($gradient, "text")};
+        }
+    } 
+    @else {
+        --gradient-theme-1: linear-gradient(to right, var(--primary-6) 61.8% , var(--secondary-6));
+        --on-gradient-theme-1: var(--on-primary-6);
+    
+        --gradient-theme-2: linear-gradient(to right, var(--primary-6) 61.8% , var(--secondary-6));
+        --on-gradient-theme-2: var(--on-primary-6);
+    
+        --gradient-theme-3: linear-gradient(to right, var(--primary-6) 61.8% , var(--tertiary-6));
+        --on-gradient-theme-3: var(--on-primary-6);
+    
+        --gradient-theme-4: linear-gradient(to right, var(--primary-6) 61.8% , var(--primary-9));
+        --on-gradient-theme-4: var(--on-primary-6);
+    
+        --gradient-theme-5: linear-gradient(to right, var(--primary-9) 61.8% , var(--primary-6));
+        --on-gradient-theme-5: var(--on-primary-6);
+    
+        --gradient-theme-6: linear-gradient(to right, var(--primary-6) 61.8% , var(--primary-5));
+        --on-gradient-theme-6: var(--on-primary-6);
+    }
+
+}
+
+/** set layout variables for theme */
+@mixin create-layout($theme) {
+    $theme-space: map.get($theme, "layout", "space");
+    @if $theme-space != null {
+        @each $space, $value in $theme-space {
+            --theme-space-#{$space}: #{$value};
+        }
+    }
+    // $theme-panel: map.get($theme-layout, "panel");
+    // @each $panel, $value in $theme-panel {
+    //     --panel-#{$panel}: #{$value};
+    // }
+}
+
+@mixin create-button($theme) {
+    $theme-button-font: map.get($theme, "layout", "button", "font");
+    @if $theme-button-font != null {
+        --theme-btn-font-family: #{map.get($theme-button-font, "family")};
+        --theme-btn-font-size: #{map.get($theme-button-font, "size")};
+        --theme-btn-line-height: #{map.get($theme-button-font, "line-height")};
+        --theme-btn-font-weight: #{map.get($theme-button-font, "weight")};
+    }
+    $theme-button-border: map.get($theme, "layout", "button", "border");
+    @if $theme-button-border != null {
+        --theme-btn-border-radius: #{map.get($theme-button-border, "radius")};
+    }
+    $theme-button-padding: map.get($theme, "layout", "button", "padding");
+    @if $theme-button-padding != null {
+        @if meta.type-of($theme-button-padding) == list {
+            --theme-btn-padding-x: #{list.nth($theme-button-padding, 1)};
+            --theme-btn-padding-y: #{list.nth($theme-button-padding, 2)};
+        }
+        @else {
+            @each $size, $value in $theme-button-padding {
+                --theme-btn-padding-#{$size}-x: #{list.nth($value, 1)};
+                --theme-btn-padding-#{$size}-y: #{list.nth($value, 2)};
+            }
+        }
+        // --theme-btn-padding-x: #{map.get($theme-button-padding, "md", "x")};
+        // --theme-btn-padding-y: #{map.get($theme-button-padding, "md", "y")};
+    }
+
+    $theme-button-gradient: map.get($theme, "layout", "button", "gradient");
+    @if $theme-button-gradient != null {
+        @each $name, $gradient in $theme-button-gradient {
+            --theme-btn-gradient-#{$name}: #{$gradient};
+        }
+    }
+    $theme-button-shadow: map.get($theme, "layout", "button", "shadow");
+    @if $theme-button-shadow != null {
+        @each $name, $shadow in $theme-button-shadow {
+            // @debug "--theme-btn-shadow-", $name, $shadow;
+            --theme-btn-shadow-#{$name}: #{$shadow};
+        }
+    }
+
+    $theme-button-background: map.get($theme, "layout", "button", "background");
+    @if $theme-button-background != null {
+        @each $name, $background in $theme-button-background {
+            --theme-btn-background-#{$name}: #{$background};
+        }
+    }
+}
+
+@mixin theme-backgrounds($theme) {
+    $theme-backgrounds: map.get($theme, "colors", "backgrounds");
+    @if $theme-backgrounds != null {
+        $background: map.get($theme-backgrounds, "background");
+        @if $background != null {
+            --background-color: #{map.get($background, "background")};
+        }
+        $panel: map.get($theme-backgrounds, "panel");
+        @if $panel != null {
+            --panel-background: #{map.get($panel, "background")};
+            --on-panel-background: #{map.get($panel, "color")};
+            --panel-padding: #{map.get($panel, "padding")};
+            --panel-margin: #{map.get($panel, "margin")};
+            --panel-hover: #{map.get($panel, "hover")};
+            --panel-active: #{map.get($panel, "active")};
+            --panel-link-color: #{map.get($panel, "link-color")};
+        }
+    }
+}
+
+@mixin make-theme($theme) {
+    @include validate-theme($theme);
+
+    @include std-color-names($theme);
+    @include set-colors($theme);
+    @include theme-semantic-colors($theme);
+    @include create-context-colors($theme);
+    
+    @include theme-fonts-text($theme);
+    @include theme-fonts-headings($theme);
+    
+    @include set-border($theme);
+    @include set-focus($theme);
+    @include create-layout($theme);
+    @include theme-gradients($theme);
+    @include create-button($theme);
+
+    @include theme-backgrounds($theme);
+
+    // @include theme-basics($theme);
+
+}
+
+// L450

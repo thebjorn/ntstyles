@@ -1,0 +1,94 @@
+// info: #f5be00
+
+:root, .light, .light-theme {
+    --kyellow-1: #fefdfb;
+    --on-kyellow-1: black;
+    --kyellow-2: #fffae9;
+    --on-kyellow-2: black;
+    --kyellow-3: #fff3bf;
+    --on-kyellow-3: black;
+    --kyellow-4: #ffe999;
+    --on-kyellow-4: black;
+    --kyellow-5: #ffdf74;
+    --on-kyellow-5: black;
+    --kyellow-6: #fbd371;
+    --on-kyellow-6: black;
+    --kyellow-7: #e8c262;
+    --on-kyellow-7: black;
+    --kyellow-8: #d6aa31;
+    --on-kyellow-8: black;
+    --kyellow-9: #ffc800;
+    --on-kyellow-9: black;
+    --kyellow-10: #f6bf05;
+    --on-kyellow-10: black;
+    --kyellow-11: #997000;
+    --on-kyellow-11: white;
+    --kyellow-12: #463a1c;
+    --on-kyellow-12: white;
+  
+    --kyellow-a1: #c0800004;
+    --on-kyellow-a1: black;
+    --kyellow-a2: #ffc60016;
+    --on-kyellow-a2: black;
+    --kyellow-a3: #ffd00040;
+    --on-kyellow-a3: black;
+    --kyellow-a4: #ffc80066;
+    --on-kyellow-a4: black;
+    --kyellow-a5: #ffc5008b;
+    --on-kyellow-a5: black;
+    --kyellow-a6: #f8b0008e;
+    --on-kyellow-a6: black;
+    --kyellow-a7: #da9c009d;
+    --on-kyellow-a7: black;
+    --kyellow-a8: #cc9600ce;
+    --on-kyellow-a8: black;
+    --kyellow-a9: #ffc800;
+    --on-kyellow-a9: black;
+    --kyellow-a10: #f6be00fa;
+    --on-kyellow-a10: black;
+    --kyellow-a11: #997000;
+    --on-kyellow-a11: white;
+    --kyellow-a12: #2f2200e3;
+  
+    --kyellow-contrast: #2a2009;
+    --kyellow-surface: #fff9e4cc;
+    --kyellow-indicator: #ffc800;
+    --kyellow-track: #ffc800;
+  }
+  
+  @supports (color: color(display-p3 1 1 1)) {
+    @media (color-gamut: p3) {
+      :root, .light, .light-theme {
+        --kyellow-1: oklch(99.4% 0.0029 87.47);
+        --kyellow-2: oklch(98.6% 0.0242 87.47);
+        --kyellow-3: oklch(96.9% 0.0701 87.47);
+        --kyellow-4: oklch(94.6% 0.1056 87.47);
+        --kyellow-5: oklch(91.9% 0.1343 87.47);
+        --kyellow-6: oklch(88.1% 0.1249 87.47);
+        --kyellow-7: oklch(82.8% 0.1222 87.47);
+        --kyellow-8: oklch(75.9% 0.1403 87.47);
+        --kyellow-9: oklch(86.2% 0.18 87.47);
+        --kyellow-10: oklch(83.1% 0.1693 87.47);
+        --kyellow-11: oklch(57% 0.1434 87.47);
+        --kyellow-12: oklch(35.2% 0.0479 87.47);
+  
+        --kyellow-a1: color(display-p3 0.7569 0.5137 0.0235 / 0.016);
+        --kyellow-a2: color(display-p3 0.9529 0.7529 0.0078 / 0.079);
+        --kyellow-a3: color(display-p3 0.9686 0.7961 0.0039 / 0.228);
+        --kyellow-a4: color(display-p3 0.9569 0.7725 0.0039 / 0.361);
+        --kyellow-a5: color(display-p3 0.9608 0.749 0.0039 / 0.483);
+        --kyellow-a6: color(display-p3 0.9255 0.6667 0 / 0.502);
+        --kyellow-a7: color(display-p3 0.7961 0.5804 0 / 0.557);
+        --kyellow-a8: color(display-p3 0.7373 0.5412 0 / 0.71);
+        --kyellow-a9: color(display-p3 0.9529 0.7137 0 / 0.73);
+        --kyellow-a10: color(display-p3 0.9059 0.6706 0 / 0.742);
+        --kyellow-a11: color(display-p3 0.5098 0.3608 0 / 0.863);
+        --kyellow-a12: color(display-p3 0.1608 0.1176 0 / 0.875);
+  
+        --kyellow-contrast: #2a2009;
+        --kyellow-surface: color(display-p3 1 0.9765 0.898 / 0.8);
+        --kyellow-indicator: oklch(86.2% 0.18 87.47);
+        --kyellow-track: oklch(86.2% 0.18 87.47);
+      }
+    }
+  }

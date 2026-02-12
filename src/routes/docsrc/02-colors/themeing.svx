@@ -1,0 +1,304 @@
+---
+title: Themeing
+icon: fa-palette
+done: 35
+loc: 02/colors/themeing
+published: true
+date: '2024-10-30'
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+
+## Themeing
+
+All color props (e.g. `--accent-bg`) have a corresponding `--on-color-prop` (e.g. `--on-accent-bg`) 
+indicating a safe text color to use on the background.
+
+### Color property names
+
+The color props have names accordin to where they should be used:
+
+| prop  | description  | swatch |
+|---|---|---|
+| `--accent-bg-subtle` | a subtle background color | <div class="swatch accent-bg-subtle">--accent-bg-subtle</div> |
+| `--accent-bg` | a normal background color | <div class="swatch accent-bg">--accent-bg</div> |
+| `--accent-bg-hover` | the normal background color when hovered | <div class="swatch accent-bg-hover">--accent-bg-hover</div> |
+| `--accent-bg-active` | the normal background color when active | <div class="swatch accent-bg-active">--accent-bg-active</div> |
+| `--accent-line` | a line color (dividing elements) | <div class="swatch accent-line">--accent-line</div> |
+| `--accent-border` | a border color (a line around elements) | <div class="swatch accent-border">--accent-border</div> |
+| `--accent-border-hover` | a border color with a hover state | <div class="swatch accent-border-hover">--accent-border-hover</div> |
+| `--accent-solid` | a solid color | <div class="swatch accent-solid">--accent-solid</div> |
+| `--accent-solid-hover` | a solid color with a hover state | <div class="swatch accent-solid-hover">--accent-solid-hover</div> |
+| `--accent-text` | a text color | <div class="swatch accent-text">--accent-text</div> |
+| `--accent-text-contrast` | a text color with a contrast | <div class="swatch accent-text-contrast">--accent-text-contrast</div> |
+| `--accent-surface` | a surface color for the entire page (or other large areas) | <div class="swatch accent-surface">--accent-surface</div> |
+
+
+#### Look and feel
+
+These define the general look and feel of the theme.
+
+<Swatch color="theme" />
+<Swatch color="accent" />
+&nbsp;
+<Swatch color="primary" />
+<Swatch color="secondary" />
+<Swatch color="tertiary" />
+
+#### Generic sentiment
+
+These define colors that are used to define sentiment classes.
+Neutral is a gray color that can also be used generically.
+
+<Note type="important">
+
+    Use `--neutral-*` instead of `--gray-*`!.
+
+</Note>
+
+<Swatch color="neutral" />
+<Swatch color="negative" />
+<Swatch color="positive" />
+
+
+#### Semantic colors
+
+<Swatch color="success" />
+<Swatch color="warning" />
+<Swatch color="danger" />
+<Swatch color="info" />
+
+#### States
+
+<Swatch color="selected" />
+<Swatch color="hover" />
+
+
+### Semantic colors
+
+And similarly for `--success-*`, `--warning-*`, `--error-*`, and `--info-*`.
+
+<Note type="info">
+
+    All have a corresponding `--on-success-*` etc.
+
+</Note>
+
+<Note type="important">
+
+    The `--selected-*` colors are used for the selected state of components.
+
+</Note>
+
+<Note type="important">
+
+    The `--hover-*` colors are used for the hover state of components.
+
+</Note>
+
+Theme definitions are found in `src/scss/themes/themedefs`. See [Krible theme](#krible-theme) below for an example.
+
+The theme definitions are processed into a number of CSS variables.
+
+## Classes
+
+There are classes for the semantic colors:
+
+- `.success`
+- `.warning`
+- `.error`
+- `.info`
+
+as well as for
+
+- `.selected`
+- `.hover`
+
+## Data accent colors
+
+If you add a data attribute `data-accent-color="red"` 
+
+<Note type="important">
+
+    **Note:** this is the red defined in the color definitions, not `#ff0000`!
+
+</Note>
+
+to an element, the corresponding color variables
+will change values, i.e. `--accent-bg`, `--on-accent-bg`, etc. will no longer be the theme values,
+but the corresponding `--red-*` values.
+
+```html
+    <div class="container">
+        <div>Theme</div>
+        <div data-accent-color="red">Red</div>
+        <div data-accent-color="green">Green</div>
+        <div data-accent-color="indigo">Indigo</div>
+        <div data-accent-color="pink">Pink</div>
+    </div>
+
+
+    <style>
+        .container div {
+            width: 100px; aspect-ratio: 1; margin: var(--p2); display: inline-block;
+
+            background-color: var(--accent-bg);
+            color: var(--accent-text);
+            border: 1px solid var(--accent-border);
+        }
+    </style>
+```
+
+<div class="data-container c1">
+    <div>Theme</div>
+    <div data-accent-color="red">Red</div>
+    <div data-accent-color="green">Green</div>
+    <div data-accent-color="indigo">Indigo</div>
+    <div data-accent-color="pink">Pink</div>
+</div>
+
+Similarly, if you style it with
+
+```scss
+    background-color: var(--accent-solid);
+    color: var(--on-accent-solid);
+```
+
+
+<div class="data-container c2">
+    <div>Theme</div>
+    <div data-accent-color="red">Red</div>
+    <div data-accent-color="green">Green</div>
+    <div data-accent-color="indigo">Indigo</div>
+    <div data-accent-color="pink">Pink</div>
+</div>
+
+
+<script>
+    import Note from '$lib/Note.svelte';
+    import krible_theme from '../../../scss/themes/themedefs/_krible.scss?raw';
+    import Swatch from '$lib/Swatch.svelte';
+    import Src from '$lib/Src.svelte';
+    import ColorSample from '$lib/ColorSample.svelte';
+    import ColorScale from '$lib/ColorScale.svelte';
+    import CodeExample from '$lib/CodeExample.svelte';
+    import DocsHeader from '$lib/DocsHeader.svelte';
+
+
+    const accent_colors = [
+        "amber",
+        "blue",
+        "bronze",
+        "brown",
+        "crimson",
+        "cyan",
+        "gold",
+        "grass",
+        "green",
+        "indigo",
+        "iris",
+        "jade",
+        "lime",
+        "mint",
+        "orange",
+        "pink",
+        "purple",
+        "red",
+        "ruby",
+        "sky",
+        "teal",
+        "tomato",
+        "violet",
+        "yellow",
+        "plum",
+
+    ]
+
+    const neutral_colors = [
+        "gray",
+        "mauve",
+        "slate",
+        "sage",
+        "olive",
+        "sand",
+    ]
+</script>
+
+
+<style>
+
+    .swatch {
+        height: 1.5em;
+        width: 100%;
+        padding-inline: var(--p2);
+        display: inline-block;
+        border-radius: var(--p1);
+        border: 1px solid var(--border-color);
+    }
+    .swatch.accent-bg-subtle {
+        background-color: var(--accent-bg-subtle);
+        color: var(--on-accent-bg-subtle);
+    }
+    .swatch.accent-bg {
+        background-color: var(--accent-bg);
+        color: var(--on-accent-bg);
+    }
+    .swatch.accent-bg-hover {
+        background-color: var(--accent-bg-hover);
+        color: var(--on-accent-bg-hover);
+    }
+    .swatch.accent-bg-active {
+        background-color: var(--accent-bg-active);
+        color: var(--on-accent-bg-active);
+    }
+    .swatch.accent-line {
+        background-color: var(--accent-line);
+        color: var(--on-accent-line);
+    }
+    .swatch.accent-border {
+        background-color: var(--accent-border);
+        color: var(--on-accent-border);
+    }
+    .swatch.accent-border-hover {
+        background-color: var(--accent-border-hover);
+        color: var(--on-accent-border-hover);
+    }
+    .swatch.accent-solid {
+        background-color: var(--accent-solid);
+        color: var(--on-accent-solid);
+    }
+    .swatch.accent-solid-hover {
+        background-color: var(--accent-solid-hover);
+        color: var(--on-accent-solid-hover);
+    }
+    .swatch.accent-text {
+        background-color: var(--accent-text);
+        color: var(--on-accent-text);
+    }
+    .swatch.accent-text-contrast {
+        background-color: var(--accent-text-contrast);
+        color: var(--on-accent-text-contrast);
+    }
+    .swatch.accent-surface {
+        background-color: var(--accent-surface);
+        color: var(--on-accent-surface);
+    }
+
+    .data-container div {
+        width: 100px;
+        aspect-ratio: 1;
+        margin: var(--p2);
+        display: inline-block;
+        background-color: var(--accent-bg);
+        color: var(--accent-text);
+        border: 1px solid var(--accent-border);
+    }
+
+    .c2 div {
+        background-color: var(--accent-solid);
+        color: var(--on-accent-solid);
+    }
+
+
+</style>

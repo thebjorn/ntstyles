@@ -1,0 +1,25 @@
+---
+title: Empty
+icon: fa-square
+done: 5
+loc: xx-meta/empty
+published: true
+date: 2025-04-21
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date}
+    src={["none"]}
+/>
+
+
+## Lorem ipsum dolor sit amet
+
+<Lorem paragraphs={2} words={115} />
+
+
+
+<script>
+    import DocsHeader from "$lib/DocsHeader.svelte";
+    import Lorem from "$lib/Lorem.svelte";
+</script>
+

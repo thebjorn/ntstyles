@@ -1,0 +1,277 @@
+---
+title: grid/containers
+icon: fa-table-pivot
+done: 85
+loc: 03/layout/grid
+published: {{published}}
+date: 2024-10-24
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date}
+    src={["layout/_layout-tokens.scss"]}
+/>
+
+## container sizes
+
+<Fullwidth style="margin-bottom: 1rem;min-height: 185px;">
+<div class="container-xxl outlined" style="width:1280px; background-color:var(--blue-2);">
+    <span style="padding-left:.5ch;">xxxl</span> <small>(1280px)</small>
+    <div class="container-xxl outlined" style="width:1060px; xmargin-inline: -100px;background-color:var(--blue-3);">
+        <span style="padding-left:.5ch;">xxl</span> <small>(1060px)</small>
+        <div class="container-xl outlined" style="width:850px; background-color:var(--green-2);">
+            <span style="padding-left:.5ch;">xl</span> <small>(850px)</small>
+            <div class="container-lg outlined" style="width:640px; background-color:var(--green-3);">
+                <span style="padding-left:.5ch;">lg</span> <small>(640px)</small>
+                <div class="container-md outlined" style="width:480px; background-color:var(--yellow-2);"> 
+                    <span style="padding-left:.5ch;">md</span> <small>(480px)</small>
+                    <div class="container-sm outlined" style="width:320px; background-color:var(--yellow-3);">
+                        <span style="padding-left:.5ch;">sm</span> <small>(320px)</small>
+                        <div class="container-xs outlined" style="width:160px; background-color:var(--orange-2);">
+                            <span style="padding-left:.5ch;">xs</span> <small>(160px)</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</Fullwidth>
+
+<Note type="important">
+    The grid classes are based on the <em>container</em> sizes, <strong>not</strong> the screen sizes.
+</Note>
+
+## Responsive grid example
+
+<code>grid xs:grid-2 sm:grid-3 md:grid-4 lg:grid-5 xl:grid-8 xxl:grid-10 xxxl:grid-12</code> (2, 3, 4, 5, 8, 10, or 12 columns depending on screen width)
+
+<ResizeBox direction="horizontal" initial={80} class="my4">
+    <section class="container-section grid xs:grid-2 sm:grid-3 md:grid-4 lg:grid-5 xl:grid-8 xxl:grid-10 xxxl:grid-12 g2" 
+             style="width: 100%;height:100%"
+             use:clipboard={{prop: "class"}}>
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+    </section>
+</ResizeBox>
+
+
+```html
+    <section class="container-section grid xs:grid-2 sm:grid-3 md:grid-4 lg:grid-5 xl:grid-8 xxl:grid-10 xxxl:grid-12 g2">
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+    </section>
+```
+
+
+<Note type="important">
+
+    Responsive grids need to be inside a container. Either using the `.container` class, or styling with 
+    `container-type: inline-size;`.
+
+</Note>
+
+(Resize the window to see the grid change from 4 to 1 column as the space the containing block Provides
+becomes less than the container sm value, i.e. 320px)
+
+<CodeExample code={find_sample(raw_self, 'four-one-columns')}>
+<div class="container pt4">
+    <div class="grid sm:grid-4 g2">
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+    </div>
+</div>
+</CodeExample>
+
+## Non-responsive grid
+
+Grids that do not need to change the number of columns based on the available space do not need to be inside a container.
+
+I.e. 
+
+* to create a grid that is 12 columns wide, you would use `.grid.grid-12`.
+* to create a grid that is 2 columns wide on md screens and 3 columns wide on lg screens, you would use `.grid.md:grid-2.lg:grid-3`.
+* to create a grid with gaps (called `g1`, `g2`, etc.), you would use `.g1` (for a gap of 1) or `.g2` (for a gap of 2).
+
+
+## grid template columns
+
+### two columns
+
+<code>.grid.grid-2-auto > .bordered</code> (two columns)
+
+<CodeExample code={find_sample(raw_self, 'two-columns')}>
+<div class="pt4">
+    <section class="grid grid-2 g2" use:clipboard={{prop: "class"}}>
+        <div class="bordered">&nbsp;</div>
+        <div class="bordered">&nbsp;</div>
+    </section>
+</div>
+</CodeExample>
+
+### three columns
+
+<code>.grid.md:grid-3 > .bordered</code> (three columns)
+
+<CodeExample code={find_sample(raw_self, 'three-columns')}>
+<section class="container-section grid grid-3 g2" use:clipboard={{prop: "class"}}>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+</section>
+</CodeExample>
+
+### four columns
+
+<code>.grid.grid-4.g2 > .bordered</code> (four columns with size 2 gap)
+
+<CodeExample code={find_sample(raw_self, 'four-columns')}>
+<section class="container-section grid grid-4 g2" use:clipboard={{prop: "class"}}>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+</section>
+</CodeExample>
+
+
+### twelve columns
+
+<code>.grid.grid-12.g1 > .bordered</code> (twelve columns with size 1 gap)
+
+<CodeExample divider={40} code={find_sample(raw_self, 'twelve-columns')}>
+<section class="container-section grid grid-12 g1" use:clipboard={{prop: "class"}}>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+</section>
+</CodeExample>
+
+
+## dynamic grid template columns
+
+### 2/3/4/8/12 columns
+
+```html
+<section class="grid sm:grid-2 md:grid-3 lg:grid-4 xl:grid-8 xxl:grid-12 g1">
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+    <div class="bordered">&nbsp;</div>
+</section>
+```
+
+## grid x props
+
+<!-- FIXME: what is this doing here? -->
+<code>.grid.grid-3.g1 > (.bordered*9)</code> (three columns with size 1 gap)
+<div class="layout-props">
+    <div class="grid grid-3 g1" use:clipboard={{prop: "class"}}>
+        <div class="bordered">abc</div>
+        <div class="bordered">abc</div>
+        <div class="bordered">abc</div>
+        <div class="bordered">abc</div>
+        <div class="bordered">abc</div>
+        <div class="bordered">abc</div>
+        <div class="bordered">abc</div>
+        <div class="bordered">abc</div>
+        <div class="bordered">abc</div>
+    </div>
+</div>
+
+{#snippet grid_display(direction, pos)}
+        <code class="placement">.grid.grid-3-auto<strong>.grid-{direction}{pos}</strong>.g1 > (.bordered*9)</code> ({pos} in the {direction} direction)
+        <div class="layout-props h-200">
+            <div class="grid grid-3-auto grid-{direction}{pos} g1" use:clipboard={{prop: "class"}}>
+                <div class="bordered">abc</div>
+                <div class="bordered">abc</div>
+                <div class="bordered">abc</div>
+                <div class="bordered">abc</div>
+                <div class="bordered">abc</div>
+                <div class="bordered">abc</div>
+                <div class="bordered">abc</div>
+                <div class="bordered">abc</div>
+                <div class="bordered">abc</div>
+            </div>
+        </div>
+{/snippet}
+{#each ['x', 'y'] as direction}
+    <h2>{direction}-alignment</h2>
+    {#each ['start', 'center', 'end'] as pos}
+        {@render grid_display(direction, pos)}
+    {/each}
+{/each}
+
+<style>
+    .container-section, .layout-props {
+        padding: var(--p4);
+        background-color: white;
+        border: var(--border-size-1) solid var(--border-color);
+        margin-block: var(--p3);
+    }
+    .h-200>div {
+        height: 200px;
+    }
+    .container-section>div {
+        background-color: var(--accent-solid);
+    }
+
+    .layout-props>div>div {
+        background-color: var(--accent-solid);
+    }
+
+
+</style>
+
+
+
+
+<script>
+    import Note from '$lib/Note.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+    import DocumentationStatus from '$lib/DocumentationStatus.svelte'
+    import ResizeBox from '$lib/ResizeBox.svelte'
+    import {clipboard} from '$lib/clipboard.ts'
+    import Fullwidth from '$lib/Fullwidth.svelte'
+    import CodeExample from '$lib/CodeExample.svelte'
+    import raw_self from './grid.svx?raw'
+    import { find_sample } from '$lib/find-sample.ts'
+</script>

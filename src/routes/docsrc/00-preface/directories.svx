@@ -1,0 +1,391 @@
+---
+title: Yerbu Styles
+icon: fa-sitemap
+done: 50
+loc: 02/intro/directory-structure
+published: true
+date: '2024-10-23'
+---
+
+<script>
+    import Note from '$lib/Note.svelte'
+    import Src from '$lib/Src.svelte'
+    import DocumentationStatus from '$lib/DocumentationStatus.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+</script>
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+<DocumentationStatus {done} />
+
+The styles library is divided logically into layers, where each layer builds on the previous layer.
+
+Physically, the library is divided into folders, where each folder contains styles used for a related purpose.
+
+## Layers
+
+<Note type="quote" source="https://developer.mozilla.org/en-US/docs/Web/CSS/@layer#description">
+    Rules within a cascade layer cascade together, giving more control over 
+    the cascade to web developers. Styles that are not defined in a layer 
+    always override styles declared in named and anonymous layers.
+</Note>
+
+
+The layers are defined in the <Src inline src="_layerdefs.scss" /> file.
+Each layer can override styling in previous layers.
+
+<div class="table:bordered my4">
+
+| Order | Layer Name | Description |
+|-------|------------|-------------|
+| 1     | yoda-reset | Reset styles <Src inline src="foundation/_reset.scss" /> so all browsers are the same |
+| 2     | yoda-base  | Base styles <Src inline src="utils/_visual.scss" /> |
+| 3     | yoda-theme | Theme styles. Provides variables to other layers. |
+| 4     | yoda-layout| Layout styles |
+| 5     | yoda-colors| Color styles <Src inline src="themes/_semantic-colors.scss" /> |
+| 6     | yoda-utils | Utility styles <Src inline src="foundation/_spacing.scss" />. Overrides all other yerbu styles. |
+| 7     | yoda-components | Component styles (e.g buttons) |
+| 8     | yoda-forms | Form styles |
+| 9     | yoda-core | Core styles |
+</div>
+
+<!-- <Note type="todo" msg="missing a widget/component layer" /> -->
+
+The theme layer needs to be early so it can provide variables to the other layers.
+
+<Note type="todo" msg="typography needs to be after colors" />
+
+<Note type="todo" msg="rename layers to yerbu" />
+
+
+
+
+### Utility classes
+
+There are a number of utility classes for padding/margin/grid/flex/etc. When similar functionality
+exists in [Tailwind CSS](https://tailwindcss.com/docs/installation/play-cdn) they are named similarly.
+
+While Tailwind is a comprehensive utility-first framework (with its own compiler), we are not.
+We encourage use of (s)css, and all utility classes have corresponding css variables. I.e.,
+
+```html
+<div class="my-element p4"></div>
+```
+can also be styled as:
+
+```css
+.my-element { padding: var(--p4); }
+```
+
+<Note type="success" msg="DO">
+
+    Use utility classes for quick styling and for styling that is part of 
+    the "component", and for complex styling that has been simplified by classes.
+
+</Note>
+
+In some cases the utility classes are much shorter than the corresponding css (and you should 
+definitely feel free to use them), e.g.:
+
+```html
+<section class="container">
+    <div class="grid xs:grid-2 sm:grid-3 md:grid-4 lg:grid-5 xl:grid-8 xxl:grid-10 xxxl:grid-12 g2">
+        ...
+    </div>
+</section>
+```
+
+is shorter, less error prone, and more readable (as soon as you get used to the syntax) than:
+
+```css
+.section {
+    container-type: inline-size;
+    
+    &>div {
+        display: grid;
+        grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+        gap: var(--g2);
+
+        @container (min-width: var(--container-xs)) { --columns: 2; }
+        @container (min-width: var(--container-sm)) { --columns: 3; }
+        @container (min-width: var(--container-md)) { --columns: 4; }
+        @container (min-width: var(--container-lg)) { --columns: 5; }
+        @container (min-width: var(--container-xl)) { --columns: 8; }
+        @container (min-width: var(--container-xxl)) { --columns: 10; }
+        @container (min-width: var(--container-xxxl)) { --columns: 12; }
+    }
+}
+```
+
+<Note type="info">
+
+    I wouldn't suggest using colons in class names in any non-library context.
+    For the curious the magic is simply `.md\:grid-4 {...}` etc.
+
+</Note>
+
+
+
+
+
+<div class="grid grid-2-auto g4">
+
+```html
+find a good example...
+```
+
+    <div>
+        <span class="bg-red-500">find a good example...</span>
+    </div>
+</div>
+
+
+<Note type="error" msg="DON'T">
+<div>
+
+Use utility classes for incidental or ad-hoc styling. This includes:
+  
+- One-off adjustments that only apply to a single element
+- Temporary fixes or overrides
+- Styles that deviate from the design system
+
+Instead, consider creating a new component or extending an existing one for consistent, reusable styling.
+
+</div>
+</Note>
+
+
+## The `tilly/packages/styles` library
+
+This library contains the styles used as a foundation for the Yerbu project.
+
+The published docs are available at [https://tilly-styles.vercel.app/](https://tilly-styles.vercel.app/)
+
+
+
+### Overview of package files
+
+All exported styles are located in the `src/scss` folder.
+
+Files in `src/routes` are used to display the theme documentation. Specifically,
+
+<div class="table:bordered my4">
+
+| File/Directory                      | Description                                                      |
+|-------------------------------------|------------------------------------------------------------------|
+| `src/scss`                          | Sass source files (directory structure is described below)       |
+| `src/lib`                           | Components used to display this documentation site               |
+| `src/routes`                        | Styling documentation site                                       |
+| `src/routes/docsrc`                 | Styling documentation source files (uses mdsvex)                 |
+| `src/routes/styledocs/[...slug]`    | Code that finds and displays the documentation                   |
+| `src/routes/+layout.svelte`         | Navigation/aside/theme selector                                  |
+| `src/routes/site.scss`              | Global site styles for the style docs site                       |
+
+</div>
+
+
+
+## Layers
+
+<Note type="quote" source="https://developer.mozilla.org/en-US/docs/Web/CSS/@layer#description">
+
+Rules within a cascade layer cascade together, giving more control over the cascade to web developers. Styles that are not defined in a layer always override styles declared in named and anonymous layers.
+
+</Note>
+
+
+1. yoda-reset
+2. yoda-base
+3. yoda-theme
+4. yoda-forms
+5. yoda-layout
+6. yoda-colors
+7. yoda-utils
+
+
+## Directory structure
+
+<Note type="info">
+
+You only need to consult the below text if you don't know where you should put new styles functionality.
+
+Skip to the <a href="/styledocs/01-quickstart/cheatsheet">Quickstart</a> instead...
+
+</Note>
+
+### Atoms (aka. abstracts)
+
+The `atoms/` folder gathers all Sass tools and helpers used across the project. Every global variable, function,
+mixin and placeholder should be put in here.
+
+The rule of thumb for this folder is that it should not output a single line of CSS when compiled on its own. These are
+nothing but Sass helpers.
+
+#### \_index.scss
+
+With the deprecation of the `@import` keyword, we now use the `@use` and `@forward` keywords. Unlike with `@import`,
+adding abstracts with `@use` at the top of the `main.scss` file does not make them globally accessible to eveything else
+coming afterwards.
+
+Because of that we need to import those abstracts using `@use` keyword each time we need them inside the individual
+files, similar to how we would import utilities in the JavaScript world for that matter.
+
+This is where we need the `@forward` keyword.
+
+We can create an `_index.scss` file. In this file, we can collect all the abstract partials with the `@forward` keyword
+and re-export all abstract modules when we need them as a singular entry.
+
+Reference: [Sass Guidelines](https://sass-guidelin.es/) > [Architecture](https://sass-guidelin.es/#architecture) > [Abstracts folder](https://sass-guidelin.es/#abstracts-folder)
+
+  - functions, mixins, sass variables
+
+-----
+
+### Foundation
+
+The `foundation/` folder holds what we might call the boilerplate code for the project. In there, you might find some
+typographic rules, and probably a stylesheet (that I’m used to calling `_base.scss`), defining some standard styles for
+commonly used HTML elements.
+
+Reference: [Sass Guidelines](https://sass-guidelin.es/) > [Architecture](https://sass-guidelin.es/#architecture) > [Base folder](https://sass-guidelin.es/#base-folder)
+
+  - reset
+  - font definitions
+  - design-tokens #export?
+    - all available sizes/paddings/margins/borders (shouldn't be used directly)
+  - "openprops"
+
+
+### Layout
+
+The `layout/` folder contains everything that takes part in laying out the site or application. This folder could have
+stylesheets for the main parts of the site (header, footer, navigation, sidebar…), the grid system or even CSS styles
+for all the forms.
+
+Reference: [Sass Guidelines](https://sass-guidelin.es/) > [Architecture](https://sass-guidelin.es/#architecture) > [Layout folder](https://sass-guidelin.es/#layout-folder)
+
+  - grid system
+  - grouping content (br, hr, figure, p, ol, ul, pre, blockquote)
+  - document sections (aside, address, header, section, nav, footer, hgroup, etc.)
+  - embedding content (img, area, map, embed, param, source, iframe, canvas, video)
+
+
+### Pagetypes
+
+If you have page-specific styles, it is better to put them in a `pages/` folder, in a file named after the page. For
+instance, it’s not uncommon to have very specific styles for the home page hence the need for a `_home.scss` file in
+`pagetypes/`.
+
+*Note — Depending on your deployment process, these files could be called on their own to avoid merging them with the
+others in the resulting stylesheet. It is really up to you.*
+
+Reference: [Sass Guidelines](https://sass-guidelin.es/) > [Architecture](https://sass-guidelin.es/#architecture) > [Pages folder](https://sass-guidelin.es/#pages-folder)
+
+  - app, list, master-detail, ...?
+  - header/footer
+
+
+### Themes
+
+On large sites and applications, it is not unusual to have different themes. There are certainly different ways of
+dealing with themes but I personally like having them all in a `themes/` folder.
+
+*Note — This is very project-specific and is likely to be non-existent on many projects.*
+
+Reference: [Sass Guidelines](https://sass-guidelin.es/) > [Architecture](https://sass-guidelin.es/#architecture) > [Themes folder](https://sass-guidelin.es/#themes-folder)
+
+
+##### **Important!**
+
+<Note type="success" msg="DO">
+
+  Use semantic colours for backgrounds, accents or icons only. 
+  Use our standard text colour for text.
+
+</Note>
+
+<Note type="error" msg="DON'T">
+
+  Do not use decorative colours when there is a semantic colour designed 
+  for your context.
+  Do not use semantic colours in decorative capacity.
+
+</Note>
+
+#### Dark mode
+from: https://dev.to/ynab/a-semantic-color-system-the-theory-hk7
+
+There are some colors should get darker in dark mode (think background) 
+and some colors that should get lighter in dark mode (think labels and accents). 
+
+
+----
+
+
+### Radix Colors
+
+**A gorgeous, accessible color system.**
+
+---
+
+#### Documentation
+
+For full documentation, visit [radix-ui.com/colors/docs](https://radix-ui.com/colors/docs).
+
+##### understanding the scale
+
+https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale
+
+##### generating new color scales
+
+https://www.radix-ui.com/colors/custom
+
+#### Installation
+
+`yarn add @radix-ui/colors`
+
+#### Authors
+
+- Colm Tuite ([@colmtuite](https://twitter.com/colmtuite))
+- Vlad Moroz ([@vladyslavmoroz](https://twitter.com/vladyslavmoroz))
+
+
+## Where to put things
+
+- atoms (not included in main.scss)
+  - functions, mixins, sass variables
+- foundation (boilerplate for starting a project)
+  - reset
+  - font definitions
+  - design-tokens #export?
+    - all available sizes/paddings/margins/borders (shouldn't be used directly)
+  - "openprops"
+- themes
+  - theme defs
+  - colors #defs
+  - semantic colors #defs
+  - data colors
+  - text-level semantics (q, i, b, del, mark, abbr, h*n*, etc)
+    - font-family, font-sizes, etc.
+- layout
+  - grid system
+  - grouping content (br, hr, figure, p, ol, ul, pre, blockquote)
+  - document sections (aside, address, header, section, nav, footer, hgroup, etc.)
+  - embedding content (img, area, map, embed, param, source, iframe, canvas, video)
+- widgets
+  - buttons/cards/code
+  - interactive elements (menu, command, summary, details)
+  - context-menu
+  - forms
+  - table
+  - list
+- page-types
+  - app, list, master-detail, ...?
+  - header/footer
+- utils
+  - browser fixes, 
+  - print, sr-only
+- vendors
+  - prism?, code?
+
+

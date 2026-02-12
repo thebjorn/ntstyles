@@ -1,0 +1,208 @@
+@use 'sass:math';
+
+@layer yoda-forms {
+
+
+    ul:has(input) {
+        list-style:   none;
+        padding-left: 0;
+    }
+
+
+
+    label:has(+ .switch) {
+        display: inline-block;
+        font-size: 100%;
+        vertical-align: text-bottom;
+
+    }
+    .switch:has(+ label) {
+        $size:  2.3em;
+        $size5: math.div($size, 40);
+        $size2: math.div($size, 100);
+
+        &[type="checkbox"] {
+            height:     0;
+            width:      0;
+            visibility: hidden;
+        }
+
+        + label {
+            display:        inline-block;
+            cursor:         pointer;
+            text-indent:    -9999px;
+            width:          $size;
+            height:         math.div($size, 2);
+            background:     #848484;
+            outline: 1px solid #848484;
+            border-radius:  math.div($size, 2);
+            vertical-align: baseline;
+            position:       relative;
+
+            // knob
+            &:after {
+                content:       '';
+                position:      absolute;
+                top:           math.div($size, 40);
+                left:          math.div($size, 40);
+                width:         math.div($size, 2.2222);
+                height:        math.div($size, 2.2222);
+                background:    #fff;
+                border-radius: math.div($size, 2.2222);
+                transition:    159ms;
+            }
+        }
+
+
+        &:checked + label {
+            background: var(--grass-9, #a9cb31);
+        }
+
+        &:checked + label:after {
+            left:      calc(100% - $size5);
+            transform: translateX(-100%);
+        }
+
+        label:active:after {
+            width: math.div($size, 1.53846);
+        }
+    }
+
+    // checkbox and radio inputs are by default very small,
+    // so we scale them up a bit and nudge them a little to
+    // push them into the bounding box.
+    :where(input[type="checkbox"], input[type="radio"]):not(.toggle) {
+        transform: scale(1.4) translate(.5px, .5px);
+        margin-right: .85ch;
+
+        &+label {
+            // font-size: 9px;
+
+            &::after {
+                content: "(put the input inside the label!)";
+                display: block;
+                background-color: red;
+                color: white;
+                padding: 2px 4px;
+                border: 1px solid black;
+            }
+        }
+    }
+
+
+    label > :where([type="checkbox"], [type="radio"]):not(.toggle) {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    label.label-left > :where([type="checkbox"], [type="radio"]) {
+        margin-left: .5ch;
+    }
+
+
+}
+
+@layer yoda-forms {
+
+
+
+    // .form-stacked {
+    //     label {
+    //         font-size: 90%;
+    //         color: var(--text-color-shy2);
+    //     }
+    // }
+
+    // .form-grid {
+    //     display:     grid;
+    //     grid-template-columns:
+    //         [input-group-start label-start]
+    //             auto
+    //         [label-end input-start]
+    //             1fr
+    //         [input-end input-group-end];
+    //     gap:         var(--margin-sm);
+    //     align-items: baseline;
+
+    //     &.labels-right {
+    //         .form-label {
+    //             justify-self: end;
+    //         }
+    //     }
+
+    //     .input-group {
+    //         position:              relative;
+    //         display:               grid;
+    //         grid-column:           input-group;
+    //         grid-template-columns: subgrid;
+    //         flex-wrap:             wrap; // For form validation feedback
+    //         align-items:           baseline;
+    //         width:                 100%;
+
+    //         &:has([required]) > .form-label::after {
+    //             content:     "*";
+    //             margin-left: var(--margin-xs);
+    //             color:       var(--danger-color);
+    //         }
+
+    //         .form-label {
+    //             font-size:   100%;
+    //             grid-column: label;
+    //         }
+
+    //         [type="range"] {
+    //             align-self: end;
+    //         }
+
+    //         [type="checkbox"], [type="radio"] {
+    //             justify-self: start;
+    //         }
+
+
+    //         > .form-control,
+    //         > .form-select,
+    //         > .form-file {
+    //             position:    relative; // For focus state's z-index
+    //             //flex:      1 1 auto;
+    //             grid-column: input;
+    //             //width:     1%;
+    //             min-width:   0; // https://stackoverflow.com/questions/36247140/why-dont-flex-items-shrink-past-content-size
+    //         }
+
+    //         // Bring the "active" form control to the top of surrounding elements
+    //         > .form-control:focus,
+    //         > .form-select:focus,
+    //         > .form-file .form-file-input:focus ~ .form-file-label {
+    //             z-index: var(--layer-3);
+    //         }
+
+    //         // Bring the custom file input above the label
+    //         > .form-file {
+    //             > .form-file-input:focus {
+    //                 z-index: var(--layer-4);
+    //             }
+
+    //             &:not(:last-child) > .form-file-label {
+    //                 //@include border-right-radius(0);
+    //             }
+
+    //             &:not(:first-child) > .form-file-label {
+    //                 //@include border-left-radius(0);
+    //             }
+    //         }
+
+    //         // Ensure buttons are always above inputs for more visually pleasing borders.
+    //         // This isn't needed for `.input-group-text` since it shares the same border-color
+    //         // as our inputs.
+    //         .btn {
+    //             position: relative;
+    //             z-index:  var(--layer-2);
+
+    //             &:focus {
+    //                 z-index: var(--layer-3);
+    //             }
+    //         }
+    //     }
+    // }
+
+}

@@ -1,0 +1,23 @@
+@use 'atoms/raw-sizes' as *;
+
+
+@mixin export-variables($map, $namespace: '') {
+    @each $key, $value in $map {
+        \$#{$namespace}__#{$key}: #{$value};
+    }
+}
+
+:export {
+    space: $space;
+
+    @include export-variables($aspect-ratios, 'aspect-ratio');
+    @include export-variables($screen-sizes, 'screen');
+    @include export-variables($container-sizes, 'container');
+    @include export-variables($block-sizes, 'block');
+    @include export-variables($body-content-sizes, 'body-content');
+    @include export-variables($header-content-sizes, 'header-content');
+    @include export-variables($radius, 'radius');
+    @include export-variables($padding, 'padding');
+    @include export-variables($margin, 'margin');
+    @include export-variables($gaps, 'gap');
+}

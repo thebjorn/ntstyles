@@ -1,0 +1,68 @@
+@use "../foundation" as *;
+
+@layer yoda-layout {
+
+    :where(ul, ol) {
+        padding-left: 1.5rem;
+
+        li {
+            margin-block: 0.25rem;
+        }
+    }
+
+    :where(ul, ol, dl) {
+        margin-block: var(--block-margin);
+        margin-inline: var(--block-indent);
+
+        :where(ul, ol, dl) {
+            margin-block: 0;
+            margin-inline: 0;
+        }
+    }
+
+    ul {
+        list-style-type: disc;
+    }
+
+    ol {
+        list-style-type: decimal;
+    }
+
+    dl {
+        margin-block: var(--block-margin);
+        display: grid;
+        grid-template-columns: [dt-start] auto [dt-end dd-start] 1fr [dd-end];
+        row-gap: .15lh;
+        column-gap: 1.2ch !important;
+    }
+
+    dt {
+        font-weight: var(--fw6);
+        grid-column: dt;
+
+        // &:after {
+        //     content: ":";
+        // }
+    }
+    dd {
+        grid-column: dd;
+        // margin-inline-start: 0;
+    }
+
+    dl.horizontal {
+        display: flex;
+        align-items: baseline;
+        gap: .5ch;
+        margin: 0;
+
+        dt:after {
+            content: ":";
+        }
+
+        dd {
+            margin-inline-end: 1.5ch;
+            padding-inline: .5ch;
+        }
+    }
+
+}

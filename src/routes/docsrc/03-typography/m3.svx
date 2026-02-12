@@ -1,0 +1,442 @@
+---
+title: M3
+icon: fa-font
+done: 85
+loc: 03/typography/m3
+published: false
+date: '2024-10-26'
+---
+
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date}
+    src={["atoms/_fonts.scss", "foundation/_typography.scss"]}
+/>
+
+## M3
+
+The M3 typography system is based on the [Google Material Design 3](https://m3.material.io/styles/typography/overview) system.
+It is useful when text-sizing is needed for design purposes without becoming a part of the header hierarchy.
+
+
+
+### Display
+As the largest text on the screen, display styles are reserved for short, 
+important text or numerals. They work best on large screens.
+
+<div class="font-samples">
+<div class="code-sample">
+
+```html
+<span style="font-size:var(--text-display-lg);
+             line-height:var(--text-display-lg-lineheight);
+             letter-spacing:var(--text-display-lg-letterspacing);">
+    Display Large
+</span>
+```
+
+```html
+<span class="text-display-lg">Display Large</span>
+```
+
+```html
+<Display lg>Display Large</Display>
+```
+
+</div>
+
+<div class="font-sample">
+    <span style="font-size:var(--text-display-lg);line-height:var(--text-display-lg-lineheight);letter-spacing:var(--text-display-lg-letterspacing);">
+        Display Large
+    </span>
+</div>
+
+<div class="code-sample">
+
+```html
+<span style="font-size:var(--text-display-md);
+             line-height:var(--text-display-md-lineheight);
+             letter-spacing:var(--text-display-md-letterspacing);">
+    Display Medium
+</span>
+```
+
+```html
+<span class="text-display-md">Display Medium</span>
+````
+    
+</div>
+
+<div class="font-sample">
+    <span style="font-size:var(--text-display-md);line-height:var(--text-display-md-lineheight);letter-spacing:var(--text-display-md-letterspacing);">
+        Display Medium
+    </span>
+</div>
+
+<div class="code-sample">
+
+```html
+<span style="font-size:var(--text-display-sm);
+             line-height:var(--text-display-sm-lineheight);
+             letter-spacing:var(--text-display-sm-letterspacing);">
+    Display Small
+</span>
+```
+
+</div>
+
+<div class="font-sample">
+    <span style="font-size:var(--text-display-sm);line-height:var(--text-display-sm-lineheight);letter-spacing:var(--text-display-sm-letterspacing);">
+        Display Small
+    </span>
+</div>
+
+</div>
+
+
+
+
+### Headline
+Headline styles are smaller than display styles. They're best-suited for short, high-emphasis text on smaller screens. These styles can be good for marking primary passages of text or important regions of content.
+
+<div class="font-samples">
+
+<div class="code-sample">
+
+```html
+<span style="font-size:var(--text-headline-lg);
+             line-height:var(--text-headline-lg-lineheight);
+             letter-spacing:var(--text-headline-lg-letterspacing);">
+    Headline Large
+</span>
+```
+
+```html
+<div class="text-headline-lg">Headline Large</div>
+```
+
+</div>
+
+<div class="font-sample">
+    <span style="font-size:var(--text-headline-lg);line-height:var(--text-headline-lg-lineheight);letter-spacing:var(--text-headline-lg-letterspacing);">
+        Headline Large
+    </span>
+</div>
+
+<div class="code-sample">
+
+```html
+<span style="font-size:var(--text-headline-md);
+             line-height:var(--text-headline-md-lineheight);
+             letter-spacing:var(--text-headline-md-letterspacing);">
+    Headline Medium
+</span>
+```
+
+
+```html
+<div class="text-headline-md">Headline Medium</div>
+```
+
+</div>
+
+<div class="font-sample">
+        <span style="font-size:var(--text-headline-md);line-height:var(--text-headline-md-lineheight);letter-spacing:var(--text-headline-md-letterspacing);">
+            Headline Medium
+        </span>
+</div>
+
+<div class="code-sample">
+
+```html
+<span style="font-size:var(--text-headline-sm);
+             line-height:var(--text-headline-sm-lineheight);
+             letter-spacing:var(--text-headline-sm-letterspacing);">
+    Headline Small
+</span>
+```
+
+```html
+<div class="text-headline-sm">Headline Small</div>
+```
+
+</div>
+
+<div class="font-sample">
+    <span style="font-size:var(--text-headline-sm);line-height:var(--text-headline-sm-lineheight);letter-spacing:var(--text-headline-sm-letterspacing);">
+        Headline Small
+    </span>
+</div>
+</div>
+
+
+
+### Title
+Titles are smaller than headline styles and should be used for shorter, medium-emphasis text.
+
+<div class="font-samples">
+
+<div class="code-sample">
+
+```html
+<span style="font-size:var(--text-title-lg);
+             line-height:var(--text-title-lg-lineheight);
+             letter-spacing:var(--text-title-lg-letterspacing);">
+    Title Large
+</span>
+```
+
+```html
+<div class="text-title-lg">Title Large</div>
+```
+
+</div>
+
+    <div class="font-sample">
+    <span style="font-size:var(--text-title-lg);line-height:var(--text-title-lg-lineheight);letter-spacing:var(--text-title-lg-letterspacing);">
+        Title Large
+    </span>
+    </div>
+
+<div class="code-sample">
+
+```html
+<span style="font-size:var(--text-title-md);
+             line-height:var(--text-title-md-lineheight);
+             letter-spacing:var(--text-title-md-letterspacing);">
+    Title Medium
+</span>
+```
+
+```html
+<div class="text-title-md">Title Medium</div>
+```
+
+
+</div>
+
+    <div class="font-sample">
+    <span style="font-size:var(--text-title-md);line-height:var(--text-title-md-lineheight);letter-spacing:var(--text-title-md-letterspacing);">
+        Title Medium
+    </span>
+    </div>
+
+<div class="code-sample">
+
+```html
+<span style="font-size:var(--text-title-sm);
+             line-height:var(--text-title-sm-lineheight);
+             letter-spacing:var(--text-title-sm-letterspacing);">
+    Title Small
+</span>
+```
+
+```html
+<div class="text-title-sm">Title Small</div>
+```
+
+</div>
+
+    <div class="font-sample">
+    <span style="font-size:var(--text-title-sm);line-height:var(--text-title-sm-lineheight);letter-spacing:var(--text-title-sm-letterspacing);">
+        Title Small
+    </span>
+    </div>
+</div>
+
+### Label
+Label styles are smaller, utilitarian styles, used for areas of the UI such as text inside of components or very small supporting text in the content body, like captions. 
+
+<div class="font-samples">
+
+<div class="code-sample">
+
+```html
+<span style="font-size:var(--text-label-lg);
+             line-height:var(--text-label-lg-lineheight);
+             letter-spacing:var(--text-label-lg-letterspacing);">
+    Label Large
+</span>
+```
+
+```html
+<div class="text-label-lg">Label Large</div>
+```
+
+</div>
+
+    <div class="font-sample">
+        <span style="font-size:var(--text-label-lg);line-height:var(--text-label-lg-lineheight);letter-spacing:var(--text-label-lg-letterspacing);">
+            Label Large
+        </span>
+    </div>
+
+<div class="code-sample">
+
+```html
+<span style="font-size:var(--text-label-md);
+             line-height:var(--text-label-md-lineheight);
+             letter-spacing:var(--text-label-md-letterspacing);">
+    Label Medium
+</span>
+```
+
+```html
+<div class="text-label-md">Label Medium</div>
+```
+
+</div>
+
+    <div class="font-sample">
+        <span style="font-size:var(--text-label-md);line-height:var(--text-label-md-lineheight);letter-spacing:var(--text-label-md-letterspacing);">
+            Label Medium
+        </span>
+    </div>
+
+<div class="code-sample">
+
+```html
+<span style="font-size:var(--text-label-sm);
+             line-height:var(--text-label-sm-lineheight);
+             letter-spacing:var(--text-label-sm-letterspacing);">
+    Label Small
+</span>
+```
+
+```html
+<div class="text-label-sm">Label Small</div>
+```
+
+</div>
+
+    <div class="font-sample">
+        <span style="font-size:var(--text-label-sm);line-height:var(--text-label-sm-lineheight);letter-spacing:var(--text-label-sm-letterspacing);">
+            Label Small
+        </span>
+    </div>
+</div>
+
+
+
+### Body
+
+Body styles are used for longer passages of text. Using typefaces intended for body styles helps ensure readability at smaller sizes and in longer passages.
+
+<div class="font-samples">
+
+<div class="code-sample">
+
+```html
+<span style="font-size:var(--text-body-lg);
+             line-height:var(--text-body-lg-lineheight);
+             letter-spacing:var(--text-body-lg-letterspacing);">
+    Body Large
+</span>
+```
+
+```html
+<div class="text-body-lg">Body Large</div>
+```
+
+</div>
+
+    <div class="font-sample">
+        <span style="font-size:var(--text-body-lg);line-height:var(--text-body-lg-lineheight);letter-spacing:var(--text-body-lg-letterspacing);">
+            Body Large
+        </span>
+    </div>
+
+<div class="code-sample">
+
+```html
+<span style="font-size:var(--text-body-md);
+             line-height:var(--text-body-md-lineheight);
+             letter-spacing:var(--text-body-md-letterspacing);">
+    Body Medium
+</span>
+```
+
+```html
+<div class="text-body-md">Body Medium</div>
+```
+
+</div>
+
+    <div class="font-sample">
+        <span style="font-size:var(--text-body-md);line-height:var(--text-body-md-lineheight);letter-spacing:var(--text-body-md-letterspacing);">
+            Body Medium
+        </span>
+    </div>
+
+<div class="code-sample">
+
+```html
+<span style="font-size:var(--text-body-sm);
+             line-height:var(--text-body-sm-lineheight);
+             letter-spacing:var(--text-body-sm-letterspacing);">
+    Body Small
+</span>
+```
+
+```html
+<div class="text-body-sm">Body Small</div>
+```
+
+</div>
+
+    <div class="font-sample">
+        <span style="font-size:var(--text-body-sm);line-height:var(--text-body-sm-lineheight);letter-spacing:var(--text-body-sm-letterspacing);">
+            Body Small
+        </span>
+    </div>
+</div>
+
+
+<YCollapsible label="Font Samples" open={true}>
+<div class="font-sample" style="font-size:57px;line-height:64.0px;letter-spacing:-.5px">Display Large - Oswald 57/64 . -0.5  </div>
+<div class="font-sample" style="font-size:45px;line-height:52.0px;letter-spacing:-.5px">Display Medium - Oswald 45/52 .  -0.5  </div>
+<div class="font-sample" style="font-size:36px;line-height:44.0px">Display Small - Oswald 36/44 . 0  </div>
+<div class="font-sample" style="font-size:32px;line-height:40.0px">Headline Large - Oswald 32/40 . 0  </div>
+<div class="font-sample" style="font-size:28px;line-height:36.0px">Headline Medium - Oswald 28/36 . 0  </div>
+<div class="font-sample" style="font-size:24px;line-height:32.0px">Headline Small - Oswald 24/32 . 0  </div>
+<div class="font-sample" style="font-size:22px;line-height:28.0px;font-weight:600">Title Large - Source Serif Pro SemiBold 22/28 . 0  </div>
+<div class="font-sample" style="font-size:16px;line-height:24.0px;letter-spacing:0.1px;font-weight:600">Title Medium - Source Serif Pro SemiBold 16/24 . +0.1  </div>
+<div class="font-sample" style="font-size:14px;line-height:20.0px;letter-spacing:0.1px;font-weight:600">Title Small - Source Serif ProSemiBold 14/20 . +0.1  </div>
+<div class="font-sample" style="font-size:14px;line-height:20.0px;letter-spacing:0.1px;font-weight:600">Label Large - Source Serif Pro SemiBold 14/20 . +0.1  </div>
+<div class="font-sample" style="font-size:12px;line-height:16.0px;letter-spacing:0.5px;font-weight:600">Label Medium - Source Serif Pro SemiBold 12/16 . +0.5  </div>
+<div class="font-sample" style="font-size:11px;line-height:16.0px;letter-spacing:0.5px;font-weight:600">Label Small - Source Serif Pro SemiBold 11/16 . +0.5  </div>
+<div class="font-sample" style="font-size:16px;line-height:24.0px;letter-spacing:0.15px">Body Large - Source Serif Pro 16/24 . +0.15  </div>
+<div class="font-sample" style="font-size:14px;line-height:20.0px;letter-spacing:0.25px">Body Medium - Source Serif Pro 14/20 . +0.25  </div>
+<div class="font-sample" style="font-size:12px;line-height:16.0px;letter-spacing:0.4px">Body Small - Source Serif Pro 12/16 . +0.4  </div>
+</YCollapsible>
+
+
+<style lang="scss">
+    .font-samples {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--g4);
+        align-items: start;
+    }
+    .code-sample {
+        grid-column: 1;
+        pre {
+            margin: var(--p3) 0;
+            padding: var(--p2);
+            overflow-x: auto;
+        }
+    }
+    .font-sample {
+        grid-column: 2;
+        background-color: var(--accent-bg-subtle);
+        padding: var(--p3);
+        margin-block: var(--p3);
+        margin-inline: 0;
+        border: var(--border-solid);
+    }
+</style>
+
+
+<script>
+    import DocsHeader from "$lib/DocsHeader.svelte"
+    import YCollapsible from "$lib/components/YCollapsible.svelte"
+</script>

@@ -1,0 +1,250 @@
+@use "sass:map";
+@use "../themes/data-colors" as *;
+
+@mixin chip-variant($name) {
+    .chip.#{$name} {
+        --chip-bg: var(--#{$name}-9);
+        --chip-fg: var(--on-#{$name}-9);
+    }
+}
+
+@mixin pale-chip-variant($i) {
+    .chip.#{map.get($pale-colors, $i)} {
+        --chip-bg: var(--pale-color-#{$i});
+        --chip-fg: var(--on-pale-color-#{$i});
+    }
+}
+
+@mixin data-color-chip-variant($i) {
+    .chip.#{map.get($data-colors, $i)} {
+        --chip-bg: var(--data-color-#{$i});
+        --chip-fg: var(--on-data-color-#{$i});
+    }
+}
+
+@layer yoda-components {
+
+    .chip {
+        --bg-opacity: 1;
+        --chip-bg: var(--primary-9);
+        --chip-fg: var(--on-primary-9, black);
+        --chip-border-width: 1px;
+        --chip-border-style: solid;
+        --chip-border-color: transparent;
+        --chip-radius: var(--radius-chip);
+        --chip-pad-y: 2px;
+        --chip-pad-x: 8px;
+        --chip-text-size: var(--fs-sm);
+        --chip-text-lineheight: var(--lh6);
+        --chip-text-letterspacing: var(--font-letterspacing-normal);
+        --chip-text-letterspacing-xs: var(--font-letterspacing-2);
+        --chip-text-letterspacing-sm: var(--font-letterspacing-2);
+        --chip-text-letterspacing-lg: var(--font-letterspacing-3);
+        // --chip-text-letterspacing-lg: var(--font-letterspacing-2);
+        // --chip-text-letterspacing-xl: var(--font-letterspacing-2);
+
+        display: inline-flex;
+        align-items: center;
+        overflow: hidden;
+        text-wrap: nowrap;
+        
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+
+        border-width: var(--chip-border-width);
+        border-style: var(--chip-border-style);
+        border-color: var(--chip-border-color);
+        border-radius: var(--chip-radius);
+        padding-inline: var(--chip-radius);
+
+
+
+        // color properties
+        color: var(--chip-fg);
+        background-color: var(--chip-bg);
+
+        // text properties
+        font-size: var(--chip-text-size);
+        line-height: var(--chip-text-lineheight);
+        letter-spacing: var(--chip-text-letterspacing);
+        font-weight: var(--fw5);
+        text-box-trim: trim-both;
+
+        transition-property:
+            color,
+            background-color,
+            border-color,
+            fill,
+            stroke,
+            -webkit-text-decoration-color;
+
+        transition-property: 
+            color, background-color, border-color,
+            text-decoration-color, fill, stroke;
+
+        transition-property:
+            color,
+            background-color,
+            border-color,
+            text-decoration-color,
+            fill,
+            stroke,
+            -webkit-text-decoration-color;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        transition-duration: 150ms;
+
+        .label, .value {
+            padding: var(--chip-pad-y) var(--chip-pad-x);
+        }
+
+        .value {
+            padding-left: var(--chip-pad-y);
+        }
+    }
+
+
+    .chip.xs {
+        font-size: calc(var(--chip-text-size) * 0.7);
+        line-height: var(--chip-text-lineheight);
+        letter-spacing: var(--chip-text-letterspacing-xs);
+
+        --chip-pad-y: 0px;
+        --chip-pad-x: 7px;
+    }
+
+    .chip.sm {
+        font-size: calc(var(--chip-text-size) * 0.8);
+        line-height: var(--chip-text-lineheight);
+        letter-spacing: var(--chip-text-letterspacing-sm);
+
+        --chip-pad-y: 2px;
+        --chip-pad-x: 8px;
+    }
+
+
+    .chip.lg {
+        font-size: calc(var(--chip-text-size) * 1.4);
+        line-height: var(--chip-text-lineheight);
+        letter-spacing: var(--chip-text-letterspacing-lg);
+        border-radius: 9px;
+
+        --chip-pad-y: 3px;
+        --chip-pad-x: 9px;
+    }
+
+    .chip.xl {
+        font-size: calc(var(--chip-text-size) * 1.75);
+        line-height: var(--chip-text-lineheight);
+        letter-spacing: var(--chip-text-letterspacing-xl);
+        border-radius: 11px;
+
+        --chip-pad-y: 4px;
+        --chip-pad-x: 10px;
+    }
+
+    @include chip-variant(info);
+    @include chip-variant(warning);
+    @include chip-variant(error);
+    @include chip-variant(success);
+    @include chip-variant(primary);
+    @include chip-variant(secondary);
+    @include chip-variant(tertiary);
+    @include chip-variant(outline);
+
+    @each $i in [1,2,3,4,5,6,7,8,9,10,11,12,13] {
+        @include data-color-chip-variant($i);
+    }
+
+    @each $i in [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16] {
+        @include pale-chip-variant($i);
+    }
+
+    .chip.light {
+        --chip-bg: var(--primary-3);
+        --chip-fg: var(--on-primary-1);
+        border-color: var(--primary-border);
+    }
+
+    .chip.dark {
+        --chip-bg: var(--primary-12);
+        --chip-fg: var(--on-primary-12);
+    }
+
+    .chip.outline {
+        color: var(--chip-bg);
+        border-color: var(--chip-bg);
+        background-color: transparent;
+        border: 1px solid var(--chip-bg, red);
+    }
+
+    .chip.ghost {
+        background-color: color-mix(in srgb, var(--chip-bg) 20%, white 80%);
+        color: var(--neutral-11)
+    }
+
+    .chip.pill {
+        border-radius: var(--radius-pill);
+    }
+
+    .chip:has(.label + .value) {
+        display: inline-grid;
+        grid-template-columns: auto 1fr;
+        background-color: white;
+        border-color: var(--chip-bg);
+        padding-inline: 0;
+        // gap: 4px;
+        .label {
+            padding-inline: 1.25ch;
+            background-color: var(--chip-bg);
+        }
+
+        .value {
+            padding-inline-start: 0.5ch;
+            background-color: var(--chip-fg);
+            color: var(--chip-bg);
+        }
+    }
+
+    .chip.dashed {
+        --chip-border-style: dashed;
+        color: var(--chip-bg);
+        border-style: dashed;
+        border-color: var(--chip-bg);
+        background-color: transparent;
+        border: 1px var(--chip-border-style) var(--chip-bg, red);
+    }
+
+    .chip:has(.icon) {
+        padding-left: calc(var(--chip-pad-x) * 1.25);
+        .icon {
+            margin-inline-end: 0.75ch;
+        }
+    }
+
+    .chip:has(.icon-after) {
+        .icon-after {
+            margin-inline-start: 0.75ch;
+        }
+    }
+
+    .chip:focus {
+
+        --ring-offset-shadow: var(--ring-inset) 0 0 0 var(--ring-offset-width)
+            var(--ring-offset-color);
+        --ring-shadow: var(--ring-inset) 0 0 0
+            calc(2px + var(--ring-offset-width)) var(--ring-color);
+        box-shadow: var(--ring-offset-shadow), var(--ring-shadow),
+            var(--shadow, 0 0 #0000);
+        /* Unknown class .ring-ring */
+        --ring-offset-width: 2px;
+
+        outline: 2px solid transparent;
+        outline-offset: 2px;
+    }
+
+    .chip:hover .chip {
+        background-color: color-mix(in srgb, var(--chip-bg) 80%, black 20%);
+    }
+
+}

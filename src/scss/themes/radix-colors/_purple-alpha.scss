@@ -1,0 +1,57 @@
+:root, .light, .light-theme {
+  --purple-a1: #aa00aa03;
+  --on-purple-a1: white;
+  --purple-a2: #8000e008;
+  --on-purple-a2: white;
+  --purple-a3: #8e00f112;
+  --on-purple-a3: white;
+  --purple-a4: #8d00e51d;
+  --on-purple-a4: white;
+  --purple-a5: #8000db2a;
+  --on-purple-a5: white;
+  --purple-a6: #7a01d03b;
+  --on-purple-a6: white;
+  --purple-a7: #6d00c350;
+  --on-purple-a7: white;
+  --purple-a8: #6600c06c;
+  --on-purple-a8: white;
+  --purple-a9: #5c00adb1;
+  --on-purple-a9: white;
+  --purple-a10: #53009eb8;
+  --on-purple-a10: white;
+  --purple-a11: #52009aba;
+  --on-purple-a11: white;
+  --purple-a12: #250049df;
+  --on-purple-a12: white;
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    :root, .light, .light-theme {
+      --purple-a1: color(display-p3 0.675 0.024 0.675 / 0.012);
+      --on-purple-a1: white;
+      --purple-a2: color(display-p3 0.443 0.024 0.722 / 0.028);
+      --on-purple-a2: white;
+      --purple-a3: color(display-p3 0.506 0.008 0.835 / 0.071);
+      --on-purple-a3: white;
+      --purple-a4: color(display-p3 0.451 0.004 0.831 / 0.114);
+      --on-purple-a4: white;
+      --purple-a5: color(display-p3 0.431 0.004 0.788 / 0.165);
+      --on-purple-a5: white;
+      --purple-a6: color(display-p3 0.384 0.004 0.745 / 0.228);
+      --on-purple-a6: white;
+      --purple-a7: color(display-p3 0.357 0.004 0.71 / 0.31);
+      --on-purple-a7: white;
+      --purple-a8: color(display-p3 0.322 0.004 0.702 / 0.416);
+      --on-purple-a8: white;
+      --purple-a9: color(display-p3 0.298 0 0.639 / 0.683);
+      --on-purple-a9: white;
+      --purple-a10: color(display-p3 0.271 0 0.58 / 0.71);
+      --on-purple-a10: white;
+      --purple-a11: color(display-p3 0.473 0.281 0.687);
+      --on-purple-a11: white;
+      --purple-a12: color(display-p3 0.234 0.132 0.363);
+      --on-purple-a12: white;
+    }
+  }
+}

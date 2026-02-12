@@ -1,0 +1,104 @@
+---
+title: "inputs w/icons"
+icon: "icons8:form"
+done: 75
+loc: 05a/forms/20-compound-inputs
+published: false
+date: 2025-03-07
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+## Text input with icon
+
+### icon to the left and right
+
+<CodeExample divider={70}>
+    <div class="form-field w-1/2">
+        <div class="icon-input">
+            <span class="icon"><i class="fa-solid fa-user"></i></span>
+            <input type="text" placeholder="text">
+            <span class="icon"><i class="fa-solid fa-search"></i></span>
+        </div>
+    </div>
+</CodeExample>
+
+
+### icon to the right
+
+<CodeExample>
+    <div class="form-field">
+        <div class="icon-input">
+            <input type="text" placeholder="text">
+            <span class="icon"><i class="fa-solid fa-search"></i></span>
+        </div>
+    </div>
+
+    <hr class="my5">
+
+    <div class="form-field">
+        <label for="password-icon-right">Label</label>
+        <div class="icon-input">
+            <input type="text" placeholder="text" id="password-icon-right">
+            <span class="icon"><i class="fa-solid fa-lock"></i></span>
+        </div>
+        <span>help text</span>
+    </div>
+
+    <hr class="my5">
+
+
+    <div class="form-field">
+        <label for="card-icon-right">Label</label>
+        <div class="icon-input">
+            <input type="text" placeholder="text" id="card-icon-right">
+            <span class="icon"><i class="fa-solid fa-credit-card"></i></span>
+        </div>
+        <span>help text</span>
+    </div>
+</CodeExample>
+
+
+### icon to the left
+
+<CodeExample divider={70}>
+    <div class="form-field">
+        <label for="email-icon-left">Label</label>
+        <div class="icon-input">
+            <span class="icon icon-before"><i class="fa-solid fa-envelope"></i></span>
+            <input type="text" placeholder="text" id="email-icon-left">
+        </div>
+    </div>
+
+    <hr class="my5">
+
+    <div class="form-field">
+        <label for="user-icon-left">Label</label>
+        <div class="icon-input">
+            <span class="icon icon-before"><i class="fa-solid fa-user"></i></span>
+            <input type="text" placeholder="text" id="user-icon-left">
+        </div>
+        <span>help text</span>
+    </div>
+
+    <hr class="my5">
+
+    <div class="form-field">
+        <label for="phone-icon-left">Label</label>
+        <div class="icon-input">
+            <span class="icon icon-before"><i class="fa-solid fa-phone"></i></span>
+            <input type="text" placeholder="text" id="phone-icon-left">
+        </div>
+        <span>help text</span>
+    </div>
+</CodeExample>
+
+
+<style lang="scss">
+</style>
+
+<script>
+    import Note from '$lib/Note.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+    import CodeExample from '$lib/CodeExample.svelte'
+</script>

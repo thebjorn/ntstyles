@@ -1,0 +1,53 @@
+---
+title: ".form-field"
+icon: "icons8:form"
+done: 30
+loc: 05a/forms/10-formfields
+published: false
+date: 2025-03-07
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+## FormField
+
+FormFields are groupings of everything related to a single form field:
+
+- label
+- widget
+- validation-error
+- help-text
+
+
+<CodeExample code={find_sample(raw_self, 'formfield-default')}>
+    <form data-layout="stacked" class="w-xxs mx-auto m4">
+        <div class="form-field">
+            <label for="email-theme">Label</label>
+            <input type="email" id="email-theme" placeholder="widget">
+            <span>help text</span>
+        </div>
+    </form>
+</CodeExample>
+
+## with error
+FormField with validation error.
+
+<CodeExample code={find_sample(raw_self, 'formfield-error')}>
+    <form data-layout="stacked" class="w-xxs mx-auto m4">
+        <div class="form-field">
+            <label for="email-theme">Label</label>
+            <input type="email" id="email-theme" placeholder="widget">
+            <span class="error">error message</span>
+        </div>
+    </form>
+</CodeExample>
+
+
+
+<script>
+    import Note from '$lib/Note.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+    import CodeExample from '$lib/CodeExample.svelte'
+    import raw_self from './10-formfields.svx?raw'
+    import { find_sample } from '$lib/find-sample.ts'
+</script>

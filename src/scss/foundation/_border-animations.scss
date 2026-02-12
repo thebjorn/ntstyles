@@ -1,0 +1,47 @@
+@property --loading-border-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: true;
+}
+
+.loading-border {
+    --loading-border-angle: 0deg;
+
+
+    border-style: solid;
+    border-width: calc(var(--border-width) * 2);
+    border-image: conic-gradient(from var(--loading-border-angle), 
+                                      var(--background-color), 
+                                      var(--border-color) 0.9turn, 
+                                      var(--background-color)) 30;
+    animation: loading 2s linear infinite forwards;
+
+    @keyframes loading {
+        100% {
+            --loading-border-angle: 360deg;
+        }
+    }
+}
+
+
+
+.border-ants {
+    background: 
+        linear-gradient(90deg, var(--ant-color, var(--accent-9, blue)) 50%, transparent 50%), 
+        linear-gradient(90deg, var(--ant-color, var(--accent-9, blue)) 50%, transparent 50%), 
+        linear-gradient(0deg, var(--ant-color, var(--accent-9, blue)) 50%, transparent 50%), 
+        linear-gradient(0deg, var(--ant-color, var(--accent-9, blue)) 50%, transparent 50%);
+    background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+    background-size: 15px 4px, 15px 4px, 4px 15px, 4px 15px;
+    background-position: 0px 0px, 200px 100px, 0px 100px, 200px 0px;
+    animation: border-ants var(--ant-speed, 1.5s) infinite linear;
+}
+
+@keyframes border-ants {
+    0% {
+        background-position: left top, right bottom, left bottom, right top;
+    }
+    100% {
+        background-position: left 15px top, right 15px bottom, left bottom 15px, right top 15px;
+    }
+}

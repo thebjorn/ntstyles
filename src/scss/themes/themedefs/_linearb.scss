@@ -1,0 +1,215 @@
+@use "sass:map";
+@use "sass:color";
+@use "sass:math";
+@use "make-theme" as *;
+@use "../../../scss/atoms/fonts" as *;
+@use "../../../scss/atoms/contrast" as *;
+
+/*
+const linear_color_mix = (n: number, at: number, steps: number) => {
+    const val = 100 / (steps - at)/2 * n
+    if (n === at) return 100
+    if (n <= 1) return 0
+    if (n < at) {
+        const lowsteps = at
+        const cur = 100 / lowsteps * n
+        return Math.round(cur)
+    } else {
+        const highsteps = steps - at
+        const cur = 100 / highsteps * (n - at - 1)
+        return Math.round(100 - cur)
+    }
+}
+*/
+
+@function linear-color-mix($n, $color, $at, $steps) {
+    // scss implementation of linear_color_mix
+    // If n equals the peak position (at), return 100%
+    @if $n == $at {
+        @return 100%;
+    }
+    
+    // If n is 1 or less, return 0%
+    @if $n <= 1 {
+        @return 0%;
+    }
+    
+    // Handle values before the peak
+    @if $n < $at {
+        $lowsteps: $at;
+        $cur: math.div(100, $lowsteps) * $n;
+        @return math.round($cur * 1%);
+    }
+    
+    // Handle values after the peak
+    $highsteps: $steps - $at;
+    $cur: math.div(100, $highsteps) * ($n - $at - 1);
+    @return math.round(100 - $cur * 1%);
+}
+
+@mixin linear-color-scale($name, $color, $at, $steps, $light, $dark) {
+    --#{$name}-1: #{$light};
+    --on-#{$name}-1: #{recommend-text-color-safe($light)};
+    --#{$name}-#{$steps}: #{$dark};
+    --on-#{$name}-#{$steps}: #{recommend-text-color-safe($dark)};
+    --#{$name}-#{$at}: #{$color};
+    --on-#{$name}-#{$at}: #{recommend-text-color-safe($color)};
+
+    @for $i from 2 to $at {
+        $mix: linear-color-mix($i, $color, $at, $steps);
+        --#{$name}-#{$i}: #{color.mix($color, $light, $mix)};
+        --on-#{$name}-#{$i}: #{recommend-text-color-safe(color.mix($color, $light, $mix))};
+
+    @for $i from $at + 1 to $steps {
+        $mix: linear-color-mix($i, $color, $at, $steps);
+            --#{$name}-#{$i}: #{color.mix($color, $dark, $mix)};
+            --on-#{$name}-#{$i}: #{recommend-text-color-safe(color.mix($color, $dark, $mix))};
+        }
+    }
+}
+
+
+
+
+
+// specify colors for light version of theme
+$linearb-theme: (
+    "colors": (
+        "theme-color": "linearb",
+        "neutral-color": "slate",
+
+        "primary-color": "linearb",
+        "secondary-color": "linearg",
+        "tertiary-color": "linearo",
+
+        "semantic-colors": (
+            "success": "linearg",
+            "warning": "linearo",
+            "danger": "linearr",
+            "info": "linearb",
+            "neutral": "slate",
+            "negative": "plum",
+            "positive": "linearg",
+            "default": "gray",
+        ),
+
+        "backgrounds": (
+            "background": (
+                "background": var(--linearb-1),
+            ),
+
+            // XXX: widgets..?
+            "panel": (
+                "background": var(--linearb-2),
+                "color": var(--on-linearb-1),
+                "padding": var(--theme-space-md),
+                "margin": var(--theme-space-md),
+                "hover": var(--accent-a6),
+                "active": var(--accent-a7),
+                "link-color": var(--on-linearb-1),
+            ),
+        ),
+
+        "context-colors": (
+            "active": "indigo",
+            "selected": "sky",
+            "hover": "linearb",
+        ),
+
+        // color for checkboxes, radio buttons, etc.
+        "accent": "indigo",
+                
+        "text": "gray-12",
+        "heading": "linearb-11",
+        "flash": "linearb-11",
+        "text-shy": "gray-10",
+        "text-inverse": "gray-1",
+
+    ),
+    "fonts": (
+        "text": (
+            "name": "sans",
+            "base": $font-base-size,
+            "scale": $typographic-scale-minor-third,
+        ),
+        "headings": (
+            "name": "sans",
+            "base": $font-base-size,
+            "scale": $typographic-scale-minor-third,
+        ),
+    ),
+    "border": (
+        "color": "linearb-7",
+        "width": 1px,
+        "radius": var(--radius-5),
+    ),
+
+    "layout": (
+        "space": (
+            "xs": var(--p1),        // --theme-space-xs  4px
+            "sm": var(--p2),        // --theme-space-sm  8px
+            "md": var(--p3),        // --theme-space-md  16px
+            "lg": var(--p4),        // --theme-space-lg  24px
+        ),
+        "button": (
+            "border": (
+                "radius": "var(--radius-4)",
+            ),
+            // "padding": (
+            //     "xs": [2em, 0.25em],
+            //     "sm": [3em, 0.375em],
+            //     "md": [1em, 0.5em],
+            //     "lg": [1.25em, 0.75em],
+            //     "xl": [1em, 1em],
+            // ),
+        ),
+    ),
+    
+    // "spacing": (
+    //     "base": 1rem,
+    //     "scale": 1.5,
+    //     "padding": (
+    //         "sm": map.get($padding, 2),
+    //     )
+    // ),
+);
+
+
+[data-theme="linearb"] {
+    $linear-blue: #0091ff;
+    $linear-blue-light: #f4fbff;
+    $linear-blue-dark: #113264;
+
+    $linear-grass: #46a758;
+    $linear-grass-light: #e9f6e9;
+    $linear-grass-dark: #2d5233;
+
+    $linear-orange: #ff9100;
+    $linear-orange-light: #fff4e6;
+    $linear-orange-dark: #944000;
+
+    $linear-red: #e5484d;
+    $linear-red-light: #ffebec;
+    $linear-red-dark: #9e1328;
+
+    @include linear-color-scale("linearb", $linear-blue, 9, 12, $linear-blue-light, $linear-blue-dark);
+    @include linear-color-scale("linearg", $linear-grass, 9, 12, $linear-grass-light, $linear-grass-dark);
+    @include linear-color-scale("linearo", $linear-orange, 9, 12, $linear-orange-light, $linear-orange-dark);
+    @include linear-color-scale("linearr", $linear-red, 9, 12, $linear-red-light, $linear-red-dark);
+
+    @include make-theme($linearb-theme);
+
+
+    --shadow-color: yellow;
+    --shadow-strength: .1;
+
+    --theme-space-md: 1rem;
+    --theme-space-sm: 0.5rem;
+
+    --text-color: var(--gray-12);
+
+    // --theme-btn-border-radius: var(--border-radius);
+    // --theme-btn-padding-x: 1em;
+    // --theme-btn-padding-y: .5em;
+
+}

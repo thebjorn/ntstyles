@@ -1,0 +1,26 @@
+---
+title: Second
+description: Second post.
+path: xx/testing/foo
+date: '2023-4-16'
+categories:
+  - sveltekit
+  - svelte
+published: true
+---
+
+## Svelte
+
+Media inside the **static** folder is served from `/`.
+
+### Example of importing a Svelte component:
+<script>
+	import Counter from './Counter.svelte'
+	import Counter_src from './Counter.svelte?raw'
+</script>
+
+<pre>{Counter_src}</pre>
+
+and here is the component:
+
+<Counter />

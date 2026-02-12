@@ -1,0 +1,128 @@
+.dark,
+.dark-theme {
+    --kindigo-1: #08121a;
+    --on-kindigo-1: white;
+    --kindigo-2: #0e1b25;
+    --on-kindigo-2: white;
+    --kindigo-3: #0e293d;
+    --on-kindigo-3: white;
+    --kindigo-4: #113652;
+    --on-kindigo-4: white;
+    --kindigo-5: #194464;
+    --on-kindigo-5: white;
+    --kindigo-6: #235378;
+    --on-kindigo-6: white;
+    --kindigo-7: #2d6590;
+    --on-kindigo-7: white;
+    --kindigo-8: #3679ad;
+    --on-kindigo-8: white;
+    --kindigo-9: #94ceff;
+    --on-kindigo-9: black;
+    --kindigo-10: #8ac4f4;
+    --on-kindigo-10: black;
+    --kindigo-11: #88c2f3;
+    --on-kindigo-11: black;
+    --kindigo-12: #cfedff;
+    --on-kindigo-12: black;
+
+    --kindigo-a1: #002bf70a;
+    --on-kindigo-a1: white;
+    --kindigo-a2: #0085f916;
+    --on-kindigo-a2: white;
+    --kindigo-a3: #0291fb30;
+    --on-kindigo-a3: white;
+    --kindigo-a4: #1298fe46;
+    --on-kindigo-a4: white;
+    --kindigo-a5: #28a4ff59;
+    --on-kindigo-a5: white;
+    --kindigo-a6: #3aa8fd6f;
+    --on-kindigo-a6: white;
+    --kindigo-a7: #45aefe89;
+    --on-kindigo-a7: black;
+    --kindigo-a8: #49affea8;
+    --on-kindigo-a8: black;
+    --kindigo-a9: #94ceff;
+    --on-kindigo-a9: black;
+    --kindigo-a10: #8fccfef4;
+    --on-kindigo-a10: black;
+    --kindigo-a11: #8ecbfef3;
+    --on-kindigo-a11: black;
+    --kindigo-a12: #cfedff;
+    --on-kindigo-a12: black;
+
+    --kindigo-contrast: #102333;
+    --on-kindigo-contrast: white;
+    --kindigo-surface: #0c253980;
+    --on-kindigo-surface: white;
+    --kindigo-indicator: #94ceff;
+    --on-kindigo-indicator: black;
+    --kindigo-track: #94ceff;
+    --on-kindigo-track: black;
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+    @media (color-gamut: p3) {
+
+        .dark,
+        .dark-theme {
+            --kindigo-1: oklch(17.8% 0.0222 244.7);
+            --on-kindigo-1: white;
+            --kindigo-2: oklch(21.4% 0.0268 244.7);
+            --on-kindigo-2: white;
+            --kindigo-3: oklch(27% 0.05 244.7);
+            --on-kindigo-3: white;
+            --kindigo-4: oklch(32.2% 0.0645 244.7);
+            --on-kindigo-4: white;
+            --kindigo-5: oklch(37.2% 0.0733 244.7);
+            --on-kindigo-5: white;
+            --kindigo-6: oklch(42.7% 0.081 244.7);
+            --on-kindigo-6: white;
+            --kindigo-7: oklch(48.8% 0.091 244.7);
+            --on-kindigo-7: white;
+            --kindigo-8: oklch(55.7% 0.106 244.7);
+            --on-kindigo-8: white;
+            --kindigo-9: oklch(82.9% 0.0915 244.7);
+            --on-kindigo-9: black;
+            --kindigo-10: oklch(79.7% 0.0915 244.7);
+            --on-kindigo-10: black;
+            --kindigo-11: oklch(79.3% 0.0915 244.7);
+            --on-kindigo-11: black;
+            --kindigo-12: oklch(93.4% 0.0488 244.7);
+            --on-kindigo-12: black;
+
+            --kindigo-a1: color(display-p3 0 0.1843 0.9922 / 0.034);
+            --on-kindigo-a1: white;
+            --kindigo-a2: color(display-p3 0.0667 0.5569 1 / 0.08);
+            --on-kindigo-a2: white;
+            --kindigo-a3: color(display-p3 0.1569 0.5765 1 / 0.177);
+            --on-kindigo-a3: white;
+            --kindigo-a4: color(display-p3 0.2157 0.6 1 / 0.265);
+            --on-kindigo-a4: white;
+            --kindigo-a5: color(display-p3 0.302 0.651 1 / 0.337);
+            --on-kindigo-a5: black;
+            --kindigo-a6: color(display-p3 0.3569 0.6745 1 / 0.421);
+            --on-kindigo-a6: black;
+            --kindigo-a7: color(display-p3 0.3961 0.698 1 / 0.517);
+            --on-kindigo-a7: black;
+            --kindigo-a8: color(display-p3 0.4078 0.6941 1 / 0.639);
+            --on-kindigo-a8: black;
+            --kindigo-a9: color(display-p3 0.6392 0.8157 1 / 0.979);
+            --on-kindigo-a9: black;
+            --kindigo-a10: color(display-p3 0.6235 0.8078 1 / 0.937);
+            --on-kindigo-a10: black;
+            --kindigo-a11: color(display-p3 0.6196 0.8039 1 / 0.933);
+            --on-kindigo-a11: black;
+            --kindigo-a12: color(display-p3 0.8431 0.9333 1 / 0.992);
+            --on-kindigo-a12: black;
+
+            --kindigo-contrast: #102333;
+            --on-kindigo-contrast: white;
+            --kindigo-surface: color(display-p3 0.0627 0.1333 0.2118 / 0.5);
+            --on-kindigo-surface: white;
+            --kindigo-indicator: oklch(82.9% 0.0915 244.7);
+            --on-kindigo-indicator: black;
+            --kindigo-track: oklch(82.9% 0.0915 244.7);
+            --on-kindigo-track: black;
+        }
+    }
+}

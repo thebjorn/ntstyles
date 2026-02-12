@@ -1,0 +1,55 @@
+---
+title: Star Wars
+icon: fa-star
+done: 85
+loc: 09/misc/starwars
+published: {{published}}
+date: 2024-10-24
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+<div class="star-wars grid grid-3 g4">
+    <div class="star-wars-item"><i class="fa-brands fa-phoenix-squadron"></i> phoenix-squadron</div>
+    <div class="star-wars-item"><i class="fa-brands fa-wolf-pack-batalion"></i> wolf-pack-batalion</div>
+    <div class="star-wars-item"><i class="fa-brands fa-sith"></i> sith</div>
+    <div class="star-wars-item"><i class="fa-brands fa-jedi-order"></i> jedi-order</div>
+    <div class="star-wars-item"><i class="fa-brands fa-mandalorian"></i> mandalorian</div>
+    <div class="star-wars-item"><i class="fa-brands fa-galactic-republic"></i> galactic-republic</div>
+    <div class="star-wars-item"><i class="fa-brands fa-galactic-senate"></i> galactic-senate</div>
+    <div class="star-wars-item"><i class="fa-brands fa-fulcrum"></i> fulcrum</div>
+    <div class="star-wars-item"><i class="fa-brands fa-first-order"></i> first-order</div>
+    <div class="star-wars-item"><i class="fa-brands fa-first-order-alt"></i> first-order-alt</div>
+    <div class="star-wars-item"><i class="fa-brands fa-empire"></i> empire</div>
+    <div class="star-wars-item"><i class="fa-regular fa-user-bounty-hunter"></i> user-bounty-hunter</div>
+    <div class="star-wars-item"><i class="fa-regular fa-user-hair-buns"></i> user-hair-buns</div>
+    <div class="star-wars-item"><i class="fa-regular fa-swords-laser"></i> swords-laser</div>
+    <div class="star-wars-item"><i class="fa-regular fa-sword-laser-alt"></i> sword-laser-alt</div>
+    <div class="star-wars-item"><i class="fa-regular fa-sword-laser"></i> sword-laser</div>
+    <div class="star-wars-item"><i class="fa-regular fa-space-station-moon"></i> space-station-moon</div>
+    <div class="star-wars-item"><i class="fa-regular fa-starfighter-twin-ion-engine"></i> starfighter-twin-ion-engine</div>
+    <div class="star-wars-item"><i class="fa-regular fa-starfighter-twin-ion-engine-advanced"></i> starfighter-twin-ion-engine-advanced</div>
+    <div class="star-wars-item"><i class="fa-regular fa-jedi"></i> jedi</div>
+</div>
+
+
+
+<style>
+    .star-wars {
+        font-size: 2rem;
+    }
+    
+    .star-wars-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+
+        i {
+            font-size: 2rem;
+        }
+    }
+</style>
+
+<script>
+    import DocsHeader from "$lib/DocsHeader.svelte"
+</script>

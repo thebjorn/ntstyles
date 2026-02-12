@@ -1,0 +1,48 @@
+---
+title: Logo
+icon: fa-star
+done: 85
+loc: 09/misc/logo
+published: {{published}}
+date: 2024-10-24
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+<div class="brands fs-xxxl flex-row g4 flex-wrap">
+    <i class="fa-brands fa-npm"></i>
+    <i class="fa-brands fa-node-js"></i>
+    <i class="fa-brands fa-node"></i>
+    <i class="fa-brands fa-python"></i>
+    <i class="fa-brands fa-gitlab"></i>
+    <i class="fa-brands fa-github"></i>
+    <i class="fa-brands fa-linkedin-in"></i>
+    <i class="fa-brands fa-js"></i>
+    <i class="fa-brands fa-facebook-f"></i>
+    <i class="fa-brands fa-cc-paypal"></i>
+    <i class="fa-brands fa-cc-stripe"></i>
+    <i class="fa-brands fa-cc-apple-pay"></i>
+    <i class="fa-brands fa-cc-mastercard"></i>
+    <i class="fa-brands fa-cc-amazon-pay"></i>
+    <i class="fa-brands fa-apple-pay"></i>
+    <i class="fa-brands fa-amazon-pay"></i>
+    <i class="fa-brands fa-google-pay"></i>
+    <i class="fa-brands fa-autoprefixer"></i>
+    <i class="fa-brands fa-bluetooth"></i>
+    <i class="fa-brands fa-bluetooth-b"></i>
+    <i class="fa-brands fa-slack"></i>
+    <i class="fa-brands fa-google"></i>
+    <i class="fa-brands fa-stripe"></i>
+    <i class="fa-brands fa-youtube"></i>
+    <i class="fa-brands fa-paypal"></i>
+    <i class="fa-brands fa-openid"></i>
+    <i class="fa-brands fa-sass"></i>
+</div>
+
+<style>
+    i {display:block;}
+</style>
+
+<script>
+    import DocsHeader from "$lib/DocsHeader.svelte"
+</script>

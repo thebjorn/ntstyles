@@ -1,0 +1,111 @@
+---
+title: Gradients
+icon: fa-palette
+done: 60
+loc: 02/colors/gradients
+published: true
+date: '2024-10-28'
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+<Src src="foundation/_gradients.scss" />
+
+## Theme gradients
+
+These gradients are meant to be used on themed elements.
+
+<div class="button box gradient-theme-1">
+    .gradient-theme-1
+    <small><br>primary-6 / secondary-6</small>
+</div>
+
+<div class="button box gradient-theme-2">
+    .gradient-theme-2
+    <small><br>primary-6 / tertiary-6</small>
+</div>
+
+<div class="button box gradient-theme-3">
+    .gradient-theme-3
+    <small><br>primary-6 / neutral-solid</small>
+</div>
+
+<div class="button box gradient-theme-4">
+    .gradient-theme-4
+    <small><br>primary-6 / neutral-solid</small>
+</div>
+
+<div class="button box gradient-theme-5">
+    .gradient-theme-5
+    <small><br>primary-6 / tertiary-6</small>
+</div>
+
+<div class="button box gradient-theme-6">
+    .gradient-theme-6
+    <small><br>primary-6 / tertiary-6</small>
+</div>
+
+They are defined in the [theme definition](../01-theme/theme.svx) file:
+
+```scss
+"gradients": (
+    // available as --gradient-theme-1, --on-gradient-theme-1, ...
+    "theme-1": (
+        "gradient": "linear-gradient(to right, var(--kviolet-9), var(--kpurple-9))",
+        "text": "var(--on-kviolet-9)",
+    ),
+    "theme-2": (
+        "gradient": "linear-gradient(to right, #dcc1ff, #c5d3ff)",
+        "text": "black",
+    ),
+),
+```
+
+## Predefined Gradients {last_gradient}
+(we're not using any of these yet)
+
+These gradients are meant to be used on large surfaces.
+**Click on a box to see what it looks like on this page.**
+
+Props `--gradient-{n}` and `--on-gradient-{n}`, classes `.gradient-{n}`.
+
+{#each gradients as i}
+    <!-- svelte-ignore a11y_click_events_have_key_events -->
+    <div class="box gradient-{i}" role="button" tabindex="0"
+         onclick={() => toggle_gradient(`gradient-${i}`)}> 
+        .gradient-{i}
+    </div>
+{/each}
+
+
+<script>
+    import Src from '$lib/Src.svelte';
+    import DocsHeader from '$lib/DocsHeader.svelte';
+
+    const gradients = Array(30).fill(0).map((_,i) => i+1);
+
+    let last_gradient = $state();
+    const toggle_gradient = (cls) => {
+        const el = document.querySelector('.mini-appshell>.content');
+        if (last_gradient && last_gradient !== cls) el.classList.remove(last_gradient);
+        el.classList.toggle(cls);
+        last_gradient = cls;
+    }
+</script>
+
+
+<style>
+
+    .button.box {
+        height: 5rem;
+        border: none;
+    }
+
+    .box {
+        display: inline-block;
+        width: 309px;
+        height: 300px;
+        padding: 1em;
+        margin: var(--p2);
+    }
+</style>

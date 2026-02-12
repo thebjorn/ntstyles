@@ -1,0 +1,128 @@
+---
+title: color table
+icon: fa-solid fa-palette
+done: 100
+loc: 02/colors/color-table
+published: false
+date: 2024-11-29
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+{#snippet row({color, alpha})}
+    <tr>
+        <th>{color}</th>
+        {#each [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as i}
+            {@const style = `background: var(--${color}-${alpha ?? ''}${i});color: var(--on-${color}-${alpha ?? ''}${i});`}
+            <td style={style} title={style} use:clipboard={{prop: 'style'}}>
+                {i}
+            </td>
+        {/each}
+    </tr>
+{/snippet}
+
+<table class="defined-colors">
+    <thead>
+        <tr>
+            <td>Color</td>
+            <th colspan=2>backgrounds</th>
+            <th colspan=3>components</th>
+            <th colspan=3>borders</th>
+            <th colspan=2>solid colors</th>
+            <th colspan=2>accessible text</th>
+        </tr>
+    </thead>
+    <tbody class="swatches">
+        {@render row({color: 'white', alpha: 'a'})}
+        {@render row({color: 'black', alpha: 'a'})}
+        <!-- {@render row({color: 'gray'})} -->
+
+        {#each colors as color}
+            {@render row({color})}
+        {/each}
+
+        <!--{@render row({color:"orange"})}-->
+        <!--{@render abp_row({color:"orange"})}-->
+
+        <!--{@render row({color:"violet"})}-->
+        <!--{@render abp_row({color:"violet"})}-->
+    </tbody>
+</table>
+
+<style>
+    .defined-colors {
+        width: auto;
+        border-collapse: separate;
+    }
+
+    td {
+        padding: var(--p1);
+        text-align: center;
+        width: 2.5rem;
+    }
+</style>
+
+
+<script>
+    import Src from '$lib/Src.svelte';
+    import DocsHeader from '$lib/DocsHeader.svelte';
+    import {clipboard} from '$lib/clipboard.ts'
+
+    const colorstr = `
+        bronze
+        brown
+        gold
+        amber
+        kyellow
+        grass
+        kgreen
+        green
+        jade
+        cyan
+        blue
+        kblue
+        indigo
+        iris
+        kviolet2
+        kviolet
+        kpurple
+        crimson
+        gray
+        tomato
+        orange
+        korange
+        sand
+        yellow
+        lime
+        olive
+        sage
+        mint
+        teal
+        sky
+        slate
+        mauve
+        violet
+        purple
+        plum
+        pink
+        kred
+        ruby
+        red
+    `
+
+    const colors = colorstr.split('\n').map(c => c.trim()).filter(c => c)
+
+    // const colors = [
+    //     
+    //     'slate', 
+    //     // 'slater', 'grey', 'zinc',  'stone',
+    //     'neutral',
+    //     'kblue', 'kred', 'kyellow', 'kgreen', 'kpurple', 'kviolet', 'kviolet2', 'korange', 
+    //     'amber', 
+    //     // 'amberr', 'bluer', 'indigor','limer','oranger', , 'yellowr', 'yellowrr', 'violetr', 'redr', 'pinkr'
+    //     'blue',  'bronze', 'brown',
+    //     'crimson', 'cyan', 'gold', 'grass', 'green', 'indigo',  'iris',
+    //     'jade', 'lime',  'mauve', 'mint', 'olive', 'orange',  'pink', 'plum',
+    //     'purple', 'red',  'ruby', 'sage', 'sand', 'sky', 'teal',
+    //     'tomato', 'violet', 'yellow']
+</script>

@@ -1,0 +1,150 @@
+---
+title: animations
+icon: fa-solid fa-play
+done: 20
+loc: 06/utilities/animations
+published: {{published}}
+date: 2024-11-07
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+
+## Object animations
+
+Hover over the animation names to see them in action.
+
+<div class="grid grid-5">
+
+    {#each Object.entries(defined_animations) as [key, val]}
+    <div class="wrapper bordered">
+        <div class="box" style="--animation-name: var(--animation-{key})">
+            <div class="tt">{key}</div>
+	    <div style="font-size:var(--font-size-xs)">{val}</div>
+        </div>
+    </div>
+    {/each}
+
+</div>
+
+## Border animations
+
+Use the `loading-border` class to create a border indicating that something is loading.
+
+### Border ants
+
+<div class="sample">
+<div class="sample-code">
+    <div class="border-ants p3 w-6xs ar-2:1">
+        border-ants
+    </div>
+</div>
+
+```html
+<div class="border-ants p3">
+    border-ants
+</div>
+```
+</div>
+
+
+
+
+### Loading border
+<div class="sample">
+<div class="sample-code">
+
+    <div class="loading-border w-3xs ar-2:1">
+        loading-border
+    </div>
+
+    <div class="loading-border" style="--background-color: white; --border-color: red;">
+        loading-border<br>
+        --background-color: white; <br>
+        --border-color: red;
+    </div>
+
+    <div class="loading-border" style="--background-color: blue; --border-color: yellow;">
+        loading-border <br>
+        --background-color: blue; <br>
+        --border-color: yellow;
+    </div>
+</div>
+
+```html
+<div class="loading-border w-3xs ar-2:1">
+    loading-border
+</div>
+
+<div class="loading-border" style="--background-color: white; --border-color: red;">
+    loading-border<br>
+    --background-color: white; <br>
+    --border-color: red;
+</div>
+
+<div class="loading-border" style="--background-color: blue; --border-color: yellow;">
+    loading-border <br>
+    --background-color: blue; <br>
+    --border-color: yellow;
+</div>
+```
+</div>
+
+<style>
+    .wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: var(--p3);
+        margin: var(--m4);
+
+        &:hover {
+            .box {
+                    animation: var(--animation-name);
+            }
+        }	
+    }
+
+    .box {
+        width: 100%;
+        height: 100%;
+        padding: var(--p1);
+        background-color: var(--green-11);
+        color: var(--on-green-11);
+    }
+
+    .loading-border {
+        margin: var(--theme-space-sm, 1rem);
+        padding: var(--theme-space-sm, 1rem);
+    }
+</style>
+
+<script>
+    import Src from '$lib/Src.svelte';
+    import DocsHeader from '$lib/DocsHeader.svelte';
+
+    const defined_animations = {
+        "fade-in": "fade-in 0.5s var(--ease-3)",
+        "fade-in-bloom": "fade-in-bloom 2s var(--ease-3)",
+        "fade-out": "fade-out 0.5s var(--ease-3)",
+        "fade-out-bloom": "fade-out-bloom 2s var(--ease-3)",
+        "scale-up": "scale-up 0.5s var(--ease-3)",
+        "scale-down": "scale-down 0.5s var(--ease-3)",
+        "slide-out-up": "slide-out-up 0.5s var(--ease-3)",
+        "slide-out-down": "slide-out-down 0.5s var(--ease-3)",
+        "slide-out-right": "slide-out-right 0.5s var(--ease-3)",
+        "slide-out-left": "slide-out-left 0.5s var(--ease-3)",
+        "slide-in-up": "slide-in-up 0.5s var(--ease-3)",
+        "slide-in-down": "slide-in-down 0.5s var(--ease-3)",
+        "slide-in-right": "slide-in-right 0.5s var(--ease-3)",
+        "slide-in-left": "slide-in-left 0.5s var(--ease-3)",
+        "shake-x": "shake-x 0.75s var(--ease-out-5)",
+        "shake-y": "shake-y 0.75s var(--ease-out-5)",
+        "spin": "spin 2s linear infinite",
+        "ping": "ping 5s var(--ease-out-3) infinite",
+        "blink": "blink 1s var(--ease-out-3) infinite",
+        "float": "float 3s var(--ease-in-out-3) infinite",
+        "bounce": "bounce 2s var(--ease-squish-2) infinite",
+        "pulse": "pulse 2s var(--ease-out-3) infinite",
+    }
+</script>

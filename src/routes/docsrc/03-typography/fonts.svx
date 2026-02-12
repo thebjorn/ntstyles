@@ -1,0 +1,127 @@
+---
+title: Fonts
+icon: fa-font
+done: 75
+loc: 03/typography/fonts
+published: true
+date: '2024-10-26'
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+
+## Font weights
+
+| Weight | Example | Italic |
+|--------|---------|--------|
+| 100 | <span style="font-weight: 100;">Thin</span> | <span style="font-style: italic; font-weight: 100;">Thin</span> |
+| 200 | <span style="font-weight: 200;">Extra Light</span> | <span style="font-style: italic; font-weight: 200;">Extra Light</span> |
+| 300 | <span style="font-weight: 300;">Light</span> | <span style="font-style: italic; font-weight: 300;">Light</span> |
+| 400 | <span style="font-weight: 400;">Regular</span> | <span style="font-style: italic; font-weight: 400;">Regular</span> |
+| 500 | <span style="font-weight: 500;">Medium</span> | <span style="font-style: italic; font-weight: 500;">Medium</span> |
+| 600 | <span style="font-weight: 600;">Semi Bold</span> | <span style="font-style: italic; font-weight: 600;">Semi Bold</span> |
+| 700 | <span style="font-weight: 700;">Bold</span> | <span style="font-style: italic; font-weight: 700;">Bold</span> |
+| 800 | <span style="font-weight: 800;">Extra Bold</span> | <span style="font-style: italic; font-weight: 800;">Extra Bold</span> |
+| 900 | <span style="font-weight: 900;">Black</span> | <span style="font-style: italic; font-weight: 900;">Black</span> |
+
+
+
+
+## Font families
+
+This file defines fonts and font weights.
+
+E.g. the Axiforma font definition:
+
+```scss
+$axiforma-fontdef: (
+    "name": "Axiforma",
+    "normal": (
+        "thin": "AxiformaThin",
+        "light": "AxiformaLight",
+        "book": "AxiformaBook",
+        "regular": "AxiformaRegular",
+        "semibold": "AxiformaSemiBold",
+        "medium": "AxiformaMedium",
+        "bold": "AxiformaBold",
+        "extrabold": "AxiformaExtraBold",
+        "black": "AxiformaBlack",
+        "heavy": "AxiformaHeavy",
+    ),
+    "italic": (
+        "thin": "AxiformaThinItalic",
+        "light": "AxiformaLightItalic",
+        "book": "AxiformaBookItalic",
+        "regular": "AxiformaItalic",
+        "semibold": "AxiformaSemiBoldItalic",
+        "medium": "AxiformaMediumItalic",
+        "bold": "AxiformaBoldItalic",
+        "extrabold": "AxiformaExtraBoldItalic",
+        "black": "AxiformaBlackItalic",
+        "heavy": "AxiformaHeavyItalic",
+    ),
+);
+```
+
+### Theme fonts
+
+#### Krible/Axiforma
+
+
+The theme definition has a `fonts` section, e.g. the `krible` theme font definition
+defines each size/line-height pair for each heading level:
+
+
+```scss
+    "fonts": (
+        "headings": (
+            "name":  "axiforma",
+            "variant": "normal",
+            "weight": "semibold",
+            "size": (
+                "h1": [30pt, 36pt],   // size, line-height
+                "h2": [20pt, 24pt],
+                "h3": [16pt, 19pt],
+                "h4": [14pt, 17pt],
+                "h5": [12pt, 14pt],
+                "h6": [10pt, 12pt],
+            ),
+        ),
+    )
+```
+
+### Green
+
+The `green` theme defines the font for headings like using the `$base-font-size`
+and one of the typographic scales (`$typographic-scale-minor-third`):
+
+```scss
+    "fonts": (
+        "text": (
+            "name": "georgia",
+            "base": $font-base-size,
+            "scale": $typographic-scale-minor-third,
+        ),
+        "headings": (
+            "name": "kalnia-glaze",
+            "base": $font-base-size,
+            "scale": $typographic-scale-minor-third,
+        ),
+    ),
+```
+
+
+
+
+
+
+
+
+<div class="spacer-12"></div>
+
+<script>
+    import Src from '$lib/Src.svelte'
+    import Note from '$lib/Note.svelte'
+    import Tag from '$lib/Tag.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+</script>

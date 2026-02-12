@@ -1,0 +1,464 @@
+---
+title: chip
+icon: fa-square-b
+done: 15
+loc: 05/components/chip
+published: false
+date: 2024-10-25
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+Chips are used to draw attention and display statuses or counts. 
+
+## chip chip
+
+<div class="sample">
+<div class="sample-code flex-row x-center y-center">
+    <span class="chip warning">chip</span>
+    <span class="chip warning pill">pill</span>
+</div>
+
+```html
+<span class="chip warning">chip</span>
+```
+</div>
+
+## chip Sizes
+
+<div class="grid grid-2-auto grid-ycenter-cells grid-xstart gx4">
+
+```html
+<span class="chip xs">Extra Small</span>
+```
+<div>
+    <span title="chip xs" class="chip xs">Extra Small</span>
+</div>
+
+```html
+<span class="chip sm">Small</span>
+```
+<div>
+    <span title="chip sm" class="chip sm">Small</span>
+</div>
+
+```html
+<span class="chip">Regular</span>
+```
+<div>
+    <span title="chip" class="chip">Regular</span>
+</div>
+
+```html
+<span class="chip lg">Large</span>
+```
+<div>
+    <span title="chip lg" class="chip lg">Large</span>
+</div>
+
+```html
+<span class="chip xl">Extra Large</span>
+```
+<div>
+    <span title="chip xl" class="chip xl">Extra Large</span>
+</div>
+</div>
+
+
+
+## chip colors
+
+### Semantic colors
+
+```html
+<span class="chip <<variant>>">Primary</span>
+```
+
+<section class="spans">
+    <table class="table">
+        <thead>
+            <tr>
+                <th rowspan="2"></th>
+                <th rowspan="2" style="border-right: 1px solid black;">variant</th>
+                <th colspan="4" style="border-bottom:1px solid black">state</th>
+            </tr>
+            <tr>
+                <th>Normal</th>
+                <th>Elevation 3</th>
+                <th>Disabled</th>
+                <th>Hover</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <th class="context" rowspan="4">theme</th>
+                <th>Primary</th>
+                <td><span title="chip primary" class="chip primary">Primary</span></td>
+                <td><span title="chip primary" class="chip primary elevation-3">Primary</span></td>
+                <td><span title="chip primary disabled" class="chip primary disabled">Primary</span></td>
+                <td><span title="chip primary hover" class="chip primary hover">Primary</span></td>
+            </tr>
+
+            <tr>
+                <th>Secondary</th>
+                <td><span title="chip secondary" class="chip secondary">Secondary</span></td>
+                <td><span title="chip secondary elevation-3" class="chip secondary elevation-3">Secondary</span></td>
+                <td><span title="chip secondary disabled" class="chip secondary disabled">Secondary</span></td>
+                <td><span title="chip secondary hover" class="chip secondary hover">Secondary</span></td>
+            </tr>
+            
+            <tr>
+                <th>Tertiary</th>
+                <td><span title="chip tertiary" class="chip tertiary">Tertiary</span></td>
+                <td><span title="chip tertiary elevation-3" class="chip tertiary elevation-3">Tertiary</span></td>
+                <td><span title="chip tertiary disabled" class="chip tertiary disabled">Tertiary</span></td>
+                <td><span title="chip tertiary hover" class="chip tertiary hover">Tertiary</span></td>
+            </tr>
+
+            <tr>
+                <th>Default</th>
+                <td><span title="chip chip" class="chip chip">Default</span></td>
+                <td><span title="chip chip elevation-3" class="chip chip elevation-3">Default</span></td>
+                <td><span title="chip chip disabled" class="chip chip disabled">Default</span></td>
+                <td><span title="chip chip hover" class="chip chip hover">Default</span></td>
+            </tr>
+
+            <tr>
+                <th class="context" rowspan="3">sentiment</th>
+                <th>Positive</th>
+                <td><span title="chip positive" class="chip positive">Positive</span></td>
+                <td><span title="chip positive elevation-3" class="chip positive elevation-3">Positive</span></td>
+                <td><span title="chip positive disabled" class="chip positive disabled">Positive</span></td>
+                <td><span title="chip positive hover" class="chip positive hover">Positive</span></td>
+            </tr>   
+
+            <tr>
+                <th>Neutral</th>
+                <td><span title="chip neutral" class="chip neutral">Neutral</span></td>
+                <td><span title="chip neutral elevation-3" class="chip neutral elevation-3">Neutral</span></td>
+                <td><span title="chip neutral disabled" class="chip neutral disabled">Neutral</span></td>
+                <td><span title="chip neutral hover" class="chip neutral hover">Neutral</span></td>
+            </tr>
+
+            <tr>
+                <th>Negative</th>
+                <td><span title="chip negative" class="chip negative">Negative</span></td>
+                <td><span title="chip negative elevation-3" class="chip negative elevation-3">Negative</span></td>
+                <td><span title="chip negative disabled" class="chip negative disabled">Negative</span></td>
+                <td><span title="chip negative hover" class="chip negative hover">Negative</span></td>
+            </tr>
+
+            <tr>
+                <th class="context" rowspan="4">semantic</th>
+                <th>Success</th>
+                <td><span title="chip success" class="chip success">Success</span></td>
+                <td><span title="chip success elevation-3" class="chip success elevation-3">Success</span></td>
+                <td><span title="chip success disabled" class="chip success disabled">Success</span></td>
+                <td><span title="chip success hover" class="chip success hover">Success</span></td>
+            </tr>
+
+            <tr>
+                <th>Danger</th>
+                <td><span title="chip danger" class="chip danger">Danger</span></td>
+                <td><span title="chip danger elevation-3" class="chip danger elevation-3">Danger</span></td>
+                <td><span title="chip danger disabled" class="chip danger disabled">Danger</span></td>
+                <td><span title="chip danger hover" class="chip danger hover">Danger</span></td>
+            </tr>
+
+            <tr>
+                <th>Warning</th>
+                <td><span title="chip warning" class="chip warning">Warning</span></td>
+                <td><span title="chip warning elevation-3" class="chip warning elevation-3">Warning</span></td>
+                <td><span title="chip warning disabled" class="chip warning disabled">Warning</span></td>
+                <td><span title="chip warning hover" class="chip warning hover">Warning</span></td>
+            </tr>
+
+            <tr>
+                <th>Info</th>
+                <td><span title="chip info" class="chip info">Info</span></td>
+                <td><span title="chip info elevation-3" class="chip info elevation-3">Info</span></td>
+                <td><span title="chip info disabled" class="chip info disabled">Info</span></td>
+                <td><span title="chip info hover" class="chip info hover">Info</span></td>
+            </tr>
+
+            <tr>
+                <th class="context" rowspan="5">functionality</th>
+                <th>Light?</th>
+                <td><span title="chip light" class="chip light">Light</span></td>
+                <td><span title="chip light elevation-3" class="chip light elevation-3">Light</span></td>
+                <td><span title="chip light disabled" class="chip light disabled">Light</span></td>
+                <td><span title="chip light hover" class="chip light hover">Light</span></td>
+            </tr>
+
+            <tr>
+                <th>Dark?</th>
+                <td><span title="chip dark" class="chip dark">Dark</span></td>
+                <td><span title="chip dark elevation-3" class="chip dark elevation-3">Dark</span></td>
+                <td><span title="chip dark disabled" class="chip dark disabled">Dark</span></td>
+                <td><span title="chip dark hover" class="chip dark hover">Dark</span></td>
+            </tr>
+
+            <tr>
+                <th>Menu</th>
+                <td><span title="chip menu" class="chip menu">Menu</span></td>
+                <td><span title="chip menu elevation-3" class="chip menu elevation-3">Menu</span></td>
+                <td><span title="chip menu disabled" class="chip menu disabled">Menu</span></td>
+                <td><span title="chip menu hover" class="chip menu hover">Menu</span></td>
+            </tr>
+
+            <tr>
+                <th>Ghost</th>
+                <td><span title="chip ghost" class="chip ghost">Ghost</span></td>
+                <td><span title="chip ghost elevation-3" class="chip ghost elevation-3">Ghost</span></td>
+                <td><span title="chip ghost disabled" class="chip ghost disabled">Ghost</span></td>
+                <td><span title="chip ghost hover" class="chip ghost hover">Ghost</span></td>
+            </tr>
+
+            <tr>
+                <th>Link</th>
+                <td><span title="chip link" class="chip link">Link</span></td>
+                <td><span title="chip link elevation-3" class="chip link elevation-3">Link</span></td>
+                <td><span title="chip link disabled" class="chip link disabled">Link</span></td>
+                <td><span title="chip link hover" class="chip link hover">Link</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+
+</section>
+
+
+
+### any color using css variables
+
+<div class="grid grid-2-auto grid-ycenter-cells grid-xstart gx4">
+
+```html
+<span class="chip"  style="--chip-bg: hotpink; --chip-fg: white;">hotpink</span>
+```
+<div>
+    <span class="chip"  style="--chip-bg: hotpink; --chip-fg: white;">hotpink</span>
+</div>
+</div>
+
+
+
+### data colors
+
+Data colors can be used by name for chips.
+
+```html
+<span class="chip crimson">crimson</span>
+```
+<div>
+    <span title="chip crimson" class="chip crimson">crimson</span>
+    <span title="chip blue" class="chip blue">blue</span>
+    <span title="chip brown" class="chip brown">brown</span>
+    <span title="chip cyan" class="chip cyan">cyan</span>
+    <span title="chip gold" class="chip gold">gold</span>
+    <span title="chip orange" class="chip orange">orange</span>
+    <span title="chip grass" class="chip grass">grass</span>
+    <span title="chip pink" class="chip pink">pink</span>
+    <span title="chip red" class="chip red">red</span>
+    <span title="chip ruby" class="chip ruby">ruby</span>
+    <span title="chip violet" class="chip violet">violet</span>
+    <span title="chip purple" class="chip purple">purple</span>
+    <span title="chip amber" class="chip amber">amber</span>
+</div>
+
+### pale colors
+
+Pale colors can be used for chips, by name.
+
+```html
+<span class="chip lightyellow">lightyellow</span>
+```
+
+<div>
+    <span title="chip lightyellow" class="chip lightyellow">lightyellow</span>
+    <span title="chip lightblue" class="chip lightblue">lightblue</span>
+    <span title="chip lightgreen" class="chip lightgreen">lightgreen</span>
+    <span title="chip lightcyan" class="chip lightcyan">lightcyan</span>
+    <span title="chip lightgoldenrodyellow" class="chip lightgoldenrodyellow">lightgoldenrodyellow</span>
+    <span title="chip lightpink" class="chip lightpink">lightpink</span>
+    <span title="chip lightsalmon" class="chip lightsalmon">lightsalmon</span>
+    <span title="chip lightskyblue" class="chip lightskyblue">lightskyblue</span>
+    <span title="chip lightsteelblue" class="chip lightsteelblue">lightsteelblue</span>
+    <span title="chip lightcoral" class="chip lightcoral">lightcoral</span>
+    <span title="chip lightseagreen" class="chip lightseagreen">lightseagreen</span>
+    <span title="chip palegoldenrod" class="chip palegoldenrod">palegoldenrod</span>
+    <span title="chip palegreen" class="chip palegreen">palegreen</span>
+    <span title="chip paleturquoise" class="chip paleturquoise">paleturquoise</span>
+    <span title="chip palevioletred" class="chip palevioletred">palevioletred</span>
+</div>
+
+
+## Split chips
+
+```html
+<span class="chip primary">
+    <span class="label">primary</span>
+    <span class="value">10</span>
+</span>
+```
+
+<div>
+    <span class="chip primary">
+        <span class="label">primary</span>
+        <span class="value">10</span>
+    </span>
+</div>
+
+
+
+## soft-style chips?
+
+
+## outline chips?
+
+```html
+<span class="chip primary outline">primary</span>
+```
+
+
+<div>
+    <span title="chip primary crimson" class="chip primary outline">primary</span>
+    <span title="chip crimson" class="chip crimson outline">crimson</span>
+    <span title="chip blue" class="chip blue outline">blue</span>
+    <span title="chip brown" class="chip brown outline">brown</span>
+    <span title="chip cyan" class="chip cyan outline">cyan</span>
+    <span title="chip gold" class="chip gold outline">gold</span>
+    <span title="chip orange" class="chip orange outline">orange</span>
+    <span title="chip grass" class="chip grass outline">grass</span>
+    <span title="chip pink" class="chip pink outline">pink</span>
+    <span title="chip red" class="chip red outline">red</span>
+    <span title="chip ruby" class="chip ruby outline">ruby</span>
+    <span title="chip violet" class="chip violet outline">violet</span>
+    <span title="chip purple" class="chip purple outline">purple</span>
+    <span title="chip amber" class="chip amber outline">amber</span>
+</div>
+
+## dash style chips?
+
+```html
+<span class="chip lg primary dashed">primary</span>
+```
+
+<div>
+    <span title="chip primary" class="chip lg primary dashed">primary</span>
+    <span title="chip crimson" class="chip lg crimson dashed">crimson</span>
+    <span title="chip blue" class="chip lg blue dashed">blue</span>
+    <span title="chip brown" class="chip lg brown dashed">brown</span>
+    <span title="chip cyan" class="chip lg cyan dashed">cyan</span>
+    <span title="chip gold" class="chip lg gold dashed">gold</span>
+    <span title="chip orange" class="chip lg orange dashed">orange</span>
+    <span title="chip grass" class="chip lg grass dashed">grass</span>
+    <span title="chip pink" class="chip lg pink dashed">pink</span>
+    <span title="chip red" class="chip lg red dashed">red</span>
+    <span title="chip ruby" class="chip lg ruby dashed">ruby</span>
+    <span title="chip violet" class="chip lg violet dashed">violet</span>
+    <span title="chip purple" class="chip lg purple dashed">purple</span>
+    <span title="chip amber" class="chip lg amber dashed">amber</span>
+</div>
+
+## chip ghost
+
+```html
+<span class="chip lg primary ghost">primary</span>
+```
+<span class="chip lg primary ghost">primary</span>
+<span class="chip lg crimson ghost">crimson</span>
+<span class="chip lg blue ghost">blue</span>
+<span class="chip lg brown ghost">brown</span>
+<span class="chip lg cyan ghost">cyan</span>
+<span class="chip lg gold ghost">gold</span>
+<span class="chip lg orange ghost">orange</span>
+<span class="chip lg grass ghost">grass</span>
+<span class="chip lg pink ghost">pink</span>
+<span class="chip lg red ghost">red</span>
+<span class="chip lg ruby ghost">ruby</span>
+<span class="chip lg violet ghost">violet</span>
+<span class="chip lg purple ghost">purple</span>
+<span class="chip lg amber ghost">amber</span>
+
+
+## empty chips
+
+```html
+<span class="chip primary">&nbsp;</span>
+```
+
+<span class="chip primary">&nbsp;</span>
+
+
+
+## chip with icon
+
+<span class="chip primary">
+    <i class="icon fa-light fa-envelope"></i>mail
+</span>
+
+<span class="chip primary">
+    mail <i class="icon-after fa-light fa-envelope"></i>
+</span>
+
+## chip in text
+
+## chip in button
+
+## chip pills
+
+```html
+<span class="chip pill rounded">rounded</span>
+```
+<span class="chip pill rounded">rounded</span>
+
+
+
+## icon only chips
+
+## chips
+(dismissible chips)
+
+
+
+## Button Sizes <small>(hover to see classes)</small>
+
+
+
+
+
+
+<div class="spacer-12"></div>
+
+<script>
+    import Note from '$lib/Note.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+    import StackedIcon from '$lib/icons/StackedIcon.svelte'
+</script>
+
+
+<style lang="scss">
+    .spans {
+        margin-block: var(--m4);
+
+        .chip {
+            margin: var(--m2);
+        }
+    }
+
+    .context {
+        // text direction 90 degrees
+        transform: rotate(-90deg);
+        width: 1rem;
+    }
+
+    tr, th {
+        text-align: center;
+    }
+
+    tbody th {
+        border-right: 1px solid black;
+    }
+</style>

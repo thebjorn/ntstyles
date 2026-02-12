@@ -1,0 +1,139 @@
+@use "sass:map";
+@use "sass:color";
+@use "sass:math";
+@use "make-theme" as *;
+@use "../../../scss/atoms/fonts" as *;
+
+
+// specify colors for light version of theme
+$blue-theme: (
+    "colors": (
+        "theme-color": "blue",
+        "neutral-color": "slate",
+
+        "primary-color": "blue",
+        "secondary-color": "grass",
+        "tertiary-color": "crimson",
+
+        "semantic-colors": (
+            "success": "green",
+            "warning": "orange",
+            "danger": "red",
+            "info": "blue",
+            "neutral": "gray",
+            "negative": "plum",
+            "positive": "mint",
+            "default": "gray",
+        ),
+
+        "backgrounds": (
+            "background": (
+                "background": var(--blue-3),
+            ),
+
+            // XXX: widgets..?
+            "panel": (
+                "background": var(--blue-5),
+                "color": var(--on-blue-1),
+                "padding": var(--theme-space-md),
+                "margin": var(--theme-space-md),
+                "hover": var(--accent-a6),
+                "active": var(--accent-a7),
+                "link-color": var(--on-blue-1),
+            ),
+        ),
+
+        "context-colors": (
+            "active": "indigo",
+            "selected": "sky",
+            "hover": "blue",
+        ),
+
+        // "selected-color": "blue",
+        // "selected-color-text": "on-tertiary",
+        // "selected-background": "tertiary",
+        // "selected-border": "green-9",
+        // "selected-accent": "cyan-6",
+        // "selected-text": "text-color",
+
+        // color for checkboxes, radio buttons, etc.
+        "accent": "indigo",
+                
+        // "background": "slate-2",
+        // "text": "gray-12",
+        "text": "gray-12",
+        "heading": "blue-11",
+        "flash": "blue-11",
+        "text-shy": "gray-10",
+        "text-inverse": "gray-1",
+        // "hover": "blue-1",
+        // "border": "blue-9",
+
+    ),
+    "fonts": (
+        "text": (
+            "name": "sans",
+            "base": $font-base-size,
+            "scale": $typographic-scale-minor-third,
+        ),
+        "headings": (
+            "name": "titillium",
+            "base": $font-base-size,
+            "scale": $typographic-scale-major-third,
+        ),
+    ),
+    "border": (
+        "color": "blue-7",
+        "width": 1px,
+        "radius": var(--radius-3),
+    ),
+
+    "layout": (
+        "space": (
+            "xs": var(--p1),        // --theme-space-xs  4px
+            "sm": var(--p2),        // --theme-space-sm  8px
+            "md": var(--p3),        // --theme-space-md  16px
+            "lg": var(--p4),        // --theme-space-lg  24px
+        ),
+        "button": (
+            "border": (
+                "radius": "var(--radius-4)",
+            ),
+            // "padding": (
+            //     "xs": [2em, 0.25em],
+            //     "sm": [3em, 0.375em],
+            //     "md": [1em, 0.5em],
+            //     "lg": [1.25em, 0.75em],
+            //     "xl": [1em, 1em],
+            // ),
+        ),
+    ),
+    
+    // "spacing": (
+    //     "base": 1rem,
+    //     "scale": 1.5,
+    //     "padding": (
+    //         "sm": map.get($padding, 2),
+    //     )
+    // ),
+);
+
+
+[data-theme="blue"] {
+    
+    @include make-theme($blue-theme);
+
+
+    --shadow-color: yellow;
+    --shadow-strength: .1;
+
+    --theme-space-md: 1rem;
+    --theme-space-sm: 0.5rem;
+
+    --text-color: var(--gray-12);
+
+    // --theme-btn-border-radius: var(--border-radius);
+    // --theme-btn-padding-x: 1em;
+    // --theme-btn-padding-y: .5em;
+
+}

@@ -1,0 +1,57 @@
+:root {
+  --black-a1: rgba(0, 0, 0, 0.05);
+  --on-black-a1: white;
+  --black-a2: rgba(0, 0, 0, 0.1);
+  --on-black-a2: white;
+  --black-a3: rgba(0, 0, 0, 0.15);
+  --on-black-a3: white;
+  --black-a4: rgba(0, 0, 0, 0.2);
+  --on-black-a4: white;
+  --black-a5: rgba(0, 0, 0, 0.3);
+  --on-black-a5: white;
+  --black-a6: rgba(0, 0, 0, 0.4);
+  --on-black-a6: white;
+  --black-a7: rgba(0, 0, 0, 0.5);
+  --on-black-a7: white;
+  --black-a8: rgba(0, 0, 0, 0.6);
+  --on-black-a8: white;
+  --black-a9: rgba(0, 0, 0, 0.7);
+  --on-black-a9: white;
+  --black-a10: rgba(0, 0, 0, 0.8);
+  --on-black-a10: white;
+  --black-a11: rgba(0, 0, 0, 0.9);
+  --on-black-a11: white;
+  --black-a12: rgba(0, 0, 0, 0.95);
+  --on-black-a12: white;
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    :root {
+      --black-a1: color(display-p3 0 0 0 / 0.05);
+      --on-black-a1: white;
+      --black-a2: color(display-p3 0 0 0 / 0.1);
+      --on-black-a2: white;
+      --black-a3: color(display-p3 0 0 0 / 0.15);
+      --on-black-a3: white;
+      --black-a4: color(display-p3 0 0 0 / 0.2);
+      --on-black-a4: white;
+      --black-a5: color(display-p3 0 0 0 / 0.3);
+      --on-black-a5: white;
+      --black-a6: color(display-p3 0 0 0 / 0.4);
+      --on-black-a6: white;
+      --black-a7: color(display-p3 0 0 0 / 0.5);
+      --on-black-a7: white;
+      --black-a8: color(display-p3 0 0 0 / 0.6);
+      --on-black-a8: white;
+      --black-a9: color(display-p3 0 0 0 / 0.7);
+      --on-black-a9: white;
+      --black-a10: color(display-p3 0 0 0 / 0.8);
+      --on-black-a10: white;
+      --black-a11: color(display-p3 0 0 0 / 0.9);
+      --on-black-a11: white;
+      --black-a12: color(display-p3 0 0 0 / 0.95);
+      --on-black-a12: white;
+    }
+  }
+}

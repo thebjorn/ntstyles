@@ -1,0 +1,276 @@
+---
+title: "Layout comparison"
+icon: "icons8:form"
+done: 33
+loc: 05a/forms/27-layout-cmp
+published: false
+date: 2025-03-08
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+## Two text fields
+
+<div class="sample-grid">
+<div id="stacked-layout" class="example">
+
+### stacked
+
+    <form data-layout="stacked" class="w-md bordered p4">
+        <div class="form-field">
+            <label for="email-theme">Email</label>
+            <input type="email" id="email-theme">
+            <span>work email</span>
+        </div>
+
+        <div class="form-field">
+            <label for="password-theme">Password</label>
+            <input type="password" id="password-theme">
+            <span>At least 12 characters</span>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+
+
+</div>
+<div id="inline-layout" class="example">
+
+### inline
+
+<div class="flex flex-y g2">
+
+    <form data-layout="inline" class="w-xxl bordered p3">
+        <div class="form-field">
+            <label for="email-theme1">&nbsp;</label>
+            <input type="email" id="email-theme1" placeholder="Email">
+            <span>work email</span>
+        </div>
+
+        <div class="form-field">
+            <label for="password-theme1">&nbsp;</label>
+            <input type="password" id="password-theme1" placeholder="Password">
+            <span>At least 12 characters</span>
+        </div>
+
+        <div class="form-field">
+            <label for="submit-theme1">&nbsp;</label>
+            <button type="submit" id="submit-theme1" class="inline">Submit</button>
+            <span>&nbsp;</span>
+        </div>
+    </form>
+
+    <form data-layout="inline" class="w-xxl bordered p3">
+        <div class="form-field">
+            <label for="email-theme2">Email</label>
+            <input type="email" id="email-theme2" placeholder="Email">
+            <span>work email</span>
+        </div>
+
+        <div class="form-field">
+            <label for="password-theme2">&nbsp;</label>
+            <input type="password" id="password-theme2" placeholder="Password">
+            <span>&nbsp;</span>
+        </div>
+
+        <div class="form-field">
+            <label for="submit-theme2">&nbsp;</label>
+            <button type="submit" id="submit-theme2" class="inline">Submit</button>
+            <span>&nbsp;</span>
+        </div>
+    </form>
+
+    <form data-layout="inline" class="w-xxl bordered p3">
+        <div class="form-field">
+            <label for="email-theme3">Email</label>
+            <input type="email" id="email-theme3" placeholder="Email">
+            <span>&nbsp;</span>
+        </div>
+
+        <div class="form-field">
+            <label for="password-theme3">&nbsp;</label>
+            <input type="password" id="password-theme3" placeholder="Password">
+            <span>At least 12 characters</span>
+        </div>
+
+        <div class="form-field">
+            <label for="submit-theme3">&nbsp;</label>
+            <button type="submit" id="submit-theme3" class="inline">Submit</button>
+            <span>&nbsp;</span>
+        </div>
+    </form>
+</div>
+
+</div>
+<div id="rows-layout" class="example">
+
+### rows
+
+    <form data-layout="rows" class="w-xxl bordered p3 mb3">
+        <div class="form-row">
+            <div class="form-field">
+                <label for="email-theme4">Email</label>
+                <input type="email" id="email-theme4">
+                <span>work email</span>
+            </div>
+
+            <div class="form-field">
+                <label for="password-theme4">Password</label>
+                <input type="password" id="password-theme4">
+                <span>At least 12 characters</span>
+            </div>  
+        </div>
+
+        <div class="form-row">
+            <div class="form-field">
+                <label for="address-theme4">Address</label>
+                <input type="text" id="address-theme4">
+                <span>Street address</span>
+            </div>
+        </div>
+
+        <div class="form-field">
+            <button type="submit">Submit</button>
+        </div>
+    </form>
+
+</div>
+<div id="grid-layout" class="example">
+
+### grid
+
+    <form data-layout="grid" class="w-xxl bordered p3 mb3">
+
+        <div class="form-field">
+            <label for="email-theme5">Email</label>
+            <input type="email" id="email-theme5">
+            <span>work email</span>
+        </div>
+
+        <div class="form-field">
+            <label for="password-theme5">Password</label>
+            <input type="password" id="password-theme5">
+            <span>At least 12 characters</span>
+        </div>  
+
+        <div class="form-field">
+            <label for="address-theme">Address</label>
+            <input type="text" id="address-theme">
+            <span>Street address</span>
+        </div>
+
+        <div class="form-field">
+            <button type="submit">Submit</button>
+        </div>
+    </form>
+
+
+
+</div>
+</div>
+
+---
+
+
+<div class="sample-grid">
+<div id="stacked-layout" class="example">
+
+### stacked
+
+</div>
+<div id="inline-layout" class="example">
+
+### inline
+
+</div>
+<div id="rows-layout" class="example">
+
+### rows
+
+
+</div>
+<div id="grid-layout" class="example">
+
+### grid
+
+</div>
+</div>
+
+---
+
+<div class="sample-grid">
+<div id="stacked-layout" class="example">
+
+### stacked
+
+</div>
+<div id="inline-layout" class="example">
+
+### inline
+
+</div>
+<div id="rows-layout" class="example">
+
+### rows
+
+
+</div>
+<div id="grid-layout" class="example">
+
+### grid
+
+</div>
+</div>
+
+---
+
+<div class="sample-grid">
+<div id="stacked-layout" class="example">
+
+### stacked
+
+</div>
+<div id="inline-layout" class="example">
+
+### inline
+
+</div>
+<div id="rows-layout" class="example">
+
+### rows
+
+
+</div>
+<div id="grid-layout" class="example">
+
+### grid
+
+</div>
+</div>
+
+
+<style lang="scss">
+
+//    .form-field {
+//        outline: 1px solid red;
+//    }
+
+    .sample-grid {
+        width: 100%;
+        min-width: 1600px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--g4);
+    }
+
+    :global(.content-inner:has( .sample-grid)) {
+        min-width: 97%;
+        width: 1100px;
+    }
+</style>
+
+<script>
+    import DocIcon from '$lib/DocIcon.svelte'
+    import Note from '$lib/Note.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+</script>

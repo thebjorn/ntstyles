@@ -1,0 +1,57 @@
+.dark, .dark-theme {
+  --amber-1: #16120c;
+  --on-amber-1: white;
+  --amber-2: #1d180f;
+  --on-amber-2: white;
+  --amber-3: #302008;
+  --on-amber-3: white;
+  --amber-4: #3f2700;
+  --on-amber-4: white;
+  --amber-5: #4d3000;
+  --on-amber-5: white;
+  --amber-6: #5c3d05;
+  --on-amber-6: white;
+  --amber-7: #714f19;
+  --on-amber-7: white;
+  --amber-8: #8f6424;
+  --on-amber-8: white;
+  --amber-9: #ffc53d;
+  --on-amber-9: black;
+  --amber-10: #ffd60a;
+  --on-amber-10: black;
+  --amber-11: #ffca16;
+  --on-amber-11: black;
+  --amber-12: #ffe7b3;
+  --on-amber-12: black;
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    .dark, .dark-theme {
+      --amber-1: color(display-p3 0.082 0.07 0.05);
+      --on-amber-1: white;
+      --amber-2: color(display-p3 0.111 0.094 0.064);
+      --on-amber-2: white;
+      --amber-3: color(display-p3 0.178 0.128 0.049);
+      --on-amber-3: white;
+      --amber-4: color(display-p3 0.239 0.156 0);
+      --on-amber-4: white;
+      --amber-5: color(display-p3 0.29 0.193 0);
+      --on-amber-5: white;
+      --amber-6: color(display-p3 0.344 0.245 0.076);
+      --on-amber-6: white;
+      --amber-7: color(display-p3 0.422 0.314 0.141);
+      --on-amber-7: white;
+      --amber-8: color(display-p3 0.535 0.399 0.189);
+      --on-amber-8: white;
+      --amber-9: color(display-p3 1 0.77 0.26);
+      --on-amber-9: black;
+      --amber-10: color(display-p3 1 0.87 0.15);
+      --on-amber-10: black;
+      --amber-11: color(display-p3 1 0.8 0.29);
+      --on-amber-11: black;
+      --amber-12: color(display-p3 0.984 0.909 0.726);
+      --on-amber-12: black;
+    }
+  }
+}

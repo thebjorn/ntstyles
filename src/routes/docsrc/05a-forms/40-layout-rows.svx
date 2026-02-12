@@ -1,0 +1,137 @@
+---
+title: "layout=rows"
+icon: docikn:Rows
+done: 25
+loc: 05a/forms/40-layout-rows
+published: false
+date: 2025-03-08
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+## Layout
+Different layouts can be achieved by setting the `data-layout` property of the form.
+
+
+
+### layout=rows
+
+<CodeExample code={dedent`
+    <form data-layout="rows">
+        <div class="form-row">
+            <div class="form-field w-18">
+                <label for="title-theme">Titular</label>
+                <input type="text" id="title-theme">
+                <span>Mr/Mrs/..</span>
+            </div>
+
+            <div class="form-field">
+                <label for="first-name-theme">First Name</label>
+                <input type="text" id="first-name-theme">
+                <span>First Name</span>
+            </div>
+
+            <div class="form-field">
+                <label for="last-name-theme">Last Name</label>
+                <input type="text" id="last-name-theme">
+                <span>Last Name</span>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-field" style="width: 60%;">
+                <label for="street-theme">Street</label>
+                <input type="text" id="street-theme">
+                <span>Street address</span>
+            </div>
+
+            <div class="form-field" style="width: 15%;">
+                <label for="appt-theme">Appt</label>
+                <input type="text" id="appt-theme">
+                <span>Appt</span>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-field" style="flex: 1;">
+                <label for="city-theme">City</label>
+                <input type="text" id="city-theme">
+                <span>City</span>
+            </div>
+            <div class="form-field" style="width: 30%;">
+                <label for="zip-theme">Zip</label>
+                <input type="text" id="zip-theme">
+                <span>Zip code</span>
+            </div>
+        </div>
+
+        <div class="form-field">
+            <button type="submit">Submit</button>
+        </div>
+    </form>
+`}>
+
+    <form data-layout="rows">
+        <div class="form-row">
+            <div class="form-field w-18">
+                <label for="title-theme">Titular</label>
+                <input type="text" id="title-theme">
+                <span>Mr/Mrs/..</span>
+            </div>
+
+            <div class="form-field">
+                <label for="first-name-theme">First Name</label>
+                <input type="text" id="first-name-theme">
+                <span>First Name</span>
+            </div>
+
+            <div class="form-field">
+                <label for="last-name-theme">Last Name</label>
+                <input type="text" id="last-name-theme">
+                <span>Last Name</span>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-field" style="width: 60%;">
+                <label for="street-theme">Street</label>
+                <input type="text" id="street-theme">
+                <span>Street address</span>
+            </div>
+
+            <div class="form-field" style="width: 15%;">
+                <label for="appt-theme">Appt</label>
+                <input type="text" id="appt-theme">
+                <span>Appt</span>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-field" style="flex: 1;">
+                <label for="city-theme">City</label>
+                <input type="text" id="city-theme">
+                <span>City</span>
+            </div>
+            <div class="form-field" style="width: 30%;">
+                <label for="zip-theme">Zip</label>
+                <input type="text" id="zip-theme">
+                <span>Zip code</span>
+            </div>
+        </div>
+
+        <div class="form-field">
+            <button type="submit">Submit</button>
+        </div>
+    </form>
+
+
+</CodeExample>
+
+
+<script>
+    import DocIcon from '$lib/DocIcon.svelte'
+    import Note from '$lib/Note.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+    import CodeExample from '$lib/CodeExample.svelte'
+    import {dedent} from '$lib/dedent.js'
+</script>

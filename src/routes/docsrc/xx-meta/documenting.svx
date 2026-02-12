@@ -1,0 +1,32 @@
+---
+title: Documenting
+icon: fa-book
+done: 0
+loc: xx/documenting
+published: true
+date: '2024-10-29'
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+
+## Documenting styles
+
+
+- `routes/docsrc/` contains the source code for the documentation pages.
+- `routes/server-utils.ts` contains utility functions for loading the documentation pages.
+- `routes/+layout.svelte` contains the layout for the documentation pages.
+
+
+
+
+
+
+
+
+
+
+
+<script>
+    import DocsHeader from '$lib/DocsHeader.svelte';
+</script>

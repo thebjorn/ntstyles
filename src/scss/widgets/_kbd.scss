@@ -1,0 +1,14 @@
+kbd {
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    padding: 0 .5ex;
+    // box-shadow: var(--shadow-2);
+    font-family: var(--font-mono);
+    letter-spacing: -0.00625em;
+    // small caps
+    font-variant: small-caps;
+    word-spacing: -0.25em;
+    white-space: nowrap;
+    white-space-collapse: collapse;
+    user-select: none;
+}

@@ -1,0 +1,81 @@
+:root, .light, .light-theme {
+    --finaut-purple-warm-1: #fdfcfe;
+    --on-finaut-purple-warm: #231f20;
+    --finaut-purple-warm-2: #faf9fd;
+    --on-finaut-purple-warm-2: #231f20;
+    --finaut-purple-warm-3: #f3f0f8;
+    --on-finaut-purple-warm-3: #231f20;
+    --finaut-purple-warm-4: #ebe6f4;
+    --on-finaut-purple-warm-4: #231f20;
+    --finaut-purple-warm-5: #e4dcf1;
+    --on-finaut-purple-warm-5: #231f20;
+    --finaut-purple-warm-6: #dbd1eb;
+    --on-finaut-purple-warm-6: #231f20;
+    --finaut-purple-warm-7: #cec2e1;
+    --on-finaut-purple-warm-7: #231f20;
+    --finaut-purple-warm-8: #baaad3;
+    --on-finaut-purple-warm-8: #231f20;
+    --finaut-purple-warm-9: #7f699f;
+    --on-finaut-purple-warm-9: #fff;
+    --finaut-purple-warm-10: #715e8d;
+    --on-finaut-purple-warm-10: #fff;
+    --finaut-purple-warm-11: #6d5a89;
+    --on-finaut-purple-warm-11: #fff;
+    --finaut-purple-warm-12: #2c213b;
+    --on-finaut-purple-warm-12: #fff;
+  
+    --finaut-purple-warm-a1: #5500aa03;
+    --finaut-purple-warm-a2: #2b00aa06;
+    --finaut-purple-warm-a3: #3300880f;
+    --finaut-purple-warm-a4: #33008f19;
+    --finaut-purple-warm-a5: #3b009923;
+    --finaut-purple-warm-a6: #3800912e;
+    --finaut-purple-warm-a7: #3300823d;
+    --finaut-purple-warm-a8: #30007b55;
+    --finaut-purple-warm-a9: #26005c96;
+    --finaut-purple-warm-a10: #1e004ba1;
+    --finaut-purple-warm-a11: #1e0049a5;
+    --finaut-purple-warm-a12: #0d001ede;
+  
+    --finaut-purple-warm-contrast: #fff;
+    --finaut-purple-warm-surface: #f9f8fdcc;
+    --finaut-purple-warm-indicator: #7f699f;
+    --finaut-purple-warm-track: #7f699f;
+  }
+  
+  @supports (color: color(display-p3 1 1 1)) {
+    @media (color-gamut: p3) {
+      :root, .light, .light-theme {
+        --finaut-purple-warm-1: oklch(99.2% 0.0021 302.5);
+        --finaut-purple-warm-2: oklch(98.3% 0.0054 302.5);
+        --finaut-purple-warm-3: oklch(95.9% 0.0109 302.5);
+        --finaut-purple-warm-4: oklch(93.3% 0.0202 302.5);
+        --finaut-purple-warm-5: oklch(90.7% 0.0287 302.5);
+        --finaut-purple-warm-6: oklch(87.7% 0.0359 302.5);
+        --finaut-purple-warm-7: oklch(83.4% 0.0447 302.5);
+        --finaut-purple-warm-8: oklch(76.6% 0.0595 302.5);
+        --finaut-purple-warm-9: oklch(56.3% 0.0851 302.5);
+        --finaut-purple-warm-10: oklch(51.8% 0.0756 302.5);
+        --finaut-purple-warm-11: oklch(50.5% 0.0756 302.5);
+        --finaut-purple-warm-12: oklch(27.3% 0.0481 302.5);
+  
+        --finaut-purple-warm-a1: color(display-p3 0.349 0.0235 0.6745 / 0.012);
+        --finaut-purple-warm-a2: color(display-p3 0.1843 0.0235 0.6745 / 0.024);
+        --finaut-purple-warm-a3: color(display-p3 0.1373 0.0039 0.4706 / 0.059);
+        --finaut-purple-warm-a4: color(display-p3 0.1686 0.0118 0.5255 / 0.099);
+        --finaut-purple-warm-a5: color(display-p3 0.2078 0.0078 0.549 / 0.138);
+        --finaut-purple-warm-a6: color(display-p3 0.1804 0.0039 0.5255 / 0.181);
+        --finaut-purple-warm-a7: color(display-p3 0.1686 0.0039 0.4784 / 0.24);
+        --finaut-purple-warm-a8: color(display-p3 0.1451 0.0039 0.4431 / 0.33);
+        --finaut-purple-warm-a9: color(display-p3 0.1137 0 0.3294 / 0.585);
+        --finaut-purple-warm-a10: color(display-p3 0.0941 0 0.2706 / 0.628);
+        --finaut-purple-warm-a11: color(display-p3 0.0941 0 0.2627 / 0.644);
+        --finaut-purple-warm-a12: color(display-p3 0.0392 0 0.1098 / 0.871);
+  
+        --finaut-purple-warm-contrast: #fff;
+        --finaut-purple-warm-surface: color(display-p3 0.9765 0.9725 0.9843 / 0.8);
+        --finaut-purple-warm-indicator: oklch(56.3% 0.0851 302.5);
+        --finaut-purple-warm-track: oklch(56.3% 0.0851 302.5);
+      }
+    }
+  }

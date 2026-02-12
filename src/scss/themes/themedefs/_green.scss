@@ -1,0 +1,150 @@
+@use "sass:map";
+@use "sass:color";
+@use "sass:math";
+@use "../../../scss/atoms/fonts" as *;
+@use "make-theme" as *;
+
+
+// specify colors for light version of theme
+$green-theme: (
+    "colors": (
+        "theme-color": "grass",
+        "neutral-color": "olive",
+
+        "primary-color": "jade",
+        "secondary-color": "sky",
+        "tertiary-color": "orange",
+
+        "semantic-colors": (
+            "success": "green",
+            "warning": "amber",
+            "danger": "red",
+            "info": "sky",
+
+            "neutral": "gray",
+            "negative": "plum",
+            "positive": "mint",
+            "default": "gray",
+        ),
+
+        "context-colors": (
+            "active": "jade",
+            "selected": "cyan",
+        ),
+
+        // color for checkboxes, radio buttons, etc.
+        "accent": "jade-9",
+        "selected-color": "cyan",
+    
+        "background": "green-6",
+        "text": "gray-11",
+        "text-shy": "gray-10",
+        "text-inverse": "gray-1",
+        "heading": "jade-11",
+        "hover": "jade-1",
+        "border": "jade-9",
+        "selected-color-text": "on-tertiary",
+        "selected-background": "tertiary",
+        "selected-border": "green-9",
+        "selected-accent": "cyan-6",
+        "selected-text": "text-color",        
+    
+    ),
+
+    "layout": (
+        "space": (
+            "xs": var(--p1),
+            "sm": var(--p2),
+            "md": var(--p3),
+            "lg": var(--p4),
+        ),
+    ),
+
+    "fonts": (
+        "text": (
+            "name": "georgia",
+            "base": $font-base-size,
+            "scale": $typographic-scale-minor-third,
+        ),
+        "headings": (
+            "name": "kalnia-glaze",
+            "base": $font-base-size,
+            "scale": $typographic-scale-minor-third,
+        ),
+    ),
+
+    "border": (
+        "color": "green-7",
+        "width": 1px,
+        "radius": 4px,
+    ),
+);
+
+
+[data-theme="green"] {
+
+    @include make-theme($green-theme);
+
+    // $primary-color: map.get($green-theme, "primary-color");
+    // $secondary-color: map.get($green-theme, "secondary-color");
+    // $tertiary-color: map.get($green-theme, "tertiary-color");
+
+    // @include defcolor-range("primary", y-color-minus($primary-color, 4), 5);
+    // @include defcolor-range("secondary", y-color-minus($secondary-color, 4), 5);
+    // @include defcolor-range("tertiary", y-color-minus($tertiary-color, 4), 5);
+
+    // @include defcolor-range("surface", y-color("gray", 4), 6);
+
+    // @include defcontainers($green-theme);
+
+    // --background-color: var(--surface-1);
+    // --text-color: var(--on-surface-1);
+    // --text-color-shy: var(--gray-10);
+    // --text-color-shy2: var(--gray-12);
+    // --text-color-inverse: var(--gray-12);
+    // --heading-color: var(--yellow-11);
+
+    // --hover-color: var(--blue-a1);
+    // --on-hover-color: var(--on-blue-a1);
+
+    // --stripe-color: var(--blue-3);
+    // --on-stripe-color: var(--on-blue-3);
+
+    // --border-color: var(--gray-8);
+    // --divider-color: var(--gray-3);
+    // --border-width: 1px;
+    // --border-radius: 6px;
+
+    // --accent-color: var(--indigo-5);
+    // --accent-color-hover: var(--indigo-5);
+
+    // --selected-color-text: var(--gray-10);
+    // --selected-background-color: var(--cyan-1);
+
+    // --selected-border-color: var(--green-9);
+    // --selected-accent-color: var(--cyan-6);
+    // --selected-text-color: var(--text-color);
+
+    // --outline-xcolor: var(--gray-5);
+
+    // // ---- setting actual values for the theme ----
+
+    // background-color: var(--background-color);
+    // color: var(--text-color);
+    // accent-color: var(--accent-color);
+
+
+    // h1, h2, h3, h4, h5, h6 {
+    //     color: var(--heading-color);
+    // }
+
+    // mark {
+    //     background-color: var(--selected-background-color);
+    //     color: var(--selected-color-text)
+    // }
+
+    // ::placeholder {
+    //     color: var(--gray-8);
+    // }
+
+}

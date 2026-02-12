@@ -1,0 +1,95 @@
+@use "sass:map";
+@use "sass:math";
+
+// Typographic scale
+// https://www.modularscale.com/
+// https://type-scale.com/
+// https://designcode.io/typographic-scales
+// https://spencermortensen.com/articles/typographic-scale/
+$typographic-scale-base: 1;
+$typographic-scale-minor-second: 1.067;
+$typographic-scale-major-second: 1.125;
+$typographic-scale-minor-third: 1.2;
+$typographic-scale-major-third: 1.25;
+$typographic-scale-perfect-fourth: 1.333;
+$typographic-scale-augmented-fourth: 1.414;
+$typographic-scale-perfect-fifth: 1.5;
+$typographic-scale-minor-sixth: 1.6;
+$typographic-scale-golden-section: 1.618;
+$typographic-scale-major-sixth: 1.667;
+
+$font-base-size: 16px;
+$font-scale-factor: $typographic-scale-minor-third;
+
+// from https://codepen.io/jen4web/pen/KKGpKBM
+
+$font-size-10px: 10px;
+$font-size-11px: 11px;
+
+$font-size-0: math.div($font-base-size, $font-scale-factor);    // 12.8px
+$font-size-1: $font-base-size;                                  // 16px
+$font-size-2: $font-base-size * $font-scale-factor;             // 20px
+$font-size-3: $font-size-2 * $font-scale-factor;                // 25px
+$font-size-4: $font-size-3 * $font-scale-factor;                // 32px
+$font-size-5: $font-size-4 * $font-scale-factor;                // 40px
+$font-size-6: $font-size-5 * $font-scale-factor;                // 49px
+$font-size-7: $font-size-6 * $font-scale-factor;                // 61px
+$font-size-8: $font-size-7 * $font-scale-factor;                // 76px
+$font-size-9: $font-size-8 * $font-scale-factor;                // 95px
+$font-size-10: $font-size-9 * $font-scale-factor;               // 120px
+
+$font-size-h1: $font-size-6;
+$font-size-h2: $font-size-5;
+$font-size-h3: $font-size-4;
+$font-size-h4: $font-size-3;
+$font-size-h5: $font-size-2;
+$font-size-h6: $font-size-1;
+
+$header-levels: (1, 2, 3, 4, 5, 6);
+$headers: (h1, h2, h3, h4, h5, h6);
+
+$font-weight: (
+    "thin": 100,
+    "light": 200,
+    "book": 300,
+    "regular": 400,
+    "medium": 500,
+    "semibold": 600,
+    "bold": 700,
+    "extrabold": 800,
+    "black": 900,
+    "heavy": 950,
+);
+
+$font-sans: "system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif";  
+$font-serif: "ui-serif, serif";
+$font-mono: "Dank Mono, Operator Mono, Inconsolata, Fira Mono, ui-monospace, SF Mono, Monaco, Droid Sans Mono, Source Code Pro, monospace";
+$font-ubuntu: "cursive";
+$font-georgia: "Georgia, 'Times New Roman', Times, serif";
+$font-kalnia-glaze: "Kalnia Glaze, serif";
+$font-axiforma: "Axiforma";
+$font-titillium-web: "Titillium Web, sans-serif";
+$font-lexend: "Lexend, sans-serif";
+
+
+$kalnia-def: (
+    "name": $font-kalnia-glaze,
+    "font-optical-sizing": auto,
+    "font-weight": 500,
+    "font-style": normal,
+    "font-variation-settings": "wdth 100",
+);
+
+$font-families: (
+    "sans": $font-sans,
+    "serif": $font-serif,
+    "mono": $font-mono,
+    "axiforma": $font-axiforma,
+    "ubuntu": $font-ubuntu,
+    "georgia": $font-georgia,
+    "kalnia-glaze": $font-kalnia-glaze,
+    "titillium-web": $font-titillium-web,
+    "lexend": $font-lexend,
+);
+
+

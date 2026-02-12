@@ -1,0 +1,95 @@
+// warning: #e76500
+
+:root, .light, .light-theme {
+    --korange-1: #fefcfb;
+    --on-korange-1: black;
+    --korange-2: #fff5f0;
+    --on-korange-2: black;
+    --korange-3: #ffebde;
+    --on-korange-3: black;
+    --korange-4: #ffd7be;
+    --on-korange-4: black;
+    --korange-5: #ffcaaa;
+    --on-korange-5: black;
+    --korange-6: #ffbb96;
+    --on-korange-6: black;
+    --korange-7: #f8aa84;
+    --on-korange-7: black;
+    --korange-8: #ec9366;
+    --on-korange-8: black;
+    --korange-9: #e76500;
+    --on-korange-9: white;
+    --korange-10: #d65b00;
+    --on-korange-10: white;
+    --korange-11: #cd5300;
+    --on-korange-11: white;
+    --korange-12: #562f1b;
+    --on-korange-12: white;
+  
+    --korange-a1: #c0400004;
+    --on-korange-a1: black;
+    --korange-a2: #ff55000f;
+    --on-korange-a2: black;
+    --korange-a3: #ff650021;
+    --on-korange-a3: black;
+    --korange-a4: #ff630041;
+    --on-korange-a4: black;
+    --korange-a5: #ff600055;
+    --on-korange-a5: black;
+    --korange-a6: #ff5a0069;
+    --on-korange-a6: black;
+    --korange-a7: #f14f017b;
+    --on-korange-a7: black;
+    --korange-a8: #e04b0099;
+    --on-korange-a8: black;
+    --korange-a9: #e76500;
+    --on-korange-a9: black;
+    --korange-a10: #d65b00;
+    --on-korange-a10: white;
+    --korange-a11: #cd5300;
+    --on-korange-a11: white;
+    --korange-a12: #421600e4;
+    --on-korange-a12: white;
+
+    --korange-contrast: #fff;
+    --korange-surface: #fff3eccc;
+    --korange-indicator: #e76500;
+    --korange-track: #e76500;
+  }
+  
+  @supports (color: color(display-p3 1 1 1)) {
+    @media (color-gamut: p3) {
+      :root, .light, .light-theme {
+        --korange-1: oklch(99.2% 0.0025 46.9);
+        --korange-2: oklch(97.9% 0.0144 46.9);
+        --korange-3: oklch(95.8% 0.0345 46.9);
+        --korange-4: oklch(92% 0.076 46.9);
+        --korange-5: oklch(89% 0.0999 46.9);
+        --korange-6: oklch(85.7% 0.1031 46.9);
+        --korange-7: oklch(80.5% 0.1056 46.9);
+        --korange-8: oklch(74.5% 0.1239 46.9);
+        --korange-9: oklch(65.8% 0.1824 46.9);
+        --korange-10: oklch(61.9% 0.1745 46.9);
+        --korange-11: oklch(59.2% 0.1745 46.9);
+        --korange-12: oklch(35% 0.0644 46.9);
+  
+        --korange-a1: color(display-p3 0.7569 0.2667 0.0235 / 0.016);
+        --korange-a2: color(display-p3 0.8588 0.2902 0.0039 / 0.055);
+        --korange-a3: color(display-p3 0.9059 0.3922 0.0039 / 0.122);
+        --korange-a4: color(display-p3 0.9059 0.3765 0.0039 / 0.244);
+        --korange-a5: color(display-p3 0.902 0.3725 0.0039 / 0.318);
+        --korange-a6: color(display-p3 0.902 0.3451 0.0039 / 0.389);
+        --korange-a7: color(display-p3 0.8471 0.302 0.0039 / 0.459);
+        --korange-a8: color(display-p3 0.7882 0.2824 0 / 0.569);
+        --korange-a9: color(display-p3 0.8118 0.3137 0 / 0.836);
+        --korange-a10: color(display-p3 0.7412 0.2824 0 / 0.851);
+        --korange-a11: color(display-p3 0.7059 0.2549 0 / 0.863);
+        --korange-a12: color(display-p3 0.2235 0.0824 0 / 0.879);
+  
+        --korange-contrast: #fff;
+        --korange-surface: color(display-p3 1 0.9569 0.9333 / 0.8);
+        --korange-indicator: oklch(65.8% 0.1824 46.9);
+        --korange-track: oklch(65.8% 0.1824 46.9);
+      }
+    }
+  }

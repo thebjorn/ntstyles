@@ -1,0 +1,117 @@
+digraph G {
+    // rankdir=LR;
+    node [shape=box,colorscheme=oranges9];
+
+    layerdefs -> atoms;
+    atoms -> themes [label="themes"];
+    
+
+    // subgraph themedefs {    
+    //     cluster=true;
+
+    //     themedefs -> krible;
+    //     krible -> hN_color;
+    // }
+
+    themes -> themedefs [label="themedefs"];
+    themedefs -> krible [label="krible"];
+    atoms -> fonts [label="fonts"];
+    atoms -> foundation [label="foundation"];
+    
+    foundation -> layout;
+
+    themes [shape=plaintext, label=<
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+            <tr><td>borders</td><td>colorscheme</td><td>containers</td></tr>
+            <tr><td>data_colors</td><td>elevation</td><td>named-colors</td></tr>
+            <tr><td>primary-secondary</td><td>selected</td><td>semantic-colors</td></tr>
+            <tr><td port="text">text</td><td port="theme-gradient">theme-gradient</td></tr>
+        </table>
+    >];
+
+    krible [label=<
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+            <tr><td>hN_color</td></tr>
+        </table>
+    >];
+
+    fonts [shape=plaintext, label=<
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+            <tr><td>m3</td></tr>
+            <tr><td>hX</td></tr>
+            <tr><td>shy</td></tr>
+            <tr><td>sub_heading</td></tr>
+        </table>
+    >];
+
+    foundation [label=<
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+            <tr><td>animations</td><td>design_tokens</td><td>motion</td></tr>
+            <tr><td>elevation</td><td>gradients</td><td>radius</td></tr>
+            <tr><td>ratio</td><td>reset</td><td>sizes</td></tr>
+            <tr><td port="spacing">spacing</td><td port="typography">typography</td><td>transitions</td></tr>
+            <tr><td>zindex</td></tr>
+        </table>
+    >];
+
+    foundation:spacing -> spacing [label="spacing"];
+    foundation:typography -> themes:text [label="text"];
+    // foundation:theme-gradient -> themes:theme-gradient [label="theme-gradient"];
+
+    // widgets -> pagetypes -> utils;
+
+    // utils -> vendor;
+    // atoms -> color_names;
+    // design_tokens -> {font_size;line_height;size;radius;block_spacing;padding_X;dot_theme;};
+
+    // dot_theme -> {button_X; panel_x;};
+
+
+    // typography -> text;
+    // subgraph themes {
+    //     label="themes";
+    //     cluster=true;
+
+    //     radix_colors; 
+    //     themedefs;
+    //     theme_borders;
+    //     colorscheme;
+    //     containers;
+    //     data_colors;
+    //     themes_elevation;
+    //     named_colors;
+    //     primary_secondary;
+    //     selected;
+    //     semantic_colors;
+    //     text;
+    //     theme_gradient;
+    // }
+
+    // subgraph spacing {
+    //     label="spacing";
+    //     cluster=true;
+
+    //     "--pN";
+    //     "--mN";
+    //     "--gN";
+    //     ".pN";
+    // }
+
+    spacing [shape=plaintext, label=<
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+            <tr><td>"--pN"</td><td>"--mN"</td><td>"--gN"</td><td>".pN"</td></tr>
+        </table>
+    >];
+
+    // containers -> {conatainer_a_1;};
+
+    // primary_secondary -> {".primary-N";".secondary-N";".tertiary-N";};
+    // layout -> {grid; flex; owl;};
+    // data_colors -> {pale; datacolors;};
+    // foundation_elevation -> {"--shadow-"};
+    // themes_elevation -> {".elevation-N";};
+    // theme_borders -> {".border-N";bordered;outlined;circle;};
+
+    // atoms -> themedefs;
+
+}

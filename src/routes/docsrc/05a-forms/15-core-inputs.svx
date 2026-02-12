@@ -1,0 +1,182 @@
+---
+title: "Core Inputs"
+icon: "icons8:form"
+done: 30
+loc: 05a/forms/core-inputs
+published: false
+date: 2025-03-07
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+
+## Basic Input widgets
+
+<div class="properties">
+
+| Property | Default | Description |
+|----------|---------|-------------|
+| `--input-border-color` | `var(--border-color)` | The color of the input border |
+| `--input-border-width` | `var(--border-width)` | The width of the input border |
+| `--input-border-radius` | `var(--border-radius)` | The radius of the input border |
+| `--input-focus-outline-color` | `var(--focus-outline-color)` | The color of the input focus outline |
+| `--input-focus-outline-width` | `var(--focus-outline-width)` | The width of the input focus outline |
+| `--input-focus-outline-offset` | `var(--focus-outline-offset)` | The offset of the input focus outline |
+
+</div>
+
+The basic input widgets. Border radius is set by `--input-border-radius: ...;` 
+(default is the theme's border radius).
+
+
+### text input
+
+<div class="sample">
+<div class="sample-code">
+<div class="form example flex-y g2">
+    <input type="text" placeholder="text">
+    <input type="text" maxlength="2">
+    <input type="text" placeholder="text" style="--input-border-width: 4px;">
+    <input type="text" placeholder="text" style="--input-border-color: blue;">
+    <input type="text" placeholder="text" style="--input-border-radius: 0;">
+    <input type="text" placeholder="text" style="--input-border-radius: var(--border-radius-full);">
+</div>
+</div>
+
+```html
+<input type="text" placeholder="text">
+<input type="text" maxlength="2">
+<input type="text" placeholder="text" style="--input-border-width: 4px;">
+<input type="text" placeholder="text" style="--input-border-color: blue;">
+<input type="text" placeholder="text" style="--input-border-radius: 0;">
+<input type="text" placeholder="text" style="--input-border-radius: var(--border-radius-full);">
+```
+</div>
+
+### other input types
+
+Other inputs with text-like widgets.
+
+<div class="sample basic-input-widgets">
+<div class="sample-code">
+    <form data-layout="grid  w-md">
+        <label for="text">text</label>
+        <input id="text" type="text" placeholder="text" bind:value={formstate.text} maxlength="5">
+        <label for="email">email</label>
+        <input id="email" type="email" placeholder="email" bind:value={formstate.email}>
+        <label for="password">password</label>
+        <input id="password" type="password" placeholder="password" bind:value={formstate.password}>
+        <label for="tel">tel</label>
+        <input id="tel" type="tel" placeholder="tel" pattern="[0-9]*">
+        <label for="url">url</label>
+        <input id="url" type="url" placeholder="url" bind:value={formstate.url}>
+        <label for="search">search</label>
+        <input id="search" type="search" placeholder="search" bind:value={formstate.search}>
+        <label for="number">number</label>
+        <input id="number" type="number" placeholder="number" bind:value={formstate.number}>
+        <label for="date">date</label>
+        <input id="date" type="date" value="2025-03-09">
+        <label for="time">time</label>
+        <input id="time" type="time" value="16:00">
+        <label for="month">month</label>
+        <input id="month" type="month" value="2025-03">
+    </form>
+</div>
+
+```html
+    <form data-layout="grid">
+        <label>text</label>
+        <input type="text" placeholder="text" bind:value={formstate.text} maxlength="5">
+        <label>email</label>
+        <input type="email" placeholder="email" bind:value={formstate.email}>
+        <label>password</label>
+        <input type="password" placeholder="password" bind:value={formstate.password}>
+        <label>tel</label>
+        <input type="tel" placeholder="tel" pattern="[0-9]*">
+        <label>url</label>
+        <input type="url" placeholder="url" bind:value={formstate.url}>
+        <label>search</label>
+        <input type="search" placeholder="search" bind:value={formstate.search}>
+        <label>number</label>
+        <input type="number" placeholder="number" bind:value={formstate.number}>
+        <label>date</label>
+        <input type="date" value="2025-03-09">
+        <label>time</label>
+        <input type="time" value="16:00">
+        <label>month</label>
+        <input type="month" value="2025-03">
+    </form>
+```
+</div>
+
+
+## Validation states
+
+### Valid input
+
+The input must not be `:invalid` to be considered valid.
+
+<div class="sample">
+<div class="sample-code">
+<div class="form example">
+    <div class="w-4 m1 ar-square" style="background-color: var(--success-9);"></div>
+    <input type="text" class="validated border" value="short">
+</div>
+</div>
+
+```html
+<div class="w-4 m1 ar-square" style="background-color: var(--success-9);"></div>
+<input type="text" class="validated border" value="short">
+```
+</div>
+
+### Invalid input
+
+<div class="sample basic-input-widgets">
+<div class="sample-code">
+<div class="form example">
+    <div class="w-4 m1 ar-square" style="background-color: var(--warning-9);"></div>
+    <input class="validated border" bind:this={invalid_input} type="text" placeholder="text" minlength="6" value="short">
+</div>
+</div>
+
+```html
+<div class="w-4 m1 ar-square" style="background-color: var(--warning-9);"></div>
+<input type="text" class="validated border" placeholder="text" minlength="6">
+```
+</div>
+
+
+
+
+
+<pre>
+{JSON.stringify(formstate, null, 2)}
+</pre>
+
+<div class="spacer"></div>
+
+<style lang="scss">
+    .basic-input-widgets {
+        input { margin: var(--m1); }
+    }
+</style>
+
+<script>
+    import Note from '$lib/Note.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+
+    // incantation to make the input invalid ('invalid' can be anything except the empty string)
+    let invalid_input = $state(null)
+    $effect(() => invalid_input.setCustomValidity('invalid'))
+
+    let formstate = $state({
+        text: '',
+        email: '',
+        password: '',
+        tel: '',
+        url: '',
+        search: '',
+        number: '',
+    })
+</script>

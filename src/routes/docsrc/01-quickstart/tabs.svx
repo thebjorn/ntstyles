@@ -1,0 +1,445 @@
+---
+title: Tabs example
+icon: fa-right-long-to-line
+done: 75
+loc: 01/quickstart/tabs
+published: false
+date: 2024-10-25
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+<img src="/img/tabs-classic-yerbu.png" 
+     class="elevation-3" style="float:right"
+     alt="classic yerbu tags">
+
+
+## HTML structure
+
+The html we'll be using is:
+
+```html
+<div class="tab-group">
+    <div class="tabs">
+        <button type="button" role="tab" aria-selected="true/false"
+                tabindex="0/-1"
+                panel={tab} class="tab"
+                class:active>
+            {tab}
+        </button>
+        ...
+    </div>
+
+    <div class="tab-panel active" role="tabpanel">
+        content of the active tab panel...
+    </div>
+</div>
+```
+
+We'll be implementing three different variants of the tabs component:
+
+1. Tabs with pill-shaped tabs
+2. Tabs with underlined active tab
+3. Classic Yerbu tabs
+
+
+
+## Pill-shaped tabs
+
+<img src="/img/tabs-pill.png" 
+     class="elevation-3" style="float:right"
+     alt="pill-shaped tabs">
+
+```scss
+    .yerbu-pill-tabs {
+        background-color: white;
+        padding: var(--p4);
+
+        .tabs .tab {
+            background-color: transparent;
+            border-radius: var(--border-radius);
+            padding: var(--p2) var(--p4);
+            margin-inline: var(--m1);
+        }
+
+        .tabs .active {
+            background-color: var(--accent-solid);
+            color: var(--on-accent-solid);
+        }
+
+        .tab-panel {
+            border-top: 1px solid var(--neutral-border);
+            margin-top: var(--m2);
+            padding: var(--p4);
+        }
+    }
+```
+
+### Result
+
+<div class="example">
+    <div class="tab-group yerbu-pill-tabs">
+        <div class="tabs">
+            <button type="button" role="tab" aria-selected="true" tabindex="-1" panel="hello" class="tab">
+                Profile
+            </button><button type="button" role="tab" aria-selected="false" tabindex="0" panel="world" class="tab active">
+                Dashboard
+            </button><button type="button" role="tab" aria-selected="false" tabindex="-1" panel="world" class="tab">
+                Settings
+            </button><button type="button" role="tab" aria-selected="false" tabindex="-1" panel="contacts" class="tab disabled">
+                Contacts
+            </button> 
+        </div>
+
+        <div class="tab-panel active" role="tabpanel">
+            Hello world!
+        </div>
+    </div>
+</div>
+
+### Green tabs
+
+```html
+<div class="tab-group yerbu-pill-tabs" data-accent-color="green">
+    ...
+</div>
+```
+
+### Result
+
+<div class="example">
+    <div class="tab-group yerbu-pill-tabs" data-accent-color="green">
+        <div class="tabs">
+            <button type="button" role="tab" aria-selected="true" tabindex="-1" panel="hello" class="tab">
+                Profile
+            </button><button type="button" role="tab" aria-selected="false" tabindex="0" panel="world" class="tab active">
+                Dashboard
+            </button><button type="button" role="tab" aria-selected="false" tabindex="-1" panel="world" class="tab">
+                Settings
+            </button><button type="button" role="tab" aria-selected="false" tabindex="-1" panel="contacts" class="tab disabled">
+                Contacts
+            </button> 
+        </div>
+
+        <div class="tab-panel active" role="tabpanel">
+            Hello world!
+        </div>
+    </div>
+</div>
+
+
+<style>
+    .tab-group {
+        position: relative;
+    }
+
+    .yerbu-pill-tabs {
+        background-color: var(--color-panel-solid);
+        padding: var(--p4);
+
+        .tabs .tab {
+            background-color: transparent;
+            border-radius: var(--radius-5);
+            padding: var(--p2) var(--p4);
+            margin-inline: var(--m1);
+        }
+
+        .tabs .active {
+            background-color: var(--accent-solid);
+            color: var(--on-accent-solid);
+        }
+
+        .tab-panel {
+            border-top: 1px solid var(--neutral-border);
+            margin-top: var(--m2);
+            padding: var(--p4);
+        }
+    }
+
+    .yerbu-underline-tabs {
+        background-color: var(--color-panel-solid);
+        padding: var(--p4);
+        --tabs-active-border: var(--accent-border-hover);
+        --tabs-border-size: 3px;
+        
+
+        .tabs .tab {
+            border-bottom: 3px solid var(--gray-a3);
+            padding: var(--p4) var(--p5) var(--p2);
+            background-color: transparent;
+            margin-inline: 0;
+            font-size: var(--fs-md);
+        }
+
+        .tabs .active {
+            border-bottom: var(--tabs-border-size) solid var(--tabs-active-border);
+        }
+
+        .tab-panel {
+            padding: var(--p4);
+        }
+    }
+
+    .yerbu-classic {
+        --tabs-background: var(--accent-bg);
+        --tabs-active-background: var(--accent-bg-active);
+        --tabs-inactive-background: var(--accent-bg-subtle);
+        --tabs-border: var(--accent-border);
+        --tabs-active-border: var(--accent-border-hover);
+
+
+        .tabs .tab {
+            background-color: var(--tabs-inactive-background);
+            border: 1px solid var(--tabs-border);
+            border-bottom: none;
+            padding: .5rem 1rem;
+            top: 2px;
+            border-top-left-radius: var(--border-radius);
+            border-top-right-radius: var(--border-radius);
+        }
+
+        .tabs .active {
+            padding: calc(.5rem + 2px) 1rem;
+            background-color: var(--tabs-active-background);
+            border: 1px solid var(--tabs-active-border);
+            border-bottom: none;
+            top: 2px;
+        }
+
+        .tab-panel {
+            background-color: var(--tabs-active-background);
+            padding: var(--p4);
+
+            &.active {
+                background-color: var(--tabs-active-background);
+                border: 1px solid var(--tabs-active-border);
+                border-bottom-right-radius: var(--border-radius);
+                border-bottom-left-radius: var(--border-radius);
+                border-top-right-radius: var(--border-radius);
+            }
+        }
+    }
+
+    
+
+    .example {
+        margin: var(--m8) auto;
+        width: 75%;
+    }
+</style>
+
+
+## Underlined tabs
+
+Desired look:
+
+<img src="/img/tabs-underlined.png" 
+     class="elevation-3" style="float:right"
+     alt="underlined tabs">
+
+
+```scss
+    .yerbu-underline-tabs {
+        background-color: white;
+        padding: var(--p4);
+        --tabs-active-border: var(--accent-border-hover);
+        --tabs-border-size: 3px;
+        
+
+        .tabs .tab {
+            border-bottom: 3px solid var(--gray-a3);
+            padding: var(--p4) var(--p5) var(--p2);
+            background-color: transparent;
+            margin-inline: 0;
+            font-size: var(--fs-md);
+        }
+
+        .tabs .active {
+            border-bottom: var(--tabs-border-size) solid var(--tabs-active-border);
+        }
+
+        .tab-panel {
+            padding: var(--p4);
+        }
+    }
+```
+
+### Result
+
+<div class="example">
+    <div class="tab-group yerbu-underline-tabs">
+        <div class="tabs">
+            <button type="button" role="tab" aria-selected="true" tabindex="-1" panel="hello" class="tab">
+                Profile
+            </button><button type="button" role="tab" aria-selected="false" tabindex="0" panel="world" class="tab active">
+                Dashboard
+            </button><button type="button" role="tab" aria-selected="false" tabindex="-1" panel="world" class="tab">
+                Settings
+            </button><button type="button" role="tab" aria-selected="false" tabindex="-1" panel="contacts" class="tab disabled">
+                Contacts
+            </button> 
+        </div>
+
+        <div class="tab-panel active" role="tabpanel">
+            Hello world!
+        </div>
+    </div>
+</div>
+
+
+### Green tabs
+
+Using data-accent-color to make green tabs:
+
+```html
+<div class="tab-group yerbu-underline-tabs" data-accent-color="green">
+    ...
+</div>
+```
+
+<div class="example">
+    <div class="tab-group yerbu-underline-tabs" data-accent-color="green">
+        <div class="tabs">
+            <button type="button" role="tab" aria-selected="true" tabindex="-1" panel="hello" class="tab">
+                Profile
+            </button><button type="button" role="tab" aria-selected="false" tabindex="0" panel="world" class="tab active">
+                Dashboard
+            </button><button type="button" role="tab" aria-selected="false" tabindex="-1" panel="world" class="tab">
+                Settings
+            </button><button type="button" role="tab" aria-selected="false" tabindex="-1" panel="contacts" class="tab disabled">
+                Contacts
+            </button> 
+        </div>
+
+        <div class="tab-panel active" role="tabpanel">
+            Hello world!
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+## Classic Yerbu tabs
+
+### Desired look:
+
+<img src="/img/tabs-classic-yerbu.png" 
+     class="elevation-3" style="float:right"
+     alt="classic yerbu tabs">
+
+
+```scss
+    .yerbu-classic {
+        --tabs-background: var(--accent-bg);
+        --tabs-active-background: var(--accent-bg-active);
+        --tabs-inactive-background: var(--accent-bg-subtle);
+        --tabs-border: var(--accent-border);
+        --tabs-active-border: var(--accent-border-hover);
+
+
+        .tabs .tab {
+            background-color: var(--tabs-inactive-background);
+            border: 1px solid var(--tabs-border);
+            border-bottom: none;
+            border-top-left-radius: var(--border-radius);
+            border-top-right-radius: var(--border-radius);
+            padding: .5rem 1rem;
+            top: 2px;
+        }
+
+        .tabs .active {
+            padding: calc(.5rem + 2px) 1rem;
+            background-color: var(--tabs-active-background);
+            border: 1px solid var(--tabs-active-border);
+            border-bottom: none;
+            top: 2px;
+        }
+
+        .tab-panel {
+            background-color: var(--tabs-active-background);
+            padding: var(--p4);
+
+            &.active {
+                background-color: var(--tabs-active-background);
+                border: 1px solid var(--tabs-active-border);
+            }
+        }
+    }
+```
+
+### result
+
+<div class="example">
+    <div class="tab-group yerbu-classic">
+        <div class="tabs">
+            <button type="button" role="tab" aria-selected="true" tabindex="0" panel="hello" class="tab active">
+                Hello
+            </button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" panel="world" class="tab">
+                World
+            </button> 
+        </div>
+
+        <div class="tab-panel active" role="tabpanel">
+            Hello world!
+        </div>
+    </div>
+</div>
+
+#### green tabs..
+
+Using the data-accent-color attribute
+
+```html
+    <div class="tab-group yerbu-classic" data-accent-color="green">
+        ...
+    </div>
+```
+
+#### result
+
+<div class="example">
+    <div class="tab-group yerbu-classic" data-accent-color="green">
+        <div class="tabs">
+            <button type="button" role="tab" aria-selected="true" tabindex="0" panel="hello" class="tab active">
+                Hello
+            </button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" panel="world" class="tab">
+                World
+            </button> 
+        </div>
+
+        <div class="tab-panel active" role="tabpanel">
+            Hello world!
+        </div>
+    </div>
+</div>
+
+<div class="example">
+    <div class="tab-group yerbu-classic" data-accent-color="yellow">
+        <div class="tabs">
+            <button type="button" role="tab" aria-selected="true" tabindex="0" panel="hello" class="tab active">
+                Hello
+            </button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" panel="world" class="tab">
+                World
+            </button> 
+        </div>
+
+        <div class="tab-panel active" role="tabpanel">
+            Hello world!
+        </div>
+    </div>
+</div>
+
+
+
+<div class="spacer-12"></div>
+
+<script lang="ts">
+    import DocsHeader from "$lib/DocsHeader.svelte";
+</script>

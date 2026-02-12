@@ -1,0 +1,61 @@
+---
+title: "layout=stacked"
+icon: docikn:Stacked
+done: 25
+loc: 05a/forms/30-layout-stacked
+published: false
+date: 2025-03-08
+---
+
+<!-- icon: fa-diagram-cells -->
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+## layout=stacked
+
+<div class="sample">
+    <div class="sample-code">
+
+        <form data-layout="stacked">
+            <div class="form-field">
+                <label for="email-theme">Email</label>
+                <input type="email" id="email-theme">
+                <span>work email</span>
+            </div>
+
+            <div class="form-field">
+                <label for="password-theme">Password</label>
+                <input type="password" id="password-theme">
+                <span>At least 12 characters</span>
+            </div>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <span class="form-legend">layout=stacked</span>
+    </div>
+
+```html
+<form data-layout="stacked">
+    <div class="form-field">
+        <label for="email-theme">Email</label>
+        <input type="email" id="email-theme">
+        <span>work email</span>
+    </div>
+
+    <div class="form-field">
+        <label for="password-theme">Password</label>
+        <input type="password" id="password-theme">
+        <span>At least 12 characters</span>
+    </div>
+
+    <button type="submit">Submit</button>
+</form>
+```
+</div>
+
+
+<script>
+    import Note from '$lib/Note.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+</script>

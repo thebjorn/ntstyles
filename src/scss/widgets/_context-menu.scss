@@ -1,0 +1,46 @@
+@use "../themes" as *;
+
+.context-menu {
+    menu {
+        box-shadow: var(--shadow-5);
+        display:          inline-block;
+        list-style:       none;
+        min-width:        200px;
+        padding:          0;
+        margin:           0;
+        background-color: color-mix(in srgb, var(--background-color), white 15%);
+        color:            var(--text-color);
+        border:           1px solid var(--accent-border);
+        border-radius:    var(--border-radius);
+        overflow:         hidden;
+
+        hr {
+            border:       none;
+            border-top:   1px solid var(--gray-6);
+            margin-block: 0;
+        }
+
+        li {
+            padding: max(2px, .2em) max(3px, 1em);
+            //outline: 1px dotted green;
+            cursor:  pointer;
+
+            &:hover {
+                background-color: var(--accent-bg-hover);
+                color:            var(--accent-text-hover);
+            }
+        }
+    }
+
+    menu.compact {
+        min-width:     1em;
+        font-size:     0.8em;
+        border-radius: clamp(0px, var(--border-radius), 4px);
+
+        hr { margin-block: 0.1em; }
+
+        li {
+            padding: 0.1em 0.5em;
+        }
+    }
+}

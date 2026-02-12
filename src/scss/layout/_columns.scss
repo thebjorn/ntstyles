@@ -1,0 +1,355 @@
+// ============================================================================
+// Minimal CSS Column System
+// A lightweight, flexbox-based grid system inspired by Bootstrap
+// ============================================================================
+
+// Configuration Variables
+// ============================================================================
+@use "sass:map";
+@use "sass:math";
+
+// Breakpoints (mobile-first)
+$breakpoints: (
+    sm: 576px,
+    md: 768px,
+    lg: 992px,
+    xl: 1200px,
+    xxl: 1400px
+) !default;
+
+// Container max widths
+$columns-max-widths: (
+    sm: 540px,
+    md: 720px,
+    lg: 960px,
+    xl: 1140px,
+    xxl: 1320px
+) !default;
+
+// Grid configuration
+$grid-columns: 12 !default;
+$grid-gutter-width: 1rem !default;
+
+// Mixins
+// ============================================================================
+
+// Media query mixin
+@mixin media-breakpoint-up($name) {
+    $min: map.get($breakpoints, $name);
+    @if $min {
+        @media (min-width: $min) {
+            @content;
+        }
+    } @else {
+        @content;
+    }
+}
+
+// Generate column classes
+@mixin make-col($size, $columns: $grid-columns) {
+    flex: 0 0 auto;
+    width: math.percentage(math.div($size, $columns));
+    overflow-x: clip;
+}
+
+// Generate offset classes
+@mixin make-col-offset($size, $columns: $grid-columns) {
+    margin-left:if(sass($size > 0): math.percentage(math.div($size, $columns)); else: 0);
+}
+
+// Base Styles
+// ============================================================================
+
+// Container
+.columns,
+.columns-fluid {
+    width: 100%;
+    // padding-right: calc($grid-gutter-width / 2);
+    // padding-left: calc($grid-gutter-width / 2);
+    // margin-right: auto;
+    // margin-left: auto;
+}
+
+// Fixed-width columnss at breakpoints
+.columns {
+    @each $breakpoint, $max-width in $columns-max-widths {
+        @include media-breakpoint-up($breakpoint) {
+            max-width: $max-width;
+        }
+    }
+}
+
+// Row
+.row {
+    // outline: 6px dotted rebeccapurple;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    margin-right: calc($grid-gutter-width / -2);
+    margin-left: calc($grid-gutter-width / -2);
+
+    // Remove gutters
+    &.g-0 {
+        margin-right: 0;
+        margin-left: 0;
+
+        > .col,
+        > [class*="col-"] {
+            padding-right: 0;
+            padding-left: 0;
+        }
+    }
+}
+
+// Base column styles
+.col,
+[class*="col-"] {
+    position: relative;
+    width: 100%;
+    padding-right: calc($grid-gutter-width / 2);
+    padding-left: calc($grid-gutter-width / 2);
+}
+
+// Auto-layout columns
+.col {
+    flex: 1 0 0%;
+}
+
+// Column Classes
+// ============================================================================
+
+// Generate base column classes (col-1 through col-12)
+@for $i from 1 through $grid-columns {
+    .col-#{$i} {
+        @include make-col($i);
+    }
+}
+
+// Auto-width column
+.col-auto {
+    flex: 0 0 auto;
+    width: auto;
+}
+
+// Responsive column classes
+@each $breakpoint in map.keys($breakpoints) {
+    @include media-breakpoint-up($breakpoint) {
+        // Auto-layout
+        .col-#{$breakpoint} {
+            flex: 1 0 0%;
+        }
+
+        // Auto-width
+        .col-#{$breakpoint}-auto {
+            flex: 0 0 auto;
+            width: auto;
+        }
+
+        // Sized columns
+        @for $i from 1 through $grid-columns {
+            .col-#{$breakpoint}-#{$i} {
+                @include make-col($i);
+            }
+        }
+    }
+}
+
+// Offset Classes
+// ============================================================================
+
+// Base offset classes
+@for $i from 0 through ($grid-columns - 1) {
+    .offset-#{$i} {
+        @include make-col-offset($i);
+    }
+}
+
+// Responsive offset classes
+@each $breakpoint in map.keys($breakpoints) {
+    @include media-breakpoint-up($breakpoint) {
+        @for $i from 0 through ($grid-columns - 1) {
+            .offset-#{$breakpoint}-#{$i} {
+                @include make-col-offset($i);
+            }
+        }
+    }
+}
+
+// Utility Classes
+// ============================================================================
+
+// Row alignment
+.row-cols-auto > * {
+    flex: 0 0 auto;
+    width: auto;
+}
+
+@for $i from 1 through 6 {
+    .row-cols-#{$i} > * {
+        flex: 0 0 auto;
+        width: math.percentage(math.div(1, $i));
+    }
+}
+
+// Responsive row-cols
+@each $breakpoint in map.keys($breakpoints) {
+    @include media-breakpoint-up($breakpoint) {
+        @for $i from 1 through 6 {
+            .row-cols-#{$breakpoint}-#{$i} > * {
+                flex: 0 0 auto;
+                width: math.percentage(math.div(1, $i));
+            }
+        }
+    }
+}
+
+// Gap utilities
+$gap-sizes: (
+    0: 0,
+    1: 0.25rem,
+    2: 0.5rem,
+    3: 1rem,
+    4: 1.5rem,
+    5: 3rem
+);
+
+@each $size, $value in $gap-sizes {
+    .g-#{$size} {
+        margin-right: calc($value / -2);
+        margin-left: calc($value / -2);
+
+        > .col,
+        > [class*="col-"] {
+            padding-right: calc($value / 2);
+            padding-left: calc($value / 2);
+        }
+    }
+
+    .gx-#{$size} {
+        margin-right: calc($value / -2);
+        margin-left: calc($value / -2);
+
+        > .col,
+        > [class*="col-"] {
+            padding-right: calc($value / 2);
+            padding-left: calc($value / 2);
+        }
+    }
+
+    .gy-#{$size} > * {
+        margin-top: $value;
+    }
+}
+
+// Flexbox utilities for rows
+.row-reverse {
+    flex-direction: row-reverse;
+}
+
+.row-column {
+    flex-direction: column;
+}
+
+.row-column-reverse {
+    flex-direction: column-reverse;
+}
+
+// Alignment utilities
+.justify-start {
+    justify-content: flex-start;
+}
+
+.justify-end {
+    justify-content: flex-end;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.justify-around {
+    justify-content: space-around;
+}
+
+.justify-evenly {
+    justify-content: space-evenly;
+}
+
+.align-start {
+    align-items: flex-start;
+}
+
+.align-end {
+    align-items: flex-end;
+}
+
+.align-center {
+    align-items: center;
+}
+
+.align-baseline {
+    align-items: baseline;
+}
+
+.align-stretch {
+    align-items: stretch;
+}
+
+// Self alignment
+.align-self-start {
+    align-self: flex-start;
+}
+
+.align-self-end {
+    align-self: flex-end;
+}
+
+.align-self-center {
+    align-self: center;
+}
+
+.align-self-baseline {
+    align-self: baseline;
+}
+
+.align-self-stretch {
+    align-self: stretch;
+}
+
+// Order utilities
+@for $i from 0 through 5 {
+    .order-#{$i} {
+        order: $i;
+    }
+}
+
+.order-first {
+    order: -1;
+}
+
+.order-last {
+    order: 999;
+}
+
+// Responsive order utilities
+@each $breakpoint in map.keys($breakpoints) {
+    @include media-breakpoint-up($breakpoint) {
+        @for $i from 0 through 5 {
+            .order-#{$breakpoint}-#{$i} {
+                order: $i;
+            }
+        }
+
+        .order-#{$breakpoint}-first {
+            order: -1;
+        }
+
+        .order-#{$breakpoint}-last {
+            order: 999;
+        }
+    }
+}

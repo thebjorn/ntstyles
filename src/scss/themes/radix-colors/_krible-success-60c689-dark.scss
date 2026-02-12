@@ -1,0 +1,95 @@
+// success: #60c689
+
+.dark, .dark-theme {
+    --kgreen-1: #0d130f;
+    --on-kgreen-1: white;
+    --kgreen-2: #141a16;
+    --on-kgreen-2: white;
+    --kgreen-3: #1a2a20;
+    --on-kgreen-3: white;
+    --kgreen-4: #1d3a28;
+    --on-kgreen-4: white;
+    --kgreen-5: #244832;
+    --on-kgreen-5: white;
+    --kgreen-6: #2c573c;
+    --on-kgreen-6: white;
+    --kgreen-7: #336747;
+    --on-kgreen-7: white;
+    --kgreen-8: #3b7953;
+    --on-kgreen-8: white;
+    --kgreen-9: #60c689;
+    --on-kgreen-9: black;
+    --kgreen-10: #53bb7e;
+    --on-kgreen-10: black;
+    --kgreen-11: #6ad092;
+    --on-kgreen-11: black;
+    --kgreen-12: #bcf0cd;
+    --on-kgreen-12: black;
+
+    --kgreen-a1: #00bb0003;
+    --on-kgreen-a1: black;
+    --kgreen-a2: #5ef7910a;
+    --on-kgreen-a2: black;
+    --kgreen-a3: #66fe9f1b;
+    --on-kgreen-a3: black;
+    --kgreen-a4: #57ff972c;
+    --on-kgreen-a4: black;
+    --kgreen-a5: #64ffa03b;
+    --on-kgreen-a5: black;
+    --kgreen-a6: #6dffa44b;
+    --on-kgreen-a6: black;
+    --kgreen-a7: #6ffda55d;
+    --on-kgreen-a7: black;
+    --kgreen-a8: #70fda770;
+    --on-kgreen-a8: black;
+    --kgreen-a9: #79ffafc2;
+    --on-kgreen-a9: black;
+    --kgreen-a10: #6dfea9b7;
+    --on-kgreen-a10: black;
+    --kgreen-a11: #80ffb2cd;
+    --on-kgreen-a11: black;
+    --kgreen-a12: #c8ffdaef;
+    --on-kgreen-a12: black;
+  
+    --kgreen-contrast: #fff;
+    --kgreen-surface: #17231b80;
+    --kgreen-indicator: #60c689;
+    --kgreen-track: #60c689;
+  }
+  
+  @supports (color: color(display-p3 1 1 1)) {
+    @media (color-gamut: p3) {
+      .dark, .dark-theme {
+        --kgreen-1: oklch(17.8% 0.0128 155.2);
+        --kgreen-2: oklch(20.9% 0.013 155.2);
+        --kgreen-3: oklch(26.7% 0.0279 155.2);
+        --kgreen-4: oklch(31.9% 0.0479 155.2);
+        --kgreen-5: oklch(36.6% 0.0567 155.2);
+        --kgreen-6: oklch(41.6% 0.0658 155.2);
+        --kgreen-7: oklch(46.8% 0.0761 155.2);
+        --kgreen-8: oklch(52.4% 0.0886 155.2);
+        --kgreen-9: oklch(74.9% 0.131 155.2);
+        --kgreen-10: oklch(71.4% 0.1323 155.2);
+        --kgreen-11: oklch(78% 0.131 155.2);
+        --kgreen-12: oklch(91.1% 0.0713 155.2);
+  
+        --kgreen-a1: color(display-p3 0 0.9412 0 / 0.009);
+        --kgreen-a2: color(display-p3 0.4824 0.9961 0.5843 / 0.038);
+        --kgreen-a3: color(display-p3 0.5137 0.9922 0.6588 / 0.106);
+        --kgreen-a4: color(display-p3 0.5098 0.9961 0.6275 / 0.169);
+        --kgreen-a5: color(display-p3 0.5529 1 0.6745 / 0.227);
+        --kgreen-a6: color(display-p3 0.5843 1 0.6784 / 0.29);
+        --kgreen-a7: color(display-p3 0.5843 1 0.6941 / 0.358);
+        --kgreen-a8: color(display-p3 0.5922 1 0.6902 / 0.433);
+        --kgreen-a9: color(display-p3 0.6196 1 0.7176 / 0.753);
+        --kgreen-a10: color(display-p3 0.5882 1 0.702 / 0.706);
+        --kgreen-a11: color(display-p3 0.6353 1 0.7294 / 0.795);
+        --kgreen-a12: color(display-p3 0.8314 1 0.8706 / 0.933);
+  
+        --kgreen-contrast: #fff;
+        --kgreen-surface: color(display-p3 0.0941 0.1333 0.102 / 0.5);
+        --kgreen-indicator: oklch(74.9% 0.131 155.2);
+        --kgreen-track: oklch(74.9% 0.131 155.2);
+      }
+    }
+  }

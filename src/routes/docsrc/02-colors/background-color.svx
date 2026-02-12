@@ -1,0 +1,141 @@
+---
+title: Background color
+icon: fa-palette
+done: 85
+loc: 02/colors/background-color
+published: {published}
+date: 2025-04-19
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date}
+    src={["foundation/_colors.scss"]}
+/>
+
+`.bg-XXX-N` only have `N` values from 1 to 5 (as those are the defined background colors).
+
+## "Special" colors
+
+black
+
+<CodeExample divider={35}>
+    <div class="p4 bg-primary-5 flex-row">
+        <div class="box bg-black on-black">
+            .bg-black<br>
+            .on-black
+        </div>
+        <div class="box bg-white on-white">
+            .bg-white<br>
+            .on-white
+        </div>
+        <div class="box bg-transparent bordered">
+            .bg-transparent
+        </div>
+        <div class="box bg-current bordered" 
+             style="color: var(--primary-9);">
+            .bg-current
+        </div>
+        <div class="box bg-inherit bordered">
+            .bg-inherit
+        </div>
+    </div>
+</CodeExample>
+
+
+## Semantic colors
+
+### Neutral background
+
+<CodeExample divider={50}>
+    <div class="p4 bg-white">
+        {#each [1, 2, 3, 4, 5] as i}
+            <div class="box bg-neutral-{i}">
+                .bg-neutral-{i}
+            </div>
+        {/each}
+    </div>
+</CodeExample>
+
+
+
+{#each ['primary', 'secondary', 'tertiary', 'accent'] as color}
+### {color} background
+
+<CodeExample divider={40}>
+    <div class="p4 bg-white">
+        {#each [1, 2, 3, 4, 5] as i}
+            <div class="box bg-{color}-{i}">
+                .bg-{color}-{i}
+            </div>
+        {/each}
+    </div>
+</CodeExample>
+{/each}
+
+{#each colors as color}
+## {color} background
+
+<CodeExample divider={40}>
+    <div class="p4 bg-white">
+        {#each [1, 2, 3, 4, 5] as i}
+            <div class="box bg-{color}-{i}">
+                .bg-{color}-{i}
+            </div>
+        {/each}
+    </div>
+</CodeExample>
+{/each}
+
+
+<script>
+    import Note from '$lib/Note.svelte'
+    import DocsHeader from '$lib/DocsHeader.svelte'
+    import CodeExample from '$lib/CodeExample.svelte'
+    import { dedent } from '$lib/dedent'
+
+    const colors = [
+        "amber",
+        "blue",
+        "bronze",
+        "brown",
+        "crimson",
+        "cyan",
+        "gold",
+        "grass",
+        "green",
+        "indigo",
+        "iris",
+        "jade",
+        "lime",
+        "mint",
+        "orange",
+        "pink",
+        "purple",
+        "red",
+        "ruby",
+        "sage",
+        "sky",
+        "teal",
+        "tomato",
+        "violet",
+        "yellow",
+
+        "plum",
+        "mauve",
+        "slate",
+        "sand",
+    ]
+</script>
+
+<style>
+    .box {
+        --size: 100px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: var(--m2);
+        font-size: var(--fs-sm);
+        padding: var(--p1);
+        width: var(--size);
+        height: var(--size);
+    }
+</style>

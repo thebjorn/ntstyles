@@ -1,0 +1,196 @@
+---
+title: Theme definitions
+icon: fa-palette
+done: 50
+loc: 02/colors/themes
+published: true
+date: '2024-10-28'
+---
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date} />
+
+<!-- FIXME: TODO... -->
+<div data-accent-color="red" class="warning p4">
+
+need to add
+
+- `--color-background` page background
+- `--color-panel-solid` for backgrounds, such as cards, tables, popovers, dropdown menus, etc.
+- `--color-panel-translucent` ibid.
+- `--color-surface`  for component backgrounds, such as text fields, checkboxes, select, etc.
+- `--color-overlay`  dialog overlays
+
+<Src src="themes/_index.scss" />
+
+</div>
+
+## Theme definition
+
+Theme definitions are created using a scss dictionary and a set of functions.
+
+The theme dictionary has the following top level keys:
+
+```scss
+$theme_definition: (
+    "colors": ( ... ),
+    "fonts": ( ... ),
+    "border": ( ... ),
+);
+```
+
+
+## Colors
+
+Color names are defined in <Src inline src="themes/radix-colors" />.
+You can add your own colors to this directory by fist going to the 
+[Radix Colors](https://www.radix-ui.com/colors) site and creating a palette.
+
+### Color sub-dictionaries
+
+There are two sub-dictionaries under "colors":
+
+```scss
+    "colors": (
+        ...
+        "semantic-colors": ( ... ),
+        "gradients": ( ... ),
+    ),
+```
+
+#### Semantic colors
+
+Semantic colors are colors that are used to define the meaning of a color.
+
+```scss
+        "semantic-colors": (
+            "success": "kgreen",
+            "warning": "korange",
+            "danger": "kred",
+            "info": "kyellow",
+            "neutral": "gray",
+            "negative": "orange",
+            "positive": "mint",
+            "default": "gray",
+        ),
+```
+
+#### Gradients
+
+Gradients are "extra" gradients that the theme designer wants to use for specific elements.
+
+
+```scss
+    "gradients": (
+        // available as --gradient-theme-1, --on-gradient-theme-1, ...
+        "theme-1": (
+            "gradient": "linear-gradient(to right, var(--kviolet-9), var(--kpurple-9))",
+            "text": "var(--on-kviolet-9)",
+        ),
+        "theme-2": (
+            "gradient": "linear-gradient(to right, #dcc1ff, #c5d3ff)",
+            "text": "black",
+        ),
+    ),
+```
+
+#### Color names
+
+and a large set of color names.
+
+```scss
+    "colors": (
+        "theme-color": "kviolet",
+        "neutral-color": "slate",
+        "primary-color": "kviolet",
+        "secondary-color": "kviolet2",
+        "tertiary-color": "kblue",
+        "accent": "kviolet2",
+        "selected-color": "kblue",
+        "background": "kviolet-2",
+        "text": "slate-12",
+        "heading": "slate-12",
+        "hover": "kviolet-1",
+        "selected-background": "tertiary",
+        "flash": "kviolet-6",
+        "selected-border": "kviolet-9",
+        "selected-accent": "kviolet-6",
+        "selected-text": "text-color",
+        "text-shy": "gray-10",
+        "text-inverse": "gray-1",
+    ),
+```
+
+## Fonts
+
+Font names are defined in <Src inline src="atoms/fonts.scss" />.
+
+Fonts contain sections for text and headings:
+
+```scss
+    "fonts": (
+        "text": ( ... ),
+        "headings": ( ... ),
+    ),
+```
+
+The contents of "text" and headings are the same, but can be either
+be defined in terms of a font name and a base size and scale 
+(see [typographic scales](/styledocs/03-typography/fonts#h3-typographic-scales)):
+
+```scss
+    "fonts": (
+        "text": (
+            "name": "axiforma",
+            "base": $font-base-size,
+            "scale": $typographic-scale-minor-third,
+        ),
+        "headings": ( ... ),
+    ),
+```
+
+Or in terms of a font name and a set of sizes. The size-pairs are
+font-size and line-height:
+
+```scss
+    "fonts": (
+        "text": ( ... ),
+        "headings": (
+            "name":  "axiforma",
+            "size": (
+                "h1": [30pt, 36pt],
+                "h2": [20pt, 24pt],
+                "h3": [16pt, 19pt],
+                "h4": [14pt, 17pt],
+                "h5": [12pt, 14pt],
+                "h6": [10pt, 12pt],
+            ),
+        ),
+    ),
+```
+
+
+## Border
+
+The border dictionary contains the following keys:
+
+```scss
+    "border": (
+        "color": "crimson-8",
+        "width": 1px,
+        "radius": 10px,
+    ),
+```
+
+which define `--border-color`, `--border-width`, and `--border-radius`.
+You will probably never use these directly, but they are the building blocks
+for classes like `.bordered` `.border-left/right/top/bottom`, etc.
+
+
+
+
+<div class="spacer-12"></div>
+
+<script>
+    import Src from '$lib/Src.svelte';
+    import DocsHeader from '$lib/DocsHeader.svelte';
+</script>

@@ -1,0 +1,139 @@
+// path: packages/styles/src/scss/themes/themedefs/_survey.scss
+@use "sass:map";
+@use "sass:color";
+@use "sass:math";
+@use "make-theme" as *;
+@use "../../atoms/fonts" as *;
+
+
+// specify theme
+$finaut-theme: (
+    "colors": (
+        "theme-color": "finaut-purple-deep",
+        "neutral-color": "slate",
+
+        "primary-color": "finaut-purple-deep",
+        "secondary-color": "finaut-teal-light",
+        "tertiary-color": "finaut-purple-light",
+
+        "semantic-colors": (
+            "success": "finaut-teal-dark",
+            "warning": "korange",
+            "danger": "runner-red-failed",
+            "error": "kred",
+            "info": "kindigo",
+            "neutral": "slate",
+            "negative": "orange",
+            "positive": "mint",
+            "default": "gray",
+        ),
+
+        "backgrounds": (
+            "background": (
+                "linear-gradient": (180deg, #fff 0%, #F4F2F7 100%),
+            ),
+
+            // XXX: widgets..?
+            "panel": (
+                "background": var(--finaut-purple-deep-2),
+                "color": var(--on-finaut-purple-deep-2),
+                "padding": var(--theme-space-md),
+                "margin": var(--theme-space-md),
+                "hover": var(--accent-a6),
+                "active": var(--accent-a7),
+            ),
+        ),
+
+        "context-colors": (
+            "active": "finaut-purple-light",
+            "selected": "finaut-purple-light",
+            "hover": "finaut-purple-light",
+        ),
+
+        // color for checkboxes, radio buttons, etc.
+        "accent": "finaut-purple-deep",
+        "heading": "runner-black-9",
+
+        // "text": "runner-black-9",
+        // "heading": "runner-black-9",
+        // "flash": "runner-black-6",
+        // "text-shy": "runner-black-11",
+        // "text-inverse": "runner-black-1",
+
+        "gradients": (
+        ),
+    ),
+    "buttons": (
+    ),
+    "fonts": (
+        "text": (
+            "name": "titillium-web",
+            "base": $font-base-size,
+            "scale": $typographic-scale-minor-third,
+        ),
+        "headings": (
+            "name":  "titillium-web",
+            "size": (
+                // font-size, line-height pairs
+                "h1": (30pt, 36pt),
+                "h2": (20pt, 24pt),
+                "h3": (16pt, 19pt),
+                "h4": (14pt, 17pt),
+                "h5": (12pt, 14pt),
+                "h6": (10pt, 12pt)
+            ),
+        ),
+    ),
+
+    "border": (
+        // --border-color
+        // "color": "crimson-8",
+        "color": "gray-7",
+        // --border-width
+        "width": 1px,
+        // --border-radius
+        "radius": 0,
+    ),
+
+    "layout": (
+        "space": (
+            "xs": var(--p1),        // --theme-space-xs  4px
+            "sm": var(--p2),        // --theme-space-sm  8px
+            "md": var(--p3),        // --theme-space-md  16px
+            "lg": var(--p4),        // --theme-space-lg  24px
+            "xl": var(--p5),        // --theme-space-xl  32px
+        ),
+        "button": (
+            "font": (
+                "family": "titillium-web,",
+                "size": 12pt,
+                "line-height": 1.55,
+                "weight": 600,
+            ),
+            "border": (
+                "radius": "var(--radius-none)",
+            ),
+            "background": (
+                "light": "gray-1",
+            ),
+            "gradient": (
+            ),
+            "shadow": (
+            )
+            // "padding": [1em, .75em],
+        )
+
+    ),
+
+);
+
+
+[data-theme="finaut"] {
+
+    @include make-theme($finaut-theme);
+
+    --link-color: var(--kviolet-11);
+    --text-color: var(--runner-black-9);
+
+}
+

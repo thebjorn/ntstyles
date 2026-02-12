@@ -1,0 +1,225 @@
+// resources:
+// https://css-tricks.com/snippets/css/gradient-text/
+// https://cssgradient.io/
+
+
+@layer yoda-colors {
+
+    :root {
+        // --gradient-theme-1: linear-gradient(to right, var(--teme-solid, transparent), blue);
+        // --gradient-theme-2: linear-gradient(to right, blue, red);
+
+        /* these must be parameterized functions, no..? */
+
+        --gradient-1: linear-gradient(
+            to bottom right,
+            #1f005c,
+            #5b0060,
+            #870160,
+            #ac255e,
+            #ca485c,
+            #e16b5c,
+            #f39060,
+            #ffb56b
+        );
+        --on-gradient-1: white;
+        --gradient-2: linear-gradient(to bottom right, #48005c, #8300e2, #a269ff);
+        --on-gradient-2: white;
+        --gradient-3: radial-gradient(
+                circle at top right,
+                #0ff,
+                rgba(0, 255, 255, 0)
+            ),
+            radial-gradient(circle at bottom left, #ff1492, rgba(255, 20, 146, 0));
+        --on-gradient-3: black;
+        --gradient-4: linear-gradient(to bottom right, #00f5a0, #00d9f5);
+        --on-gradient-4: black;
+        --gradient-5: conic-gradient(from -270deg at 75% 110%, #f0f, #fffaf0);
+        --on-gradient-5: black;
+        --gradient-6: conic-gradient(from -90deg at top left, #000, #fff);
+        --on-gradient-6: white;
+        --gradient-7: linear-gradient(to bottom right, #72c6ef, #004e8f);
+        --on-gradient-7: white;
+        --gradient-8: conic-gradient(from 90deg at 50% 0%, #111, 50%, #222, #111);
+        --on-gradient-8: white;
+        --gradient-9: conic-gradient(from 0.5turn at bottom center, #add8e6, #fff);
+        --on-gradient-9: black;
+        --gradient-10: conic-gradient(
+            from 90deg at 40% -25%,
+            gold,
+            #f79d03,
+            #ee6907,
+            #e6390a,
+            #de0d0d,
+            #d61039,
+            #cf1261,
+            #c71585,
+            #cf1261,
+            #d61039,
+            #de0d0d,
+            #ee6907,
+            #f79d03,
+            gold,
+            gold,
+            gold
+        );
+        --on-gradient-10: white;
+        --gradient-11: conic-gradient(at bottom left, #ff1493, cyan);
+        --on-gradient-11: white;
+        --gradient-12: conic-gradient(
+            from 90deg at 25% -10%,
+            #ff4500,
+            #d3f340,
+            #7bee85,
+            #afeeee,
+            #7bee85
+        );
+        --on-gradient-12: black;
+        --gradient-13: radial-gradient(
+            circle at 50% 200%,
+            #000142,
+            #3b0083,
+            #b300c3,
+            #ff059f,
+            #ff4661,
+            #ffad86,
+            #fff3c7
+        );
+        --on-gradient-13: black;
+        --gradient-14: conic-gradient(at top right, lime, cyan);
+        --on-gradient-14: black;
+        --gradient-15: linear-gradient(to bottom right, #c7d2fe, #fecaca, #fef3c7);
+        --on-gradient-15: black;
+        --gradient-16: radial-gradient(circle at 50% -250%, #374151, #111827, #000);
+        --on-gradient-16: white;
+        --gradient-17: conic-gradient(from -90deg at 50% -25%, blue, #8a2be2);
+        --on-gradient-17: white;
+        --gradient-18: linear-gradient(
+                0deg,
+                rgba(255, 0, 0, 0.8),
+                rgba(255, 0, 0, 0) 75%
+            ),
+            linear-gradient(60deg, rgba(255, 255, 0, 0.8), rgba(255, 255, 0, 0) 75%),
+            linear-gradient(120deg, rgba(0, 255, 0, 0.8), rgba(0, 255, 0, 0) 75%),
+            linear-gradient(
+                180deg,
+                rgba(0, 255, 255, 0.8),
+                rgba(0, 255, 255, 0) 75%
+            ),
+            linear-gradient(240deg, rgba(0, 0, 255, 0.8), rgba(0, 0, 255, 0) 75%),
+            linear-gradient(
+                300deg,
+                rgba(255, 0, 255, 0.8),
+                rgba(255, 0, 255, 0) 75%
+            );
+        --on-gradient-18: black;
+        --gradient-19: linear-gradient(to bottom right, #ffe259, #ffa751);
+        --on-gradient-19: black;
+        --gradient-20: conic-gradient(
+            from -135deg at -10% center,
+            orange,
+            #ff7715,
+            #ff522a,
+            #ff3f47,
+            #ff5482,
+            #ff69b4
+        );
+        --on-gradient-20: white;
+        --gradient-21: conic-gradient(
+            from -90deg at 25% 115%,
+            red,
+            #f06,
+            #f0c,
+            #c0f,
+            #60f,
+            #00f,
+            #00f,
+            #00f,
+            #00f
+        );
+        --on-gradient-21: white;
+        --gradient-22: linear-gradient(to bottom right, #acb6e5, #86fde8);
+        --on-gradient-22: black;
+        --gradient-23: linear-gradient(to bottom right, #536976, #292e49);
+        --on-gradient-23: white;
+        --gradient-24: conic-gradient(
+            from 0.5turn at 0% 0%,
+            #00c476,
+            10%,
+            #82b0ff,
+            90%,
+            #00c476
+        );
+        --on-gradient-24: black;
+        --gradient-25: conic-gradient(
+            at 125% 50%,
+            #b78cf7,
+            #ff7c94,
+            #ffcf0d,
+            #ff7c94,
+            #b78cf7
+        );
+        --on-gradient-25: white;
+        --gradient-26: linear-gradient(to bottom right, #9796f0, #fbc7d4);
+        --on-gradient-26: black;
+        --gradient-27: conic-gradient(from 0.5turn at bottom left, #ff1493, #639);
+        --on-gradient-27: white;
+        --gradient-28: conic-gradient(from -90deg at 50% 105%, #fff, orchid);
+        --on-gradient-28: black;
+        --gradient-29: radial-gradient(
+                circle at top right,
+                #bfb3ff,
+                rgba(191, 179, 255, 0)
+            ),
+            radial-gradient(circle at bottom left, #86acf9, rgba(134, 172, 249, 0));
+        --on-gradient-29: black;
+        --gradient-30: radial-gradient(
+                circle at top right,
+                #00ff80,
+                rgba(0, 255, 128, 0)
+            ),
+            radial-gradient(circle at bottom left, #adffd6, rgba(173, 255, 214, 0));
+        --on-gradient-30: black;
+
+
+    }
+
+
+    .gradient-1 { background: var(--gradient-1); color: var(--on-gradient-1); }
+    .gradient-2 { background: var(--gradient-2); color: var(--on-gradient-2); }
+    .gradient-3 { background: var(--gradient-3); color: var(--on-gradient-3); }
+    .gradient-4 { background: var(--gradient-4); color: var(--on-gradient-4); }
+    .gradient-5 { background: var(--gradient-5); color: var(--on-gradient-5); }
+    .gradient-6 { background: var(--gradient-6); color: var(--on-gradient-6); }
+    .gradient-7 { background: var(--gradient-7); color: var(--on-gradient-7); }
+    .gradient-8 { background: var(--gradient-8); color: var(--on-gradient-8); }
+    .gradient-9 { background: var(--gradient-9); color: var(--on-gradient-9); }
+    .gradient-10 { background: var(--gradient-10); color: var(--on-gradient-10); }
+    .gradient-11 { background: var(--gradient-11); color: var(--on-gradient-11); }
+    .gradient-12 { background: var(--gradient-12); color: var(--on-gradient-12); }
+    .gradient-13 { background: var(--gradient-13); color: var(--on-gradient-13); }
+    .gradient-14 { background: var(--gradient-14); color: var(--on-gradient-14); }
+    .gradient-15 { background: var(--gradient-15); color: var(--on-gradient-15); }
+    .gradient-16 { background: var(--gradient-16); color: var(--on-gradient-16); }
+    .gradient-17 { background: var(--gradient-17); color: var(--on-gradient-17); }
+    .gradient-18 { background: var(--gradient-18); color: var(--on-gradient-18); }
+    .gradient-19 { background: var(--gradient-19); color: var(--on-gradient-19); }
+    .gradient-20 { background: var(--gradient-20); color: var(--on-gradient-20); }
+    .gradient-21 { background: var(--gradient-21); color: var(--on-gradient-21); }
+    .gradient-22 { background: var(--gradient-22); color: var(--on-gradient-22); }
+    .gradient-23 { background: var(--gradient-23); color: var(--on-gradient-23); }
+    .gradient-24 { background: var(--gradient-24); color: var(--on-gradient-24); }
+    .gradient-25 { background: var(--gradient-25); color: var(--on-gradient-25); }
+    .gradient-26 { background: var(--gradient-26); color: var(--on-gradient-26); }
+    .gradient-27 { background: var(--gradient-27); color: var(--on-gradient-27); }
+    .gradient-28 { background: var(--gradient-28); color: var(--on-gradient-28); }
+    .gradient-29 { background: var(--gradient-29); color: var(--on-gradient-29); }
+    .gradient-30 { background: var(--gradient-30); color: var(--on-gradient-30); }
+
+    // .gradient-theme-1 { background: var(--gradient-theme-1); color: var(--on-gradient-theme-1); }
+    // .gradient-theme-2 { background: var(--gradient-theme-2); color: var(--on-gradient-theme-2); }
+    // .gradient-theme-3 { background: var(--gradient-theme-3); color: var(--on-gradient-theme-3); }
+    // .gradient-theme-4 { background: var(--gradient-theme-4); color: var(--on-gradient-theme-4); }
+    // .gradient-theme-5 { background: var(--gradient-theme-5); color: var(--on-gradient-theme-5); }
+    // .gradient-theme-6 { background: var(--gradient-theme-6); color: var(--on-gradient-theme-6); }
+}

@@ -1,0 +1,63 @@
+---
+title: button-group
+icon: fa-cubes-stacked
+done: 5
+loc: 04/layout/button-group
+published: true
+date: 2024-11-14
+---
+
+
+<DocsHeader {title} {icon} {done} {loc} {published} {date}
+    src={["layout/_layout-tokens.scss"]}
+/>
+
+<DocumentationStatus {done} />
+
+## button-group (default)
+
+<CodeExample>
+<div class="button-group">
+    <button class="btn primary">Button 1</button>
+    <button class="btn primary">Button 2</button>
+    <button class="btn primary">Button 3</button>
+    <button class="btn primary right">Button 3</button>
+</div>
+</CodeExample>
+
+
+## button-group (sm)
+
+
+<CodeExample>
+<div class="button-group sm">
+    <button class="btn primary sm">Button 1</button>
+    <button class="btn primary sm">Button 2</button>
+    <button class="btn primary sm">Button 3</button>
+    <button class="btn primary right sm">Button 3</button>
+</div>
+</CodeExample>
+
+
+## button-group (lg)
+
+<CodeExample divider={30}>
+    <div class="button-group lg">
+        <button class="btn primary lg">Button 1</button>
+        <button class="btn primary lg">Button 2</button>
+        <button class="btn primary lg">Button 3</button>
+        <button class="btn primary right lg">Button 3</button>
+    </div>
+</CodeExample>
+
+
+
+
+<script>
+    import Src from "$lib/Src.svelte";
+    import DocumentationStatus from "$lib/DocumentationStatus.svelte";
+    import DocsHeader from "$lib/DocsHeader.svelte";
+    import CodeExample from "$lib/CodeExample.svelte";
+    import { dedent } from "$lib/dedent";
+</script>
+

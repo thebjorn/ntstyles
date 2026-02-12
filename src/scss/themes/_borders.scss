@@ -1,0 +1,94 @@
+
+
+.bordered {
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--border-radius);
+}
+
+// FIXME: collect these in a defs file...
+$sides: (
+    "t": "top",
+    "r": "right",
+    "b": "bottom",
+    "l": "left"
+);
+@each $name, $side in $sides {
+    .border-#{$name} {
+        border-#{$side}: var(--border-width) solid var(--border-color);
+    }
+    .line-#{$name} {
+        border-#{$side}: var(--border-width) solid var(--accent-solid);
+    }
+}
+
+
+.outlined {
+    border: var(--border-width) solid var(--outline-color);
+    border-radius: var(--border-radius);
+}
+
+.circle {
+    border-radius: 50%;
+}
+
+// FIXME: layout..?
+.panel {
+    --padding: var(--panel-padding, var(--theme-space-md));
+    --margin: var(--panel-margin, var(--theme-space-md));
+    --accent-bg-hover: var(--panel-hover);
+    --accent-bg-active: var(--panel-active);
+
+    position: relative;
+    padding: var(--padding);
+    margin: var(--margin);
+    border-radius: var(--border-radius);
+    background-color: var(--panel-background);
+    color: var(--on-panel-background);
+    :where(h1, h2, h3, h4, h5, h6) {
+        color: var(--on-panel-background) !important;
+        margin-top: 0;
+        border-color: var(--on-panel-background);
+    }
+
+    a {
+        color: var(--on-panel-background) !important;
+    }
+
+    // redefine .full-width in panel context
+    .full-width {
+        margin-inline: calc(-1 * var(--margin));
+    }
+    .full-height {
+        margin-block: calc(-1 * var(--margin));
+    }
+
+    &.full-width {
+        margin-inline: 0;
+        border-radius: 0;
+    }
+    &.full-height {
+        margin-block: 0;
+        border-radius: 0;
+    }
+
+    .panel-header {
+        margin-bottom: var(--theme-space-sm);
+    }
+}
+
+.warning.panel {
+    --panel-background: var(--warning-9);
+    --on-panel-background: var(--on-warning-9);
+}
+.info.panel {
+    --panel-background: var(--info-9);
+    --on-panel-background: var(--on-info-9);
+}
+.success.panel {
+    --panel-background: var(--success-9);
+    --on-panel-background: var(--on-success-9);
+}
+.danger.panel {
+    --panel-background: var(--danger-9);
+    --on-panel-background: var(--on-danger-9);
+}

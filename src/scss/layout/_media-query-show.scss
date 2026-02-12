@@ -1,0 +1,24 @@
+@use "../atoms" as *;
+@use "../atoms/mixins" as *;
+
+
+// show elements on sizes smaller than the given size / hide elements on sizes larger than the given size 
+// usage:
+// <div class="md:show">
+//     <p>This will be showing on md and smaller</p>
+//     <p>This will be hidden on md and larger</p>
+// </div>
+//
+
+@each $name, $size in $screen-sizes {
+    .#{$name}\:show {
+        @include mq($name) {
+        // it is important that this style clobbers
+        // any inline or component styling that sets
+        // the display property.
+        // ie. this rule is not in a layer and adds
+        // !important to ensure it is applied.
+            display: none !important;
+        }
+    }
+}

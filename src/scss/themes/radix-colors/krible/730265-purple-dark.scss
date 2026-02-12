@@ -1,0 +1,71 @@
+// #730265 1b
+
+.dark, .dark-theme {
+    --kpurple-1: #180c16;
+    --kpurple-2: #240e20;
+    --kpurple-3: #3e0b36;
+    --kpurple-4: #56004b;
+    --kpurple-5: #640057;
+    --kpurple-6: #750667;
+    --kpurple-7: #911780;
+    --kpurple-8: #b81ca3;
+    --kpurple-9: #d827bf;
+    --kpurple-10: #c22aac;
+    --kpurple-11: #ff7bf0;
+    --kpurple-12: #ffc9f8;
+  
+    --kpurple-a1: #f100b108;
+    --kpurple-a2: #f800c815;
+    --kpurple-a3: #fc00d231;
+    --kpurple-a4: #ff00d94a;
+    --kpurple-a5: #ff00da59;
+    --kpurple-a6: #fd00dc6c;
+    --kpurple-a7: #fe1cde8a;
+    --kpurple-a8: #ff21e1b3;
+    --kpurple-a9: #fe2be0d6;
+    --kpurple-a10: #ff33e2be;
+    --kpurple-a11: #ff7bf0;
+    --kpurple-a12: #ffc9f8;
+  
+    --kpurple-contrast: #fff;
+    --kpurple-surface: #370c2f80;
+    --kpurple-indicator: #d827bf;
+    --kpurple-track: #d827bf;
+  }
+  
+  @supports (color: color(display-p3 1 1 1)) {
+    @media (color-gamut: p3) {
+      .dark, .dark-theme {
+        --kpurple-1: oklch(17.8% 0.0273 335);
+        --kpurple-2: oklch(20.5% 0.0491 335);
+        --kpurple-3: oklch(26% 0.0959 335);
+        --kpurple-4: oklch(29.9% 0.1529 335);
+        --kpurple-5: oklch(33.8% 0.1633 335);
+        --kpurple-6: oklch(38.9% 0.1681 335);
+        --kpurple-7: oklch(45.9% 0.187 335);
+        --kpurple-8: oklch(54.5% 0.2271 335);
+        --kpurple-9: oklch(61.7% 0.2521 335);
+        --kpurple-10: oklch(57.5% 0.2271 335);
+        --kpurple-11: oklch(78.9% 0.2521 335);
+        --kpurple-12: oklch(90.5% 0.0919 335);
+  
+        --kpurple-a1: color(display-p3 0.9608 0 0.7804 / 0.022);
+        --kpurple-a2: color(display-p3 0.9922 0 0.8745 / 0.068);
+        --kpurple-a3: color(display-p3 1 0.0196 0.9059 / 0.164);
+        --kpurple-a4: color(display-p3 0.9961 0 0.9059 / 0.257);
+        --kpurple-a5: color(display-p3 1 0.0314 0.9137 / 0.311);
+        --kpurple-a6: color(display-p3 0.9961 0.1059 0.9255 / 0.379);
+        --kpurple-a7: color(display-p3 1 0.2196 0.9255 / 0.488);
+        --kpurple-a8: color(display-p3 1 0.2471 0.9333 / 0.639);
+        --kpurple-a9: color(display-p3 1 0.2784 0.9294 / 0.765);
+        --kpurple-a10: color(display-p3 1 0.302 0.9373 / 0.677);
+        --kpurple-a11: color(display-p3 1 0.5451 0.9843 / 0.929);
+        --kpurple-a12: color(display-p3 0.9961 0.8196 0.9882 / 0.967);
+  
+        --kpurple-contrast: #fff;
+        --kpurple-surface: color(display-p3 0.1882 0.051 0.1725 / 0.5);
+        --kpurple-indicator: oklch(61.7% 0.2521 335);
+        --kpurple-track: oklch(61.7% 0.2521 335);
+      }
+    }
+  }

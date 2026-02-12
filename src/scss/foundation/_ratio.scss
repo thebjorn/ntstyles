@@ -1,0 +1,19 @@
+@use "../atoms" as *;
+
+@layer yoda-layout {
+
+    :root {
+
+        @each $ratio, $value in $aspect-ratios {
+            --ratio-#{$ratio}: #{$value};
+        }
+
+    }
+
+    @each $ratio, $value in $aspect-ratios {
+        .ar-#{$ratio} {
+            aspect-ratio: var(--ratio-#{$ratio});
+        }
+    }
+
+}

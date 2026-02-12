@@ -1,0 +1,197 @@
+---
+title: table
+icon: fa-table
+done: 20
+loc: 05/components/table
+published: false
+date: 2025-10-19
+---
+
+# <i class="fa-thin fa-fw {icon}"></i> {title}
+
+<DocumentationStatus {done} />
+
+
+
+Tables are used to display structured data in rows and columns.
+
+## Basic Table
+
+<div class='sample'>
+<table>
+    <thead>
+        <tr>
+            <th>Header 1</th>
+            <th>Header 2</th>
+            <th>Header 3</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Cell A</td>
+            <td>Cell B</td>
+            <td>Cell C</td>
+        </tr>
+        <tr>
+            <td>Cell D</td>
+            <td>Cell E</td>
+            <td>Cell F</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+
+```html
+<table>
+    <thead>
+        <tr>
+            <th>Header 1</th>
+            <th>Header 2</th>
+            <th>Header 3</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Cell A</td>
+            <td>Cell B</td>
+            <td>Cell C</td>
+        </tr>
+        <tr>
+            <td>Cell D</td>
+            <td>Cell E</td>
+            <td>Cell F</td>
+        </tr>
+    </tbody>
+</table>
+```
+
+## Striped Table
+
+Add the `striped` class to a table for alternating row colors.
+
+<div class='sample'>
+<table class='striped'>
+    <thead>
+        <tr>
+            <th>Header 1</th>
+            <th>Header 2</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Row 1, A</td>
+            <td>Row 1, B</td>
+        </tr>
+        <tr>
+            <td>Row 2, A</td>
+            <td>Row 2, B</td>
+        </tr>
+        <tr>
+            <td>Row 3, A</td>
+            <td>Row 3, B</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+
+```html
+<table class="striped">
+    <thead>
+        <tr>
+            <th>Header 1</th>
+            <th>Header 2</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Row 1, A</td>
+            <td>Row 1, B</td>
+        </tr>
+        <tr>
+            <td>Row 2, A</td>
+            <td>Row 2, B</td>
+        </tr>
+        <tr>
+            <td>Row 3, A</td>
+            <td>Row 3, B</td>
+        </tr>
+    </tbody>
+</table>
+```
+
+## Table Captions
+
+Use the `<caption>` element to add a label to your table.
+
+<div class='sample'>
+<table>
+    <caption>Monthly Data</caption>
+    <thead>
+        <tr>
+            <th>Month</th>
+            <th>Value</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>January</td>
+            <td>123</td>
+        </tr>
+        <tr>
+            <td>February</td>
+            <td>456</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+
+```html
+<table>
+    <caption>Monthly Data</caption>
+    <thead>
+        <tr>
+            <th>Month</th>
+            <th>Value</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>January</td>
+            <td>123</td>
+        </tr>
+        <tr>
+            <td>February</td>
+            <td>456</td>
+        </tr>
+    </tbody>
+</table>
+```
+
+## Styling and Customization
+
+- All tables are full-width and collapse borders by default.
+- Use `<thead>`, `<tbody>`, and `<th>` for structured headers and accessibility.
+- The `striped` modifier alternates background colors for even rows.
+- Table headers and body inherit surface colors from the active theme.
+- Add a `<caption>` for context above the table.
+
+<Note>
+This table component follows the Yoda theme and uses customizable CSS variables for coloring, borders, and padding. Refer to the source SCSS for further customization and advanced features.
+</Note>
+
+
+
+
+
+
+<script>
+    import Note from '$lib/Note.svelte'
+    import DocumentationStatus from '$lib/DocumentationStatus.svelte'
+</script>
+
+
+<style>
+    /* site styles in packages/styles/src/routes/site.scss */
+    /* add page styles here */
+    /* ------------------------------------------------------------ */
+</style>

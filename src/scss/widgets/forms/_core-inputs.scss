@@ -1,0 +1,96 @@
+@layer yoda-forms {
+
+    form {
+        // --input-border-color: var(--border-color);
+        // --input-border-width: var(--border-width);
+        // --input-border-radius: var(--border-radius);
+        // --input-focus-outline-color: var(--focus-outline-color);
+        // --input-focus-outline-width: var(--focus-outline-width);
+        // --input-focus-outline-offset: var(--focus-outline-offset);
+    }
+
+    input, select, textarea {
+        border:        var(--input-border-color, var(--border-color)) solid var(--input-border-width, var(--border-width));
+        // border:        var(--input-border-color) solid var(--input-border-width);
+        border-radius: var(--radius-field, var(--border-radius));
+        // padding:       calc(var(--p1) + 1px) var(--p2);
+        padding:       var(--p1) var(--p2);
+        color:         var(--text-color);
+
+        &:focus-visible {
+            outline: var(--input-focus-outline-width, var(--focus-outline-width)) solid var(--input-focus-outline-color, var(--focus-outline-color));
+            outline-offset: var(--input-focus-outline-offset, var(--focus-outline-offset));
+
+            &:invalid {
+                // the border is pretty thin by default so make the focus ring 
+                // have the warning color when the input is invalid
+                --input-focus-outline-color: var(--warning-9);
+            }
+        }
+
+        &:invalid {
+            --input-border-color: var(--warning-9);
+        }
+    }
+
+    input[type="date"] {
+        padding-block: calc(var(--p1) - 1px);
+    }
+
+    @for $i from 1 through 9 {
+        [maxlength="#{$i}"] {
+            width: #{$i + 1}rem;
+        }
+    }
+
+    // If the validation function has been ran, the validated class should be added
+    // to the input element.
+    //
+    // The border class means that the validation state should be shown by the border
+    // color.
+    .validated.border {
+        &:invalid {
+            --input-border-color: var(--warning-9);
+            // --input-border-width: 2px;
+        }
+        &:valid {
+            --input-border-color: var(--success-9);
+        }
+    }
+
+    input[type="color"] {
+        padding:       revert;
+        width:         2rem;
+        height:        2rem;
+        box-sizing:    content-box;
+    }
+
+    select[multiple] {
+        padding-top:    0;
+        padding-bottom: 0;
+
+        option:first-child {
+            padding-top: var(--p1);
+        }
+    }
+
+    option {
+        margin-inline: calc(-1 * var(--p2));
+        padding:       var(--p1) var(--p2);
+
+        &:first-child {
+            margin-top: 0;
+        }
+    }
+
+    optgroup {
+        margin-inline: calc(-2 * var(--p2));
+        padding:       var(--p1) calc(2 * var(--p2));
+
+        option {
+            padding-left:  var(--p2);
+            padding-right: var(--p1);
+        }
+    }
+
+}
