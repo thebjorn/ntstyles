@@ -86,7 +86,8 @@ Props `--gradient-{n}` and `--on-gradient-{n}`, classes `.gradient-{n}`.
 
     let last_gradient = $state();
     const toggle_gradient = (cls) => {
-        const el = document.querySelector('.mini-appshell>.content');
+        const el = document.querySelector('main.content');
+        if (!el) return;
         if (last_gradient && last_gradient !== cls) el.classList.remove(last_gradient);
         el.classList.toggle(cls);
         last_gradient = cls;

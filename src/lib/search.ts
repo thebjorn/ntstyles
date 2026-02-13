@@ -1,70 +1,104 @@
-import Index from './flexsearch'
-// import posts.json
-import posts from '../routes/search.json/posts.json'
+/**
+ * AI-powered semantic search using OpenAI embeddings
+ */
 
-let posts_index: Index
-
-
-export function create_doc_index(data: unknown[]) {
-    // create the posts index
-    posts_index = new Index({ tokenize: 'forward' })
-
-    data.forEach((post, i) => {
-        // index the title and content together
-        const item = `${post.title} ${post.content}`
-        // add the item to the index 👍️
-        posts_index && posts_index.add(i, item)
-    })
-
-    return posts_index
+type DocEmbedding = {
+    slug: string
+    title: string
+    category: string
+    embedding: number[]
 }
 
-
-export function search_posts_index(term: string) {
-    const match = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-    const results = posts_index.search(match)
-    return results
-        .map(i => posts[i])
-        .map(({slug, title, content}) => ({
-            slug,
-            title: replaceTextWithMarker(title, match),
-            content: getMatches(content, match)
-        }))
+type SearchResult = {
+    slug: string
+    title: string
+    category: string
+    score: number
 }
 
-function getMatches(text: string, searchTerm: string, limit = 1) {
-    // create dynamic regex 😎
-    const regex = new RegExp(searchTerm, 'gi')
-    // word indexes
-    const indexes = []
-    // matches count
-    let matches = 0
-    // current match in loop
-    let match
+let doc_embeddings: DocEmbedding[] = []
 
-    while ((match = regex.exec(text)) !== null && matches < limit) {
-        // push that shit
-        indexes.push(match.index)
-        // increment matches
-        matches++
+
+/**
+ * Load pre-computed document embeddings from server
+ */
+export const load_embeddings = async (): Promise<void> => {
+    const response = await fetch('/embeddings.json')
+    if (!response.ok) {
+        throw new Error('Failed to load embeddings')
     }
-
-    // take the word index...
-    return indexes.map((index) => {
-        // go back 20 characters
-        const start = index - 20
-        // go forward 80 characters
-        const end = index + 80
-        // yoink the text
-        const excerpt = text.substring(start, end).trim()
-        // return excerpt 🤝
-        return `...${replaceTextWithMarker(excerpt, searchTerm)}...`
-    })
+    doc_embeddings = await response.json()
 }
 
-function replaceTextWithMarker(text: string, match: string) {
-    // create dynamic regex 😎
-    const regex = new RegExp(match, 'gi')
-    // preserves the text casing 🤙
-    return text.replaceAll(regex, (match) => `<mark>${match}</mark>`)
+
+/**
+ * Compute cosine similarity between two vectors
+ */
+const cosine_similarity = (a: number[], b: number[]): number => {
+    let dot = 0
+    let mag_a = 0
+    let mag_b = 0
+    
+    for (let i = 0; i < a.length; i++) {
+        dot += a[i] * b[i]
+        mag_a += a[i] * a[i]
+        mag_b += b[i] * b[i]
+    }
+    
+    return dot / (Math.sqrt(mag_a) * Math.sqrt(mag_b))
+}
+
+
+/**
+ * Search documents using semantic similarity
+ */
+export const search_docs = async (query: string, limit = 10): Promise<SearchResult[]> => {
+    if (!query.trim()) {
+        return []
+    }
+    
+    if (doc_embeddings.length === 0) {
+        console.warn('Embeddings not loaded yet')
+        return []
+    }
+    
+    // Get query embedding from server
+    const response = await fetch('/api/embed', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query })
+    })
+    
+    if (!response.ok) {
+        console.error('Failed to get query embedding')
+        return []
+    }
+    
+    const { embedding: query_embedding } = await response.json()
+    
+    if (!query_embedding) {
+        console.error('No embedding returned')
+        return []
+    }
+    
+    // Compute similarities and rank
+    const results = doc_embeddings
+        .map(doc => ({
+            slug: doc.slug,
+            title: doc.title,
+            category: doc.category,
+            score: cosine_similarity(query_embedding, doc.embedding)
+        }))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, limit)
+    
+    return results
+}
+
+
+/**
+ * Check if embeddings are loaded
+ */
+export const is_ready = (): boolean => {
+    return doc_embeddings.length > 0
 }

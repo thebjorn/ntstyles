@@ -2,11 +2,9 @@
 
 This file provides guidance when working with code in this package.
 
-This file extends and overrides the default AGENTS.md file in the root of the repository.
-
 ## Package Overview
 
-This is the **styles** package - the Yerbu design system. It provides SCSS styles, design tokens, and theme definitions used across the project. The package also includes a SvelteKit-based preview application for viewing themes and documentation.
+This is the **@norsktest/ntstyles** package - the Yerbu design system. It provides SCSS styles, design tokens, and theme definitions used across the project. The package also includes a SvelteKit-based preview application for viewing themes and documentation.
 
 ## Commands
 
@@ -25,6 +23,9 @@ pnpm lint:style:fix   # Auto-fix lint issues
 # Documentation
 pnpm docs             # Generate TypeDoc documentation
 pnpm docs:watch       # Watch mode
+
+# Search embeddings
+OPENAI_API_KEY=xxx pnpm generate:embeddings  # Regenerate search embeddings
 ```
 
 ## Architecture
@@ -114,6 +115,16 @@ Defaults are omitted from token names (e.g., `selected-text-hover` not `selected
 
 - `$css` → `./src/scss`
 - `$routes` → `./src/routes`
+
+### Search System
+
+The documentation site uses AI-powered semantic search with OpenAI embeddings:
+
+- **Pre-computed embeddings**: All docs are embedded via `text-embedding-3-small` and stored in `src/routes/embeddings.json/embeddings.json`
+- **Runtime query embedding**: User queries hit `/api/embed` which calls OpenAI to vectorize the search term
+- **Client-side ranking**: Cosine similarity computed in-browser against all document embeddings
+- **Key files**: `src/lib/search.ts` (core logic), `src/lib/SearchBox.svelte` (UI), `scripts/generate-embeddings.js` (build script)
+- **Requires**: `OPENAI_API_KEY` environment variable for both embedding generation and runtime search
 
 ## Stylelint Rules
 

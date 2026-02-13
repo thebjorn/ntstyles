@@ -1,8 +1,8 @@
 <script lang="ts">
     import { slide } from 'svelte/transition'
-	import { create_doc_index, search_posts_index } from '$lib/search.ts'
-    import { afterNavigate } from '$app/navigation';
-    import { onMount } from 'svelte';
+    import { load_embeddings, search_docs, is_ready } from '$lib/search'
+    import { afterNavigate } from '$app/navigation'
+    import { onMount } from 'svelte'
 
     let {
         class: className = '',
@@ -10,22 +10,58 @@
     } = $props()
 
     let search_button_style = $state('')
-    type SearchState = 'loading' | 'ready'
-	let search: SearchState = $state('loading')
-	let term = $state('')
+    type SearchState = 'loading' | 'ready' | 'error'
+    let search: SearchState = $state('loading')
+    let term = $state('')
     let searching = $state(false)
+    let is_searching = $state(false)
+    let results: Array<{ slug: string; title: string; category: string; score: number }> = $state([])
     
-	onMount(async () => {
-        // get the posts
-		const posts = await fetch('/search.json').then((res) => res.json())
-		// create search index
-        create_doc_index(posts)
-        // we're in business 🤝
-		search = 'ready'
-	})
+    // Debounce timer
+    let debounce_timer: ReturnType<typeof setTimeout> | null = null
+    
+    onMount(async () => {
+        try {
+            await load_embeddings()
+            search = 'ready'
+        } catch (err) {
+            console.error('Failed to load search embeddings:', err)
+            search = 'error'
+        }
+    })
 
-    // Search results are only populated once the search index is ready
-    let results = $derived(search === 'ready' ? search_posts_index(term) : [])
+    // Debounced search function
+    const do_search = async (query: string) => {
+        if (!query.trim() || !is_ready()) {
+            results = []
+            return
+        }
+        
+        is_searching = true
+        try {
+            results = await search_docs(query, 10)
+        } catch (err) {
+            console.error('Search error:', err)
+            results = []
+        } finally {
+            is_searching = false
+        }
+    }
+
+    // Watch term changes and debounce
+    $effect(() => {
+        if (debounce_timer) {
+            clearTimeout(debounce_timer)
+        }
+        
+        if (term.trim()) {
+            debounce_timer = setTimeout(() => {
+                do_search(term)
+            }, 300)
+        } else {
+            results = []
+        }
+    })
 
     // Dialog element reference and status tracking
     let search_dialog: HTMLDialogElement | null = $state(null)
@@ -57,7 +93,6 @@
                 e.preventDefault()
                 search_dialog_status = 'closed'
                 search_dialog?.close()
-                // search_dialog?.remove()
                 searching = false
             }
         }
@@ -73,8 +108,6 @@
         search_dialog_status = 'closed'
         searching = false
     })
-    // onclose={() => {search_dialog_status = 'closed'; searching = false;}}
-    // open={searching} 
 
 </script>
 
@@ -92,7 +125,7 @@
                 <input
                     name="q" id="q"
                     bind:value={term}
-                    placeholder="Search"
+                    placeholder="Search docs..."
                     autocomplete="off"
                     spellcheck="false"
                     type="search"
@@ -100,33 +133,50 @@
                 >
             </form>
 
-            {#if results.length > 0}
-                <div class="results" transition:slide={{ y: 100 }}>
+            {#if is_searching}
+                <div class="searching-indicator">
+                    <i class="fa fa-spinner fa-spin"></i> Searching...
+                </div>
+            {:else if results.length > 0}
+                <div class="results" transition:slide={{ duration: 200 }}>
                     <ul>
                         {#each results as result}
                             <li>
                                 <a href="/styledocs/{result.slug}">
-                                    {@html result.title}
+                                    {result.title}
                                 </a>
-                                <p>{@html result.content}</p>
+                                <p class="result-meta">
+                                    <span class="category">{result.category}</span>
+                                    <span class="score">{(result.score * 100).toFixed(0)}% match</span>
+                                </p>
                             </li>
                         {/each}
                     </ul>
                 </div>
+            {:else if term.trim()}
+                <div class="no-results">
+                    No results found for "{term}"
+                </div>
             {/if}
+        </div>
+    {:else if search === 'error'}
+        <div class="search-error">
+            <p>Failed to load search. Please refresh the page.</p>
+        </div>
+    {:else}
+        <div class="search-loading">
+            <i class="fa fa-spinner fa-spin"></i> Loading search...
         </div>
     {/if}
 </dialog>
 
 <form onsubmit={(e) => {
     e.preventDefault()
-    // toggle_search()
 }}>
     <div class="icon-input">
         <span class="icon icon-before"><i class="fa fa-search"></i></span>
         <input type="text" placeholder="Search" name="q" id="q2" 
                onfocus={(e) => {
-                    // e.preventDefault()
                     toggle_search()
                }}
                class:search-open={search_dialog_status === 'open'} >
@@ -135,26 +185,8 @@
         </span>
     </div>
 </form>
-<!-- <button class="search-button bg-white {className}" title="Search" {style}
-        class:search-open={search_dialog_status === 'open'} 
-        onclick={() => toggle_search()}>
-    <i class="fa fa-search"></i> search_ <span class="shortcut"><kbd>CTRL + K</kbd></span>
-</button> -->
 
 <style lang="scss">
-
-    // button.search-button {
-    //     border: var(--border-solid-neutral);
-    //     border-radius: var(--radius-round);
-    //     padding-block: var(--p1);
-    //     padding-inline: var(--p2);
-    //     color: var(--text-color-shy);
-    //     font-size: var(--font-size-sm);
-    // }
-
-    // :global(body[data-nav="closed"]) button.search-button .shortcut {
-    //     display: none;
-    // }
 
     input[type="search"] {
         width: 50vw;
@@ -176,6 +208,58 @@
         border: 1px solid #999;
         padding: var(--p4);
         border-radius: 0;
+        
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        li {
+            padding: var(--p2) 0;
+            border-bottom: 1px solid var(--neutral-border);
+            
+            &:last-child {
+                border-bottom: none;
+            }
+        }
+        
+        a {
+            font-weight: 500;
+            color: var(--link-color);
+            text-decoration: none;
+            
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+        
+        .result-meta {
+            font-size: var(--text-xs);
+            color: var(--text-color-shy);
+            margin: var(--m1) 0 0 0;
+            display: flex;
+            gap: var(--g2);
+        }
+        
+        .category {
+            background: var(--neutral-bg);
+            padding: 0 var(--p1);
+            border-radius: var(--radius-sm);
+        }
+        
+        .score {
+            opacity: 0.7;
+        }
+    }
+    
+    .searching-indicator,
+    .no-results,
+    .search-error,
+    .search-loading {
+        padding: var(--p4);
+        text-align: center;
+        color: var(--text-color-shy);
     }
 
     dialog[open] {
@@ -197,10 +281,6 @@
         transition-behavior: allow-discrete;
     }
 
-    /*   Before-open state  */
-    /* Needs to be after the previous dialog[open] rule to take effect,
-       as the specificity is the same 
-    */
     @starting-style {
 
         dialog[open] {
@@ -218,22 +298,9 @@
             display 0.7s allow-discrete,
             overlay 0.7s allow-discrete,
             background-color 0.7s;
-        /* Equivalent to
-        transition: all 0.7s allow-discrete; */
     }
 
     dialog[open]::backdrop {
        background-color: rgb(0 0 0 / 35%);
     }
-
-    /* This starting-style rule cannot be nested inside the above selector
-       because the nesting selector cannot represent pseudo-elements. 
-    */
-/* 
-    @starting-style {
-
-        dialog[open]::backdrop {
-            background-color: rgb(0 0 0 / 0%);
-        }
-    } */
 </style>

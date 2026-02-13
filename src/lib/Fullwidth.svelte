@@ -7,7 +7,6 @@
     } = $props();
 
     let height = $state();
-    $inspect(height);
 </script>
 
 {#if debug} {height}px {/if}

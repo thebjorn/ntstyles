@@ -4,13 +4,8 @@
     "version": "0.1.0",
     "type": "module",
     "dependencies": {
-        "flexsearch": "^0.8.212",
         "js-beautify": "^1.15.4",
-        "mongodb": "^7.1.0",
-        "pg-promise": "^12.6.1",
-        "redis": "^5.10.0",
-        "remove-markdown": "^0.6.3",
-        "sqlite3": "^5.1.7"
+        "remove-markdown": "^0.6.3"
     },
     "devDependencies": {
         "@sveltejs/adapter-auto": "^7.0.1",
@@ -64,6 +59,7 @@
     "scripts": {
         "build": "vite build",
         "dev": "vite dev --port 5189",
+        "generate:embeddings": "node scripts/generate-embeddings.js",
         "docs": "typedoc --options typedoc.json",
         "docs:watch": "typedoc --options typedoc.json --watch",
         "lint": "pnpm lint:style",
