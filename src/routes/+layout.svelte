@@ -100,7 +100,7 @@
     // Navigation
     //
     type Category = keyof typeof pages
-    const categories = [...(new Set(Object.keys(data.pages).map(p => p.split('/')[0] as Category)))].toSorted()
+    const categories = $derived([...(new Set(Object.keys(pages).map(p => p.split('/')[0] as Category)))].toSorted())
 
 
     let appshell_width = $state(0)

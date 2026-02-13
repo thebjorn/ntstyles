@@ -3,7 +3,6 @@
         size = 100,
         color = 'currentColor'
     } = $props()
-    console.log("GridIcon", size, color)
 </script>
 
 <!--Original design: https://pro.fiverr.com/freelancers/raufnohani-->

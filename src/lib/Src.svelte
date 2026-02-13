@@ -1,9 +1,9 @@
 <script lang="ts">
     let {
-        src,
+        src: src_prop,
         inline = false,
     } = $props();
-    if (typeof src === 'string') src = [src];
+    let src = $derived(typeof src_prop === 'string' ? [src_prop] : src_prop);
     const scss_root = 'vscode://file/srv/lib/tilly/packages/styles/src/scss/'
 </script>
 

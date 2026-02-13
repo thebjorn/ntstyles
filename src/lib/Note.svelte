@@ -23,12 +23,6 @@
         children
     }: NoteProps = $props()
 
-    let columns = ['2rem']
-    if (msg && type !== 'todo') {
-        columns.push('4rem')
-    }
-    columns.push('1fr')
-
     const icons: Record<string, string> = {
         info: 'fa-solid fa-circle-info',
         warning: 'fa-solid fa-exclamation-triangle',
@@ -52,13 +46,18 @@
         todo: 'mint',
     }
 
-    if (type && !color) {
-        color = type_colors[type]
-    }
+    let resolved_color = $derived(type && !color ? (type_colors[type] ?? '') : color)
+
+    let columns = $derived.by(() => {
+        let cols = ['2rem']
+        if (msg && type !== 'todo') cols.push('4rem')
+        cols.push('1fr')
+        return cols
+    })
 </script>
 
 <blockquote style="grid-template-columns: {columns.join(' ')}"
-        data-accent-color={color} 
+        data-accent-color={resolved_color} 
         class="note {type}">
     <i class="fa-fw {icons[type]}"></i>
     {#if msg}

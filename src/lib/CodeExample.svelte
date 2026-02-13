@@ -42,7 +42,8 @@ A component that shows both the implementation and the code example to avoid dup
             .replace(/\n+/g, '\n')                      // remove multiple newlines
             .replace(/\<hr(.*?)>/g, '\n$&\n')           // add newlines before and after <hr> tags
     }
-    let _code = $state(code)
+    let _impl_code = $state('')
+    let _code = $derived(code || _impl_code)
     let htmlcode = $derived(
         Prism.highlight(
             beautify[language](
@@ -53,14 +54,8 @@ A component that shows both the implementation and the code example to avoid dup
         )
     )
 
-    // setTimeout(() => {
-    //     src?.classList.remove('initial')
-    //     impl?.classList.remove('initial')
-    //     splitpanel?.reset()
-    // }, 1000)
-
     $effect(() => {
-        _code = code || (impl?.innerHTML ?? '')
+        _impl_code = impl?.innerHTML ?? ''
     })
 </script>
 

@@ -10,10 +10,10 @@
         text,
     } = $props()
 
-    const words = text.split(' ')
+    let words = $derived(text.split(' '))
     let width = $state(900);
 
-    let lines = $state({
+    let lines = $derived({
         ascent,
         cap_height,
         x_height,

@@ -55,10 +55,10 @@ color - which will be the `at`th (default 9th) color.
     //     console.log('linear_fn', i, linear_fn(i))
     // }
 
-    const mixfn = {
+    const mixfn = $derived({
         'radix': radix_fn,
         'linear': linear_fn,
-    }[fn]
+    }[fn])
 
     type Color = {
         num: number;

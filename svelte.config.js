@@ -10,6 +10,18 @@ const mdsvex_options = {
 	},
 }
 
+/** Replace deprecated `<script context="module">` with `<script module>` in mdsvex output */
+const fix_mdsvex_module_script = {
+	markup: ({ content, filename }) => {
+		if (filename?.endsWith('.svx') || filename?.endsWith('.md')) {
+			const fixed = content.replace('<script context="module">', '<script module>')
+			if (fixed !== content) {
+				return { code: fixed }
+			}
+		}
+	}
+}
+
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
 	extensions: ['.svelte', '.md', '.svx'],
@@ -27,7 +39,8 @@ const config = {
 	},
 	preprocess: [
 		sveltePreprocess({scss: true}),
-		mdsvex(mdsvex_options)
+		mdsvex(mdsvex_options),
+		fix_mdsvex_module_script,
 	],
 	vitePlugin: {
 		inspector: {

@@ -71,7 +71,7 @@ words per paragraph, and returns a string of lorem ipsum text.
         });
     }
 
-    let text = generate_lorem(paragraphs, words);
+    let text = $derived(generate_lorem(paragraphs, words));
 </script>
 
 {#each text as paragraph}
