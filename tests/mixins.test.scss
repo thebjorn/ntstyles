@@ -1,0 +1,85 @@
+@use "true" as *;
+@use "mixins";
+
+@include test-module("mq()") {
+    @include test("generates min-width media query for xs") {
+        @include assert {
+            @include output {
+                @include mixins.mq(xs) {
+                    width: 100%;
+                }
+            }
+            @include expect {
+                @media (min-width: 360px) {
+                    width: 100%;
+                }
+            }
+        }
+    }
+
+    @include test("generates min-width media query for lg") {
+        @include assert {
+            @include output {
+                @include mixins.mq(lg) {
+                    width: 100%;
+                }
+            }
+            @include expect {
+                @media (min-width: 1024px) {
+                    width: 100%;
+                }
+            }
+        }
+    }
+}
+
+@include test-module("mq-max()") {
+    @include test("generates max-width media query for xs") {
+        @include assert {
+            @include output {
+                @include mixins.mq-max(xs) {
+                    width: 100%;
+                }
+            }
+            @include expect {
+                @media (max-width: 359.9px) {
+                    width: 100%;
+                }
+            }
+        }
+    }
+}
+
+@include test-module("cq()") {
+    @include test("generates min-width container query for sm") {
+        @include assert {
+            @include output {
+                @include mixins.cq(sm) {
+                    width: 100%;
+                }
+            }
+            @include expect {
+                @container (min-width: 319.9px) {
+                    width: 100%;
+                }
+            }
+        }
+    }
+}
+
+@include test-module("cq-max()") {
+    @include test("generates max-width container query for sm") {
+        @include assert {
+            @include output {
+                @include mixins.cq-max(sm) {
+                    width: 100%;
+                }
+            }
+            @include expect {
+                @container (max-width: 320px) {
+                    width: 100%;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,38 @@
+@use "true" as *;
+@use "contrast" as apca;
+
+@include test-module("contrast()") {
+    @include test("black on white returns high positive contrast") {
+        $result: apca.contrast(black, white);
+        @include assert-true($result > 100, "Expected > 100, got #{$result}");
+    }
+
+    @include test("white on black returns high negative contrast") {
+        $result: apca.contrast(white, black);
+        @include assert-true($result < -100, "Expected < -100, got #{$result}");
+    }
+
+    @include test("same color returns 0") {
+        @include assert-equal(apca.contrast(gray, gray), 0);
+    }
+
+    @include test("mid-gray on white returns moderate positive value") {
+        $result: apca.contrast(gray, white);
+        @include assert-true($result > 0, "Expected > 0, got #{$result}");
+        @include assert-true($result < 80, "Expected < 80, got #{$result}");
+    }
+}
+
+@include test-module("recommend-text-color()") {
+    @include test("returns black for white background") {
+        @include assert-equal(apca.recommend-text-color(white), black);
+    }
+
+    @include test("returns white for black background") {
+        @include assert-equal(apca.recommend-text-color(black), white);
+    }
+
+    @include test("returns white for dark blue background") {
+        @include assert-equal(apca.recommend-text-color(#1a1a6e), white);
+    }
+}

@@ -11,11 +11,12 @@
         <style>
             rect, line {
                 fill: none;
-                stroke: currentColor;
+                stroke: currentcolor;
                 stroke-linecap: round;
                 stroke-linejoin: round;
                 stroke-width: 1.5px;
             }
+
             .submit {
                 stroke-width: .75px;
                 fill: var(--submit-color, var(--primary-9, #4EC244));

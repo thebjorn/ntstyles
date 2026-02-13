@@ -15,6 +15,10 @@ pnpm dev              # Runs on port 5189
 # Build
 pnpm build
 
+# Testing
+pnpm test             # Run SCSS unit tests
+pnpm test:watch       # Watch mode
+
 # Linting
 pnpm lint             # Runs stylelint
 pnpm lint:style       # Same as above

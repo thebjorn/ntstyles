@@ -20,6 +20,7 @@
         "prismjs": "^1.30.0",
         "rollup-plugin-visualizer": "^6.0.5",
         "sass": "^1.97.3",
+        "sass-true": "^10.1.0",
         "sassdoc": "^2.7.4",
         "stylelint": "^17.2.0",
         "stylelint-config-recommended-scss": "^17.0.0",
@@ -30,7 +31,8 @@
         "typedoc": "^0.28.16",
         "vite": "^7.3.1",
         "vite-plugin-devtools-json": "^1.0.0",
-        "vite-plugin-svelte-inspector": "^0.2.1"
+        "vite-plugin-svelte-inspector": "^0.2.1",
+        "vitest": "^4.0.18"
     },
     "exports": {
         ".": {
@@ -59,6 +61,8 @@
         "**/*.css"
     ],
     "scripts": {
+        "test": "vitest run",
+        "test:watch": "vitest",
         "build": "vite build",
         "dev": "vite dev --port 5189",
         "generate:embeddings": "node scripts/generate-embeddings.js",

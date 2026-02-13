@@ -245,6 +245,7 @@
 
 
     /* top header */
+
     header.appshell-header {
         display: flex;
         justify-content: space-between;
@@ -279,15 +280,19 @@
     }
 
     .appshell:not(.nav-visible) {
+
         .main-container {
             grid-column: 1 / 3;
         }
     }
 
     @media (min-width: 1200px) {
+
         .appshell {
             grid-template-columns: var(--left-nav-width) 1fr;
+
             .left-wrapper { display: block; }
+
             .center-wrapper { grid-column: -2 / -1; }
         }
     }
@@ -297,7 +302,9 @@
         .appshell {
             margin-inline: calc((100vw - 1970px) / 2);
             grid-template-columns: var(--left-nav-width) minmax(0, 1fr) var(--right-nav-width);
+
             .center-wrapper { grid-column: 2; }
+
             .right-wrapper { display: block; }  
         }
 

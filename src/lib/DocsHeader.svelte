@@ -44,6 +44,7 @@
         //     color: var(--neutral-11) !important;
         // }
     }
+
     .loc {
         color: var(--primary-8);
     }

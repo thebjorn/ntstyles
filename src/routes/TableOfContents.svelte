@@ -46,7 +46,6 @@
             li {
                 margin-block: 0;
                 padding-block: 2px;
-                padding-left: 1rem;
                 border-left: 6px solid var(--gray-3);
                 padding-left: calc(1rem - 6px);
 
