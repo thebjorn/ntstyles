@@ -68,7 +68,7 @@ $line-heights: (
 );
 
 
-@layer yoda-core {
+@layer ntstyles-core {
 
     :root {
         --font-sans: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell,
@@ -163,7 +163,7 @@ $line-heights: (
     }
 }
 
-@layer yoda-typography {
+@layer ntstyles-typography {
     .letter-spacing\:normal { letter-spacing: 0;}
     .letter-spacing\:wide { letter-spacing: 0.025em;}
     .letter-spacing\:wider { letter-spacing: 0.05em;}

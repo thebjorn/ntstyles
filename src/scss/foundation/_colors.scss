@@ -1,6 +1,6 @@
 @use '../atoms/color-names' as *;
 
-@layer yoda-utils {
+@layer ntstyles-utils {
 
     @each $color in $defined-colors {
         @for $i from 1 through 5 {

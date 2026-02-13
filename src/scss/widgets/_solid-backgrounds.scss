@@ -34,7 +34,7 @@ $all-colors: list.append($solid-colors, $theme-colors);
 
 $color-stop: 9;
 
-@layer yoda-colors {
+@layer ntstyles-colors {
 
 
     @each $colorname in $theme-colors {

@@ -1,6 +1,6 @@
 @use "../atoms/mixins" as *;
 
-@layer yoda-components {
+@layer ntstyles-components {
     .modal {
         --modal-maxwidth: 800px;
         --modal-backdrop-background: rgba(0, 0, 0, 0.3);
@@ -11,7 +11,7 @@
         max-width: var(--modal-maxwidth);
 
         &::backdrop {
-            background: var(--modal-backdrop-background)
+            background: var(--modal-backdrop-background);
         }
     }
 
@@ -33,7 +33,7 @@
         top: 0;
         right: 0;
         cursor: pointer;
-        padding: var(--p3)
+        padding: var(--p3);
     }
 
     

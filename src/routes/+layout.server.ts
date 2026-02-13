@@ -13,5 +13,6 @@ export const load: LayoutServerLoad = async () => {
 
     return {
         pages,
+        workspace_root: process.cwd().replace(/\\/g, '/'),
     }
 }

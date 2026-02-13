@@ -32,10 +32,10 @@ $padding: (
 
 }
 
-// utility classes should override all other yoda classes (see src/scss/_layerdefs.scss)
-@layer yoda-utils {
+// utility classes should override all other ntstyles classes (see src/scss/_layerdefs.scss)
+@layer ntstyles-utils {
 
-    .yoda-block {
+    .ntstyles-block {
         margin-block: var(--block-margin);
         margin-inline: var(--block-indent);
     }

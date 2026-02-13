@@ -2,13 +2,14 @@
 @use "sass:color";
 @use "sass:meta";
 
-// -------------------
-//
-// Sass APCA
-//
-// Implementation of the [Accessible Perceptual Contrast Algorithm (APCA)](https://git.apcacontrast.com/) for the WCAG 3.0 specification.
-//
-// -------------------
+/// -------------------
+///
+/// Sass APCA
+///
+/// Implementation of the [Accessible Perceptual Contrast Algorithm (APCA)](https://git.apcacontrast.com/) for the WCAG 3.0 specification.
+///
+/// @group atoms
+/// -------------------
 
 // Powercurve exponents
 $_Strc:            2.4;
@@ -62,15 +63,13 @@ $_blueMultiplier:  0.072175;
     }
 }
 
-/**
- * Determine the lightness contrast of a given text and background color using the
- * APC algorithm
- *
- * @param   {color}  $textColor        Text color
- * @param   {color}  $backgroundColor  Background color
- *
- * @return  {number}                    A number between -108 and 107 representing the lightness contrast
- */
+/// Determine the lightness contrast of a given text and background color using the
+/// APCA algorithm.
+///
+/// @param {Color} $textColor - Text color
+/// @param {Color} $backgroundColor - Background color
+/// @return {Number} A number between -108 and 107 representing the lightness contrast
+/// @group atoms
 @function contrast($textColor, $backgroundColor) {
     @if (meta.type-of($textColor) != 'color') {
         @error "Type Error: apca.contrast expects a color as first argument but received #{meta.type-of($textColor)}. Please provide a valid color.";
@@ -91,16 +90,14 @@ $_blueMultiplier:  0.072175;
     }
 }
 
-/**
- * Compares contrasts of light or dark text against a given background and recommends
- * usage of the text color with the best contrast.
- *
- * @param   {color}  $backgroundColor  Background color
- * @param   {color}  $lightColor       [optional] Preferred light color, default is white
- * @param   {color}  $darkColor        [optional] Preferred dark color, default is black
- *
- * @return  {color}                    Light or dark text color, whichever provides the better contrast against the chosen background
- */
+/// Compares contrasts of light or dark text against a given background and recommends
+/// usage of the text color with the best contrast.
+///
+/// @param {Color} $backgroundColor - Background color
+/// @param {Color} $lightColor [white] - Preferred light color
+/// @param {Color} $darkColor [black] - Preferred dark color
+/// @return {Color} Light or dark text color, whichever provides the better contrast
+/// @group atoms
 @function recommend-text-color($backgroundColor, $lightColor: white, $darkColor: black) {
     @if (meta.type-of($backgroundColor) != 'color') {
         @error "Type Error: apca.recommend-text-color expects a color as first argument but received #{meta.type-of($backgroundColor)}. Please provide a valid color.";

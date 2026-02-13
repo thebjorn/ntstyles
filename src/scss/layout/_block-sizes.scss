@@ -1,6 +1,6 @@
 @use "../atoms" as *;
 
-@layer yoda-layout {
+@layer ntstyles-layout {
     :root {
         @each $size, $value in $block-sizes {
             --block-#{$size}: #{$value};

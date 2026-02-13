@@ -1,4 +1,4 @@
-@layer yoda-core {
+@layer ntstyles-core {
     :root {
         --opacity-0: 0;
         --opacity-10: 0.1;
@@ -14,7 +14,7 @@
     }
 }
 
-@layer yoda-core {
+@layer ntstyles-core {
     .opacity-0 { opacity: var(--opacity-0); }
     .opacity-10 { opacity: var(--opacity-10); }
     .opacity-20 { opacity: var(--opacity-20); }

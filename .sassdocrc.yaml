@@ -1,0 +1,12 @@
+dest: ./docs/sassdoc
+display:
+  access:
+    - public
+    - private
+groups:
+  undefined: General
+  atoms: Atoms
+  foundation: Foundation
+  themes: Themes
+  layout: Layout
+  widgets: Widgets

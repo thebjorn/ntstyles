@@ -1,42 +1,56 @@
 @use "raw-sizes" as *;
 @use "sass:map";
-/*
-Media query mixin
 
-Usage:
-
-    @include mq(xs) {
-        // styles here
-    }
-
-*/
+/// Media query mixin (min-width breakpoint)
+///
+/// @param {String} $size - Breakpoint name from $screen-sizes (xxs, xs, sm, md, lg, xl, xxl)
+/// @group atoms
+/// @example scss
+///   @include mq(xs) {
+///       // styles here
+///   }
 @mixin mq($size) {
     @media (min-width: map.get($screen-sizes, $size)) {
         @content;
     }
 }
 
+/// Media query mixin (max-width breakpoint)
+///
+/// @param {String} $size - Breakpoint name from $screen-sizes (xxs, xs, sm, md, lg, xl, xxl)
+/// @group atoms
+/// @example scss
+///   @include mq-max(xs) {
+///       // styles here
+///   }
 @mixin mq-max($size) {
     @media (max-width: map.get($screen-sizes, $size) - 0.1px) {
         @content;
     }
 }
 
-/*
-Container query mixin
-
-Usage:
-
-    @include cq(sm) {
-        // styles here
-    }
-*/
+/// Container query mixin (min-width)
+///
+/// @param {String} $size - Container size name from $container-sizes (xs, sm, md, lg, xl, xxl, xxxl)
+/// @group atoms
+/// @example scss
+///   @include cq(sm) {
+///       // styles here
+///   }
 @mixin cq($size) {
     @container (min-width: #{map.get($container-sizes, $size) - 0.1px}) {
         @content;
     }
 }
 
+/// Container query mixin (max-width)
+///
+/// @param {String} $size - Container size name from $container-sizes (xs, sm, md, lg, xl, xxl, xxxl)
+/// @group atoms
+/// @example scss
+///   @include cq-max(sm) {
+///       // styles here
+///   }
 @mixin cq-max($size) {
     @container (max-width: #{map.get($container-sizes, $size)}) {
         @content;

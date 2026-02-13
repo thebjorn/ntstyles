@@ -8,13 +8,13 @@ Files in `./src/routes` are used to display the theme preview pages.
 
 ## layers
 
-- yoda-reset
-- yoda-base
-- yoda-theme
-- yoda-forms
-- yoda-layout
-- yoda-colors
-- yoda-utils
+- ntstyles-reset
+- ntstyles-base
+- ntstyles-theme
+- ntstyles-forms
+- ntstyles-layout
+- ntstyles-colors
+- ntstyles-utils
 
 # directory structure
 

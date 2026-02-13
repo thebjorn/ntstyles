@@ -9,10 +9,14 @@ $aspect-ratios: (
     ultrawide: "18/5",
 );
 
-// base spacing unit
+/// Base spacing unit
+/// @type Length
+/// @group atoms
 $space: 0.25rem;    // 4px
 
-// for breakpoints / media queries
+/// Screen size breakpoints for media queries
+/// @type Map
+/// @group atoms
 $screen-sizes: (
     xxs: 240px,      // 15rem
     xs: 360px,       // 22.5rem
@@ -23,9 +27,10 @@ $screen-sizes: (
     xxl: 1536px      // 96rem
 );
 
-// for container sizes / grid / container queries
-// 960px / 12 = 80px
-// 80px * 4 = 320px (the smallest size where it's useful to have a grid)
+/// Container sizes for grid / container queries
+/// 960px / 12 = 80px, 80px * 4 = 320px (the smallest size where it's useful to have a grid)
+/// @type Map
+/// @group atoms
 $container-sizes: (
     xs: 160px,      // 10rem
     sm: 320px,      // 20rem
@@ -36,7 +41,9 @@ $container-sizes: (
     xxxl: 1280px,   // 80rem
 );
 
-// for content blocks (e.g. cards, panels, forms, etc.)
+/// Block sizes for content blocks (cards, panels, forms, etc.)
+/// @type Map
+/// @group atoms
 $block-sizes: (
     9xs: 4rem,      // 64px
     8xs: 6rem,      // 96px

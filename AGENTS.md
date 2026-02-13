@@ -54,19 +54,19 @@ src/scss/
 
 The project uses CSS `@layer` for specificity control:
 
-1. `yoda-reset` - CSS reset
-2. `yoda-base` - Base element styles
-3. `yoda-typography` - Font definitions
-4. `yoda-theme` - Theme variables
-5. `yoda-layout` - Layout primitives
-6. `yoda-layout-mq` - Responsive layout
-7. `yoda-colors` - Color utilities
-8. `yoda-forms-core` - Form base styles
-9. `yoda-forms` - Form components
-10. `yoda-core` - Core components
-11. `yoda-components` - UI components
-12. `yoda-utils` - Utility classes
-13. `yoda-debug` - Debug styles
+1. `ntstyles-reset` - CSS reset
+2. `ntstyles-base` - Base element styles
+3. `ntstyles-typography` - Font definitions
+4. `ntstyles-theme` - Theme variables
+5. `ntstyles-layout` - Layout primitives
+6. `ntstyles-layout-mq` - Responsive layout
+7. `ntstyles-colors` - Color utilities
+8. `ntstyles-forms-core` - Form base styles
+9. `ntstyles-forms` - Form components
+10. `ntstyles-core` - Core components
+11. `ntstyles-components` - UI components
+12. `ntstyles-utils` - Utility classes
+13. `ntstyles-debug` - Debug styles
 
 ### Import Pattern
 

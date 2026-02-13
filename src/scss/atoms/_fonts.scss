@@ -1,11 +1,13 @@
 @use "sass:map";
 @use "sass:math";
 
-// Typographic scale
-// https://www.modularscale.com/
-// https://type-scale.com/
-// https://designcode.io/typographic-scales
-// https://spencermortensen.com/articles/typographic-scale/
+/// Typographic scale
+///
+/// @link https://www.modularscale.com/
+/// @link https://type-scale.com/
+/// @link https://designcode.io/typographic-scales
+/// @link https://spencermortensen.com/articles/typographic-scale/
+/// @group atoms
 $typographic-scale-base: 1;
 $typographic-scale-minor-second: 1.067;
 $typographic-scale-major-second: 1.125;
