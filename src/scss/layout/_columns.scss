@@ -54,8 +54,7 @@ $grid-gutter-width: 1rem !default;
 
 // Generate offset classes
 @mixin make-col-offset($size, $columns: $grid-columns) {
-    $margin: if($size > 0, math.percentage(math.div($size, $columns)), 0);
-    margin-left: $margin;
+    margin-left: if(sass($size > 0): math.percentage(math.div($size, $columns)); else: 0);
 }
 
 // Base Styles

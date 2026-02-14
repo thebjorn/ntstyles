@@ -67,6 +67,7 @@ These widget files use raw hex values instead of design tokens/CSS variables:
 - [ ] `widgets/_buttons.scss:204-222` — commented-out button variants (success, danger, warning, info)
 - [ ] `widgets/forms/_forms.scss:84` — `background-color: red;` debug code left in error message styling
 - [ ] `themes/_index.scss:3` — `@forward "colors"` is commented out
+- [ ] `src/scss/layout/_columns.scss:57` — `make-col-offset` mixin had broken `if(sass(...))` syntax (fixed to standard Sass `if()`, but the mixin itself may be dead code)
 
 ## Accessibility
 
@@ -79,27 +80,30 @@ These widget files use raw hex values instead of design tokens/CSS variables:
 - [ ] `foundation/_typography.scss` — duplicate naming systems: both `xxl`/`xxxl` and `xl2`/`xl3` exist for the same sizes. Also has old `--font-size-*` variables alongside newer `--fs-*` aliases. These should be consolidated.
 - [ ] `foundation/_typography.scss:74-76` — `--font-sans` has duplicate entries (`Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans` appears twice)
 
-## CSS Distribution Size (1.4 MB compiled)
+## CSS Distribution Size
 
-The compiled `dist/ntstyles.css` is 1.4 MB (1.27 MB minified). The breakdown:
+The full compiled `dist/ntstyles.css` is 1.4 MB. A modular build system now produces smaller subsets:
 
-| Section | Lines | ~Size | % |
-|---------|-------|-------|---|
-| Color palettes (Radix + custom) | 1–9,917 | 315 KB | 22% |
-| Theme definitions (`themedefs/`) | 9,918–29,487 | 712 KB | 49% |
-| Everything else (components, layout, forms, utils) | 29,488–44,593 | 431 KB | 30% |
+| Output | Size | Contents |
+|--------|------|----------|
+| `dist/ntstyles.css` | 1,456 KB | Full build (backward-compatible) |
+| `dist/ntstyles-core.css` | 653 KB | Core — no themes, no brand colors, keeps `data-accent-color` loops |
+| `dist/themes/<name>.css` | 59–77 KB each | Per-theme CSS (11 files) |
+| `dist/colors/<brand>.css` | 16–63 KB each | Per-brand color palettes (krible, runner, finaut) |
 
-The root cause is combinatorial explosion in `themedefs/_index.scss`: 33 base colors × 50+ semantic properties × light/dark × 11 themes = ~23,000 CSS custom properties. SCSS consumers have the same problem — Sass can't tree-shake CSS custom properties.
+**SCSS entry points:** `main-core.scss` (core), `entries/theme-*.scss` (per-theme), `entries/colors-*.scss` (per-brand).
 
-- [ ] **Split themes into separate CSS files** — ship only a default/core theme in `ntstyles.css`; offer each additional theme as `dist/themes/<name>.css`. Consumers opt in.
-- [ ] **Split color palettes into per-color CSS files** — instead of all 33+ Radix palettes in the base CSS, ship `dist/colors/<color>.css`. Core file only includes palettes used by the default theme.
+**Package exports:** `./core`, `./scss/core`, `./themes/*.css`, `./colors/*.css`, `./main-core.scss`.
+
+- [x] **Split themes into separate CSS files** — `dist/themes/<name>.css` for all 11 themes
+- [x] **Split brand color palettes** — `dist/colors/krible.css`, `dist/colors/runner.css`, `dist/colors/finaut.css`
+- [x] **Provide lean SCSS entry points** — `main-core.scss` excludes themes and brand colors (55% smaller)
 - [ ] **Drop Display P3 `@supports` blocks** — remove wide-gamut color definitions (~50 KB, easy win)
-- [ ] **Provide lean SCSS entry points** — e.g. `main-core.scss` that excludes optional themes/colors, so SCSS consumers can also get smaller output
 
 ## Architecture / Organization
 
 - [ ] `pagetypes/` directory has only an empty `_index.scss` — evaluate if this directory is needed
-- [ ] `themes/` directory has 205 files (mostly radix color palettes) — consider if all radix color files are needed or if unused palettes can be pruned
+- [x] `themes/` directory has 205 files (mostly radix color palettes) — **Addressed**: radix colors grouped into `_standard.scss`, `_krible.scss`, `_runner.scss`, `_finaut.scss`; core build only includes standard colors
 - [ ] Border definitions split between `themes/_borders.scss` and layout — consolidate per the FIXME
 - [ ] `themes/_colorscheme.scss` may belong in `atoms/` per the XXX comment
 
