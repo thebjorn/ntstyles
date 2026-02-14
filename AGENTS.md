@@ -13,10 +13,11 @@ This is the **@norsktest/ntstyles** package - the Yerbu design system. It provid
 pnpm dev              # Runs on port 5189
 
 # Build
-pnpm build
+pnpm build            # SvelteKit build (preview app)
+pnpm build:css        # Compile all CSS outputs (full, core, themes, colors)
 
 # Testing
-pnpm test             # Run SCSS unit tests
+pnpm test             # Run SCSS unit tests (vitest + sass-true)
 pnpm test:watch       # Watch mode
 
 # Linting
@@ -26,6 +27,7 @@ pnpm lint:style:fix   # Auto-fix lint issues
 
 # Documentation
 pnpm docs             # Generate TypeDoc documentation
+pnpm docs:scss        # Generate SassDoc documentation
 pnpm docs:watch       # Watch mode
 
 # Search embeddings
@@ -40,19 +42,46 @@ The architecture is based on the [Sass Guidelines 7-1 pattern](https://sass-guid
 
 ```
 src/scss/
-├── main.scss         # Entry point - imports all modules in order
-├── _layerdefs.scss   # CSS @layer definitions
-├── atoms/            # Sass helpers (functions, mixins, variables) - NO CSS output
-├── foundation/       # Reset, typography, design tokens, breakpoints
-├── themes/           # Theme definitions, colors, semantic colors
-│   ├── radix-colors/ # Radix color palettes
-│   └── themedefs/    # Theme definition files
-├── layout/           # Grid system, document sections, grouping content
-├── widgets/          # UI components (buttons, cards, forms, tables)
-├── pagetypes/        # Page-specific styles
-├── utils/            # Utility classes, browser fixes, print styles
-└── vendor/           # Third-party styles (prism, etc.)
+├── main.scss           # Full entry point - imports all modules
+├── main-core.scss      # Core entry point - no themes, no brand colors
+├── _layerdefs.scss     # CSS @layer definitions
+├── atoms/              # Sass helpers (functions, mixins, variables) - NO CSS output
+├── foundation/         # Reset, typography, design tokens, breakpoints
+├── themes/             # Theme definitions, colors, semantic colors
+│   ├── _index.scss     # Full themes (all colors + all theme defs)
+│   ├── _core.scss      # Core themes (standard colors + shared utils only)
+│   ├── _defaults.scss  # :root vars, .dark vars, gradient classes
+│   ├── radix-colors/   # Radix color palettes
+│   │   ├── _index.scss     # All colors (standard + brand)
+│   │   ├── _standard.scss  # 126 standard Radix palettes
+│   │   ├── _krible.scss    # Krible brand colors (19 files)
+│   │   ├── _runner.scss    # Runner brand colors (5 files)
+│   │   └── _finaut.scss    # Finaut brand colors (5 files)
+│   └── themedefs/      # Theme definition files
+│       ├── _index.scss     # All 11 themes + shared utilities
+│       └── _shared.scss    # Shared utility classes (accent-color loops)
+├── entries/            # Standalone entry points for modular builds
+│   ├── theme-*.scss    # Per-theme entry points (11 files)
+│   └── colors-*.scss   # Per-brand color entry points (3 files)
+├── layout/             # Grid system, document sections, grouping content
+├── widgets/            # UI components (buttons, cards, forms, tables)
+├── pagetypes/          # Page-specific styles
+├── utils/              # Utility classes, browser fixes, print styles
+└── vendor/             # Third-party styles (prism, etc.)
 ```
+
+### Modular CSS Build
+
+The build system (`scripts/build-css.js`) produces modular CSS outputs:
+
+| Output | Size | Contents |
+|--------|------|----------|
+| `dist/ntstyles.css` | ~1,456 KB | Full build (backward-compatible) |
+| `dist/ntstyles-core.css` | ~653 KB | Core — no themes, no brand colors |
+| `dist/themes/<name>.css` | 59–77 KB each | Per-theme CSS (11 files) |
+| `dist/colors/<brand>.css` | 16–63 KB each | Per-brand color palettes (3 files) |
+
+Build command: `pnpm build:css`
 
 ### CSS Layers (in order)
 
@@ -79,6 +108,29 @@ Uses Sass `@use` and `@forward` (not deprecated `@import`). The atoms folder use
 ```scss
 // In component files
 @use "../atoms" as *;
+```
+
+### Package Exports
+
+Consumers can import specific subsets:
+
+```js
+// Full build (backward-compatible)
+import '@norsktest/ntstyles'                   // → dist/ntstyles.css
+import '@norsktest/ntstyles/scss'              // → src/scss/main.scss
+
+// Core build (no themes, no brand colors)
+import '@norsktest/ntstyles/core'              // → dist/ntstyles-core.css
+import '@norsktest/ntstyles/scss/core'         // → src/scss/main-core.scss
+
+// Individual themes
+import '@norsktest/ntstyles/themes/blue.css'   // → dist/themes/blue.css
+
+// Brand color palettes
+import '@norsktest/ntstyles/colors/krible.css' // → dist/colors/krible.css
+
+// Mixins for external use
+import '@norsktest/ntstyles/scss/mixins'       // → src/scss/atoms/export-mixins.scss
 ```
 
 ### Exported Mixins (mixins.scss)
