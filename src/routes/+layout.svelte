@@ -148,6 +148,11 @@
         <!-- <SearchBox class="outlined" style="left:50%;top:50%;transform:translate(-50%,-50%);width:9rem;text-align:left"/> -->
         <SearchBox class="outlined" style="margin-inline: auto;width:9rem;text-align:left"/>
 
+        <a href="/theme-builder" class="theme-builder-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;"><path d="M7 21a4 4 0 0 1-4-4V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v12a4 4 0 0 1-4 4zm0 0h12a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 0 1 2.828 0l2.829 2.829a2 2 0 0 1 0 2.828l-8.486 8.485M7 17h.01"/></svg>
+            <span class="sm:hide">Theme Builder</span>
+        </a>
+
         <ThemeSelector />
     </header>
 
@@ -315,6 +320,24 @@
 
     .spacer {
         height: 50vh;
+    }
+
+    .theme-builder-link {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        font-size: var(--fs-sm);
+        color: inherit;
+        text-decoration: none;
+        white-space: nowrap;
+        padding: .25rem .75rem;
+        border-radius: var(--border-radius);
+        border: 1px solid var(--primary-7);
+        transition: background .15s;
+
+        &:hover {
+            background: var(--primary-bg);
+        }
     }
 
 </style>

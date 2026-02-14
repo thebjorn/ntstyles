@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@awesome.me/kit-57dc98b5df':
+        specifier: ^1.0.2
+        version: 1.0.2
       js-beautify:
         specifier: ^1.15.4
         version: 1.15.4
@@ -33,6 +36,9 @@ importers:
       '@types/prismjs':
         specifier: ^1.26.6
         version: 1.26.6
+      bezier-easing:
+        specifier: ^2.1.0
+        version: 2.1.0
       colorjs.io:
         specifier: ^0.6.1
         version: 0.6.1
@@ -92,6 +98,10 @@ importers:
         version: 4.0.18(@types/node@25.2.3)(sass@1.97.3)(yaml@2.8.2)
 
 packages:
+
+  '@awesome.me/kit-57dc98b5df@1.0.2':
+    resolution: {integrity: sha512-Qo+GaFJY9RvdNdgx69t2y2IQJOPI8vkLhH5jVgYR4JKidTlpLZ/w7XyfClee/3YytbZ+N+/j1eIKzj381KxzfQ==}
+    engines: {node: '>=16'}
 
   '@babel/code-frame@7.29.0':
     resolution: {integrity: sha512-9NhCeYjq9+3uxgdtp20LSiJXJvN0FeCtNGpJxuMFZ1Kv3cWUNb6DOhJwUvcVCzKGR66cw4njwM6hrJLqgOwbcw==}
@@ -457,6 +467,10 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fortawesome/fontawesome-common-types@7.2.0':
+    resolution: {integrity: sha512-IpR0bER9FY25p+e7BmFH25MZKEwFHTfRAfhOyJubgiDnoJNsSvJ7nigLraHtp4VOG/cy8D7uiV0dLkHOne5Fhw==}
+    engines: {node: '>=6'}
 
   '@gerrit0/mini-shiki@3.22.0':
     resolution: {integrity: sha512-jMpciqEVUBKE1QwU64S4saNMzpsSza6diNCk4MWAeCxO2+LFi2FIFmL2S0VDLzEJCxuvCbU783xi8Hp/gkM5CQ==}
@@ -1011,6 +1025,9 @@ packages:
   balanced-match@4.0.2:
     resolution: {integrity: sha512-x0K50QvKQ97fdEz2kPehIerj+YTeptKF9hyYkKf6egnwmMWAkADiO0QCzSp0R5xN8FTZgYaBfSaue46Ej62nMg==}
     engines: {node: 20 || >=22}
+
+  bezier-easing@2.1.0:
+    resolution: {integrity: sha512-gbIqZ/eslnUFC1tjEvtz0sgx+xTK20wDnYMIA27VA04R7w6xxXQPZDbibjA9DTWZRA2CXtwHykkVzlCaAJAZig==}
 
   bindings@1.5.0:
     resolution: {integrity: sha512-p2q/t/mhvuOj/UeLlV6566GD/guowlr0hHxClI0W9m7MWYkL1F0hLo+0Aexs9HSPCtR1SXQ0TD3MMKrXZajbiQ==}
@@ -3036,6 +3053,10 @@ packages:
 
 snapshots:
 
+  '@awesome.me/kit-57dc98b5df@1.0.2':
+    dependencies:
+      '@fortawesome/fontawesome-common-types': 7.2.0
+
   '@babel/code-frame@7.29.0':
     dependencies:
       '@babel/helper-validator-identifier': 7.28.5
@@ -3237,6 +3258,8 @@ snapshots:
 
   '@esbuild/win32-x64@0.27.3':
     optional: true
+
+  '@fortawesome/fontawesome-common-types@7.2.0': {}
 
   '@gerrit0/mini-shiki@3.22.0':
     dependencies:
@@ -3737,6 +3760,8 @@ snapshots:
   balanced-match@4.0.2:
     dependencies:
       jackspeak: 4.2.3
+
+  bezier-easing@2.1.0: {}
 
   bindings@1.5.0:
     dependencies:
