@@ -3,6 +3,7 @@ image: node:22
 stages:
   - test
   - publish
+  - deploy
 
 # Cache node_modules between jobs
 .node_cache: &node_cache
@@ -43,3 +44,16 @@ publish:
     - if: $CI_COMMIT_TAG =~ /^v\d+/
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
       when: manual
+
+pages:
+  stage: deploy
+  <<: *node_cache
+  <<: *setup
+  script:
+    - pnpm docs:scss
+    - mv docs/sassdoc public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
