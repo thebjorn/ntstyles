@@ -1,0 +1,190 @@
+@use "../../atoms/color-names" as *;
+
+// @use "theme-functions" as *;
+
+@layer ntstyles-theme {
+
+    :root {
+        // --text-color: var(--gray-12);
+        --text-color: white;
+    }
+
+    body {
+        background-color: var(--background-color);
+        // color: var(--gray-12);
+        color: var(--text-color, var(--gray-12));
+    }
+
+    .reset {
+        background-color: unset;
+        color: unset;
+        border-color: unset;
+
+    }
+
+    .bg-subtle, .subtle\:bg {
+        background-color: var(--accent-bg-subtle);
+        color: var(--on-accent-bg-subtle);
+    }
+
+    .bg {
+        background-color: var(--accent-bg);
+        color: var(--on-accent-bg);
+    }
+
+    .hover\:bg {
+        background-color: var(--accent-bg-hover);
+        color: var(--on-accent-bg-hover);
+    }
+
+    .active\:bg {
+        background-color: var(--accent-bg-active);
+        color: var(--on-accent-bg-active);
+    }
+
+    .line {
+        border-color: var(--accent-line);
+    }
+
+    .border { border-color: var(--accent-border); }
+    .border\:right { border-right-color: var(--accent-border); }
+    .border\:right\[5\] { border-right-width: 5px; border-right-color: var(--accent-border); }
+    .border\:left { border-left-color: var(--accent-border); }
+    .border\:top { border-top-color: var(--accent-border); }
+    .border\:bottom { border-bottom-color: var(--accent-border); }
+
+    .hover\:border {
+        border-color: var(--accent-border-hover);
+    }
+
+    .solid {
+        background-color: var(--accent-solid);
+        color: var(--on-accent-solid);
+    }
+
+    .hover\:solid {
+        background-color: var(--accent-solid-hover);
+        color: var(--on-accent-solid-hover);
+    }
+
+    .text {
+        // background-color: var(--accent-text);
+        color: var(--accent-text);
+    }
+
+    .text-contrast {
+        // background-color: var(--accent-text-contrast);
+        color: var(--accent-text-contrast);
+    }
+
+    .surface {
+        background-color: var(--accent-surface);
+        color: var(--on-accent-surface);
+        --link-color: var(--link-color);
+    }
+
+
+    pre {
+        background-color: var(--color-panel-translucent);
+        // background-color: red;
+        color: var(--on-surface-2);
+        font-family: var(--font-mono);
+    }
+
+    code {
+        background-color: var(--color-background);
+        color: var(--on-color-background);
+        font-family: var(--font-mono);
+    }
+
+    // Define data-accent-color="color-name" for all known/defined colors
+    @each $color in $defined-colors {
+        .dark[data-reverse-color="#{$color}"] {
+            @for $i from 1 through 12 {
+                --color-#{$i}: var(--#{$color}-#{13 - $i});
+                --on-color-#{$i}: var(--on-#{$color}-#{13 - $i});
+                --accent-#{$i}: var(--#{$color}-#{13 - $i});
+                --on-accent-#{$i}: var(--on-#{$color}-#{13 - $i});
+            }
+
+            --background-color: var(--#{$color}-12);
+            --on-background-color: var(--on-#{$color}-12);
+
+            --base-color: var(--#{$color}-12);
+            --accent-bg-subtle: var(--#{$color}-11);
+            --accent-bg: var(--#{$color}-10);
+            --accent-bg-hover: var(--#{$color}-9);
+            --accent-bg-active: var(--#{$color}-8);
+            --accent-line: var(--#{$color}-7);
+            --accent-border: var(--#{$color}-6);
+
+            --accent-border-hover: var(--#{$color}-5);
+            --accent-solid: var(--#{$color}-4);
+            --accent-solid-hover: var(--#{$color}-3);
+            --accent-text: var(--#{$color}-2);
+            --accent-text-contrast: var(--#{$color}-1);
+
+            --accent-surface: var(--#{$color}-a11);
+            --on-accent-surface: var(--#{$color}-a2);
+            --accent-border-color: var(--#{$color}-a6);
+            --text-color: var(--accent-text);
+            --text-color-shy: var(--#{$color}-12);
+            --link-color: var(--accent-text);
+
+            &.solid {
+                --accent-text: var(--on-accent-4);
+                --on-accent-solid: var(--on-accent-4);
+                --on-accent-solid-hover: var(--on-accent-4);
+                --accent-surface: var(--accent-4);
+                --on-accent-surface: var(--on-accent-4);
+            }
+        }
+    }
+
+
+    // Define data-accent-color="color-name" for all known/defined colors
+    @each $color in $defined-colors {
+        [data-accent-color="#{$color}"] {
+            @for $i from 1 through 12 {
+                --color-#{$i}: var(--#{$color}-#{$i});
+                --on-color-#{$i}: var(--on-#{$color}-#{$i});
+                --accent-#{$i}: var(--#{$color}-#{$i});
+                --on-accent-#{$i}: var(--on-#{$color}-#{$i});
+            }
+
+            --base-color: var(--#{$color}-1);
+            --accent-bg-subtle: var(--#{$color}-2);
+            --accent-bg: var(--#{$color}-3);
+            --accent-bg-hover: var(--#{$color}-4);
+            --accent-bg-active: var(--#{$color}-5);
+            --accent-line: var(--#{$color}-6);
+            --accent-border: var(--#{$color}-7);
+            --accent-border-hover: var(--#{$color}-8);
+            --accent-solid: var(--#{$color}-9);
+            --accent-solid-hover: var(--#{$color}-10);
+            --accent-text: var(--#{$color}-11);
+            --accent-text-contrast: var(--#{$color}-12);
+
+            --accent-surface: var(--#{$color}-a2);
+            --on-accent-surface: var(--#{$color}-a11);
+            --accent-border-color: var(--#{$color}-a7);
+            --text-color: var(--accent-text);
+            --text-color-shy: var(--#{$color}-11);
+            --link-color: var(--accent-text);
+
+            &.solid {
+                --accent-text: var(--on-accent-9);
+                --on-accent-solid: var(--on-accent-9);
+                --on-accent-solid-hover: var(--on-accent-9);
+                --accent-surface: var(--accent-9);
+                --on-accent-surface: var(--on-accent-9);
+            }
+        }
+    }
+
+    .variant-surface {
+        background-color: var(--accent-surface);
+        color: var(--on-accent-surface);
+    }
+
+}

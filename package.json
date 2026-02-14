@@ -38,6 +38,27 @@
         ".": {
             "sass": "./src/scss/main.scss",
             "scss": "./src/scss/main.scss",
+            "svelte": "./src/scss/main.scss",
+            "style": "./dist/ntstyles.css",
+            "default": "./dist/ntstyles.css"
+        },
+        "./scss": {
+            "sass": "./src/scss/main.scss",
+            "scss": "./src/scss/main.scss",
+            "svelte": "./src/scss/main.scss",
+            "default": "./src/scss/main.scss"
+        },
+        "./scss/mixins": {
+            "sass": "./src/scss/atoms/export-mixins.scss",
+            "scss": "./src/scss/atoms/export-mixins.scss",
+            "svelte": "./src/scss/atoms/export-mixins.scss",
+            "default": "./src/scss/atoms/export-mixins.scss"
+        },
+        "./ntstyles.css": "./dist/ntstyles.css",
+        "./ntstyles.min.css": "./dist/ntstyles.min.css",
+        "./main.scss": {
+            "sass": "./src/scss/main.scss",
+            "scss": "./src/scss/main.scss",
             "svelte": "./src/scss/main.scss"
         },
         "./mixins.scss": {
@@ -45,18 +66,36 @@
             "scss": "./src/scss/atoms/export-mixins.scss",
             "svelte": "./src/scss/atoms/export-mixins.scss"
         },
-        "./main.scss": {
-            "sass": "./src/scss/main.scss",
-            "scss": "./src/scss/main.scss",
-            "svelte": "./src/scss/main.scss"
+        "./core": {
+            "sass": "./src/scss/main-core.scss",
+            "scss": "./src/scss/main-core.scss",
+            "svelte": "./src/scss/main-core.scss",
+            "style": "./dist/ntstyles-core.css",
+            "default": "./dist/ntstyles-core.css"
+        },
+        "./scss/core": {
+            "sass": "./src/scss/main-core.scss",
+            "scss": "./src/scss/main-core.scss",
+            "svelte": "./src/scss/main-core.scss",
+            "default": "./src/scss/main-core.scss"
+        },
+        "./ntstyles-core.css": "./dist/ntstyles-core.css",
+        "./ntstyles-core.min.css": "./dist/ntstyles-core.min.css",
+        "./themes/*.css": "./dist/themes/*.css",
+        "./colors/*.css": "./dist/colors/*.css",
+        "./main-core.scss": {
+            "sass": "./src/scss/main-core.scss",
+            "scss": "./src/scss/main-core.scss",
+            "svelte": "./src/scss/main-core.scss"
         }
     },
     "files": [
         "src/scss/",
-        "src/lib/"
+        "src/lib/",
+        "dist/"
     ],
-    "main": "./index.js",
-    "style": "./src/scss/main.scss",
+    "main": "./dist/ntstyles.css",
+    "style": "./dist/ntstyles.css",
     "sideEffects": [
         "**/*.css"
     ],
@@ -73,6 +112,8 @@
         "lint:style": "stylelint \"src/**/*.{css,scss,svelte,html}\"",
         "lint:style:fix": "stylelint --fix \"src/**/*.{css,scss,svelte,html}\"",
         "prepare": "svelte-kit sync",
+        "build:css": "node scripts/build-css.js",
+        "prepublishOnly": "pnpm build:css",
         "preview": "vite preview"
     }
 }

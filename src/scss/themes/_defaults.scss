@@ -1,0 +1,43 @@
+:root {
+    --color-background: white;
+    --on-color-background: var(--gray-12);
+    --color-panel-solid: white;
+    --on-color-panel-solid: var(--gray-11);
+    --color-panel-translucent: rgba(255, 255, 255, .7);
+    --on-color-panel-translucent: var(--gray-10);
+    --color-surface: rgba(255, 255, 255, .85);
+    --on-color-surface: var(--gray-11);
+    --color-overlay: var(--black-a6);
+
+    --color-transparent: rgb(0 0 0 / 0);
+}
+@supports (color: color(display-p3 1 1 1)) {
+    @media (color-gamut: p3) {
+      :root {
+        --color-transparent: color(display-p3 0 0 0 / 0);
+      }
+    }
+  }
+
+:is(.dark, .dark-theme) {
+    --color-background: var(--gray-1);
+    --on-color-background: var(--gray-12);
+    --color-panel-solid: var(--gray-2);
+    --on-color-panel-solid: var(--gray-11);
+    --color-panel-translucent: var(--gray-a2);
+    --on-color-panel-translucent: var(--gray-10);
+    --color-surface: rgba(0, 0, 0, .25);
+    --on-color-surface: var(--gray-11);
+    --color-overlay: var(--black-a8);
+}
+
+
+// gradients
+
+
+.gradient-theme-1 { background: var(--gradient-theme-1); color: var(--on-gradient-theme-1); }
+.gradient-theme-2 { background: var(--gradient-theme-2); color: var(--on-gradient-theme-2); }
+.gradient-theme-3 { background: var(--gradient-theme-3); color: var(--on-gradient-theme-3); }
+.gradient-theme-4 { background: var(--gradient-theme-4); color: var(--on-gradient-theme-4); }
+.gradient-theme-5 { background: var(--gradient-theme-5); color: var(--on-gradient-theme-5); }
+.gradient-theme-6 { background: var(--gradient-theme-6); color: var(--on-gradient-theme-6); }

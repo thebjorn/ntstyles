@@ -1,5 +1,5 @@
 @use 'sass:list';
-@use "../themes" as *;
+@use "../themes/named-colors" as *;
 
 $solid-colors: $all-named-colors;
 $theme-colors: ('primary', 'secondary', 'tertiary');
