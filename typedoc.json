@@ -1,0 +1,23 @@
+{
+	"$schema": "https://typedoc.org/schema.json",
+	"entryPoints": ["src/lib"],
+	"entryPointStrategy": "expand",
+	"out": "docs/typedoc",
+	"tsconfig": "tsconfig.json",
+	"name": "@norsktest/ntstyles",
+	"exclude": ["**/*.svelte", "**/*.scss", "src/routes/**"],
+	"highlightLanguages": [
+		"bash",
+		"console",
+		"css",
+		"html",
+		"javascript",
+		"json",
+		"jsonc",
+		"json5",
+		"yaml",
+		"tsx",
+		"typescript"
+	],
+	"skipErrorChecking": true
+}
