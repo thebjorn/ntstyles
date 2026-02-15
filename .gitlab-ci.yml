@@ -39,11 +39,20 @@ publish:
     - |
       echo "@norsktest:registry=https://${CI_SERVER_HOST}/api/v4/projects/${CI_PROJECT_ID}/packages/npm/"  > .npmrc
       echo "//${CI_SERVER_HOST}/api/v4/projects/${CI_PROJECT_ID}/packages/npm/:_authToken=${CI_JOB_TOKEN}" >> .npmrc
+    - |
+      PACKAGE_VERSION=$(node -p "require('./package.json').version")
+      PACKAGE_ID=$(curl -s --header "JOB-TOKEN: ${CI_JOB_TOKEN}" \
+        "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_name=@norsktest/ntstyles&package_version=${PACKAGE_VERSION}" \
+        | node -p "try{JSON.parse(require('fs').readFileSync('/dev/stdin','utf8'))[0].id}catch(e){''}")
+      if [ -n "$PACKAGE_ID" ]; then
+        echo "Deleting existing package version ${PACKAGE_VERSION} (id: ${PACKAGE_ID})"
+        curl -s --request DELETE --header "JOB-TOKEN: ${CI_JOB_TOKEN}" \
+          "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/${PACKAGE_ID}"
+      fi
     - npm publish
   rules:
     - if: $CI_COMMIT_TAG =~ /^v\d+/
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-      when: manual
 
 pages:
   stage: deploy
