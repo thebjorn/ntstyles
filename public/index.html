@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@norsktest/ntstyles — Developer Docs</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; }
+        :root {
+            --bg: #fafafa; --surface: #fff; --text: #1a1a2e; --muted: #64748b;
+            --accent: #6366f1; --accent-soft: #eef2ff; --border: #e2e8f0;
+            --code-bg: #f1f5f9; --radius: 8px;
+        }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: var(--bg); color: var(--text);
+            line-height: 1.6; padding: 2rem 1rem;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.25rem; }
+        .subtitle { color: var(--muted); margin-bottom: 2rem; }
+        h2 { font-size: 1.2rem; font-weight: 600; margin: 2rem 0 0.75rem; }
+        h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 0.5rem; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code {
+            font-family: "Cascadia Code", "Fira Code", "JetBrains Mono", monospace;
+            font-size: 0.875em; background: var(--code-bg);
+            padding: 0.15em 0.4em; border-radius: 4px;
+        }
+        pre {
+            background: var(--code-bg); padding: 1rem; border-radius: var(--radius);
+            overflow-x: auto; margin: 0.5rem 0 1rem; font-size: 0.875rem;
+        }
+        pre code { background: none; padding: 0; }
+        .cards {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem; margin: 1rem 0 2rem;
+        }
+        .card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 1.25rem; transition: border-color 0.15s;
+        }
+        .card:hover { border-color: var(--accent); }
+        .card h3 { margin: 0 0 0.25rem; }
+        .card p { color: var(--muted); font-size: 0.875rem; margin: 0; }
+        .badge {
+            display: inline-block; font-size: 0.75rem; font-weight: 500;
+            padding: 0.15em 0.5em; border-radius: 4px;
+            background: var(--accent-soft); color: var(--accent);
+        }
+        table {
+            width: 100%; border-collapse: collapse; margin: 0.5rem 0 1rem;
+            font-size: 0.875rem;
+        }
+        th, td {
+            text-align: left; padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+        th { font-weight: 600; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; }
+        hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+        .token-pattern { font-family: monospace; font-size: 0.9rem; letter-spacing: 0.02em; }
+        .token-seg { padding: 0.15em 0.35em; border-radius: 3px; }
+        .token-seg:nth-child(1) { background: #fce7f3; color: #9d174d; }
+        .token-seg:nth-child(2) { background: #e0f2fe; color: #075985; }
+        .token-seg:nth-child(3) { background: #f0fdf4; color: #166534; }
+        .token-seg:nth-child(4) { background: #fef9c3; color: #854d0e; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>@norsktest/ntstyles</h1>
+    <p class="subtitle">The Yerbu design system — SCSS styles, design tokens, and theme definitions.</p>
+
+    <div class="cards">
+        <a class="card" href="./sassdoc/">
+            <h3>SassDoc</h3>
+            <p>SCSS variables, mixins, functions, and placeholders.</p>
+        </a>
+        <a class="card" href="./typedoc/">
+            <h3>TypeDoc</h3>
+            <p>TypeScript utilities, helpers, and type definitions.</p>
+        </a>
+    </div>
+
+    <hr>
+
+    <h2>Installation</h2>
+    <pre><code>pnpm add @norsktest/ntstyles</code></pre>
+
+    <h2>Imports</h2>
+
+    <table>
+        <thead><tr><th>Import</th><th>What you get</th></tr></thead>
+        <tbody>
+            <tr><td><code>@norsktest/ntstyles</code></td><td>Full CSS build <span class="badge">~1456 KB</span></td></tr>
+            <tr><td><code>@norsktest/ntstyles/core</code></td><td>Core CSS — no themes, no brand colors <span class="badge">~653 KB</span></td></tr>
+            <tr><td><code>@norsktest/ntstyles/scss</code></td><td>Full SCSS source (<code>main.scss</code>)</td></tr>
+            <tr><td><code>@norsktest/ntstyles/scss/core</code></td><td>Core SCSS source (<code>main-core.scss</code>)</td></tr>
+            <tr><td><code>@norsktest/ntstyles/scss/mixins</code></td><td>Exported mixins only</td></tr>
+            <tr><td><code>@norsktest/ntstyles/themes/blue.css</code></td><td>Per-theme CSS (11 themes available)</td></tr>
+            <tr><td><code>@norsktest/ntstyles/colors/krible.css</code></td><td>Per-brand color palette</td></tr>
+        </tbody>
+    </table>
+
+    <h2>Mixins</h2>
+    <pre><code>@use "@norsktest/ntstyles/scss/mixins" as *;
+
+// Media queries
+@include mq(sm)     { /* min-width breakpoint */ }
+@include mq-max(sm) { /* max-width breakpoint */ }
+
+// Container queries
+@include cq(sm)     { /* min-width container */ }
+@include cq-max(sm) { /* max-width container */ }</code></pre>
+
+    <h2>CSS Layers</h2>
+    <p>Specificity is managed via <code>@layer</code>, in this order:</p>
+    <table>
+        <thead><tr><th>#</th><th>Layer</th><th>Contents</th></tr></thead>
+        <tbody>
+            <tr><td>1</td><td><code>ntstyles-reset</code></td><td>CSS reset</td></tr>
+            <tr><td>2</td><td><code>ntstyles-base</code></td><td>Base element styles</td></tr>
+            <tr><td>3</td><td><code>ntstyles-typography</code></td><td>Font definitions</td></tr>
+            <tr><td>4</td><td><code>ntstyles-theme</code></td><td>Theme variables</td></tr>
+            <tr><td>5</td><td><code>ntstyles-layout</code></td><td>Layout primitives</td></tr>
+            <tr><td>6</td><td><code>ntstyles-layout-mq</code></td><td>Responsive layout</td></tr>
+            <tr><td>7</td><td><code>ntstyles-colors</code></td><td>Color utilities</td></tr>
+            <tr><td>8</td><td><code>ntstyles-forms-core</code></td><td>Form base styles</td></tr>
+            <tr><td>9</td><td><code>ntstyles-forms</code></td><td>Form components</td></tr>
+            <tr><td>10</td><td><code>ntstyles-core</code></td><td>Core components</td></tr>
+            <tr><td>11</td><td><code>ntstyles-components</code></td><td>UI components</td></tr>
+            <tr><td>12</td><td><code>ntstyles-utils</code></td><td>Utility classes</td></tr>
+            <tr><td>13</td><td><code>ntstyles-debug</code></td><td>Debug styles</td></tr>
+        </tbody>
+    </table>
+
+    <h2>Color Tokens</h2>
+    <p>Semantic color tokens follow the pattern:</p>
+    <p class="token-pattern">
+        <span class="token-seg">sentiment</span>
+        <span class="token-seg">usage</span>
+        <span class="token-seg">prominence</span>
+        <span class="token-seg">interaction</span>
+    </p>
+    <table>
+        <thead><tr><th>Segment</th><th>Values</th></tr></thead>
+        <tbody>
+            <tr><td>Sentiment</td><td>default, success, warning, danger, upsell, beta</td></tr>
+            <tr><td>Usage</td><td>background, text, icon, border</td></tr>
+            <tr><td>Prominence</td><td>default, weak, medium, strong</td></tr>
+            <tr><td>Interaction</td><td>default, hover, active, disabled</td></tr>
+        </tbody>
+    </table>
+    <p style="color: var(--muted); font-size: 0.875rem;">Defaults are omitted from token names, e.g. <code>selected-text-hover</code> not <code>selected-text-default-hover</code>.</p>
+
+</div>
+</body>
+</html>

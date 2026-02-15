@@ -60,7 +60,9 @@ pages:
   <<: *setup
   script:
     - pnpm docs:scss
-    - mv docs/sassdoc public
+    - pnpm docs
+    - mv docs/sassdoc public/sassdoc
+    - mv docs/typedoc public/typedoc
   artifacts:
     paths:
       - public
