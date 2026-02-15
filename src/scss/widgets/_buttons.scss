@@ -201,26 +201,6 @@
             --btn-color: var(--_btn-ghost-color);
         }
 
-        // &.success {
-        //     --btn-bg: var(--success);
-        //     --btn-color: var(--on-success);
-        // }
-
-        // &.danger {
-        //     --btn-bg: var(--danger);
-        //     --btn-color: var(--on-danger);
-        // }
-
-        // &.warning {
-        //     --btn-bg: var(--warning);
-        //     --btn-color: var(--on-warning);
-        // }
-
-        // &.info {
-        //     --btn-bg: var(--info);
-        //     --btn-color: var(--on-info);
-        // }
-
         &.primary, &[type="submit"] {
             --btn-bg: var(--primary-solid);
             --btn-color: var(--on-primary-solid);

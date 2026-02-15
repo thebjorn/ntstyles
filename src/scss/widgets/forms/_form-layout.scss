@@ -68,10 +68,7 @@
 
         button[type="submit"], button.inline {
             height: 32px !important;
-            // padding-block: var(--btn-padding-y-sm) !important;
-            // padding-block: var(--btn-padding-y) !important;
             padding-block: 0 !important;
-            background-color: var(--orange-9);
         }
 
         &:has(label.sr-only) {

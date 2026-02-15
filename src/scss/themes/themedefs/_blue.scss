@@ -49,26 +49,13 @@ $blue-theme: (
             "hover": "blue",
         ),
 
-        // "selected-color": "blue",
-        // "selected-color-text": "on-tertiary",
-        // "selected-background": "tertiary",
-        // "selected-border": "green-9",
-        // "selected-accent": "cyan-6",
-        // "selected-text": "text-color",
-
         // color for checkboxes, radio buttons, etc.
         "accent": "indigo",
-                
-        // "background": "slate-2",
-        // "text": "gray-12",
         "text": "gray-12",
         "heading": "blue-11",
         "flash": "blue-11",
         "text-shy": "gray-10",
         "text-inverse": "gray-1",
-        // "hover": "blue-1",
-        // "border": "blue-9",
-
     ),
     "fonts": (
         "text": (
@@ -99,23 +86,8 @@ $blue-theme: (
             "border": (
                 "radius": "var(--radius-4)",
             ),
-            // "padding": (
-            //     "xs": [2em, 0.25em],
-            //     "sm": [3em, 0.375em],
-            //     "md": [1em, 0.5em],
-            //     "lg": [1.25em, 0.75em],
-            //     "xl": [1em, 1em],
-            // ),
         ),
     ),
-    
-    // "spacing": (
-    //     "base": 1rem,
-    //     "scale": 1.5,
-    //     "padding": (
-    //         "sm": map.get($padding, 2),
-    //     )
-    // ),
 );
 
 
@@ -131,9 +103,4 @@ $blue-theme: (
     --theme-space-sm: 0.5rem;
 
     --text-color: var(--gray-12);
-
-    // --theme-btn-border-radius: var(--border-radius);
-    // --theme-btn-padding-x: 1em;
-    // --theme-btn-padding-y: .5em;
-
 }

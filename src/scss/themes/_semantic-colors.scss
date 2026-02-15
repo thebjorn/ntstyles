@@ -1,57 +1,10 @@
 @use "sass:list";
 
-// sentiment-usage-prominence-interaction
-
-// $tw-blue-200: rgb(191 219 254);         // #bfd3fe
-// $on-tw-blue-200: rgb(0 45 101);
-// $tw-blue-300: rgb(147 197 253);         // #93c5fd
-// $on-tw-blue-300: rgb(0 37 93);
-// $tw-blue-400: rgb(96 165 250);          // #60a5fa
-// $on-tw-blue-400: rgb(255 255 255);
-// $tw-blue-500: rgb(59 130 246);          // #3b82f6
-// $on-tw-blue-500: rgb(255 255 255);
-
-
 $semantic-sentiments: (
     "positive": "grass-9",     // (green) default positive action: e.g. next in a stepping context
     "neutral": "blue-9",       // (blue/primary/secondary) neutral actions include: navigation, cancel
     "negative": "red-9",       // (red) undo-able actions: delete
 );
-
-// // from: https://summit.calgary.ca/visual-identity/colour/semantic-colour-palette.html
-// /*
-//     Danger and error red is for destructive interactive elements, errors,
-//     and critical messages that require users' immediate attention.
-//  */
-// $danger: #a6192e;
-// $on-danger: #fff;
-
-// /*
-//     Caution yellow lets users know there is a risk factor if they continue
-//     their action without making adjustments. Users may still be able to
-//     proceed without detrimental consequences.
-//  */
-// $caution: #ff9900;
-// $on-caution: #000;
-
-// /*
-//     Success green indicates positive state and outcome. Some examples would be
-//     a severe situation is resolved, a user action is completed or data
-//     visualization that express growth.
-//  */
-// $success: #04b34f;
-// $on-success: #000;
-
-// /*
-//     Information blue highlights important messages or elements that don't require
-//     immediate user actions. Examples include a notification banner that draws
-//     attention to a relevant new message on the page, progress bar or data
-//     visualization that express neutral information.
-//  */
-// $info: #0057b8;
-// $on-info: #fff;
-
-
 
 $semantic-colors: (
     //          color           base    active   hover   active-hover disabled
@@ -75,44 +28,6 @@ $semantic-text: (
 
 @layer ntstyles-colors {
     :root {
-        /* ---- semantic colors ---- */
-
-        // @each $status, $color in $semantic-text {
-        //     $name: list.nth($color, 1);
-        //     $base: list.nth($color, 2);
-        //     $active: list.nth($color, 3);
-        //     $hover: list.nth($color, 4);
-        //     $active-hover: list.nth($color, 5);
-        //     $disabled: list.nth($color, 6);
-
-        //     --text-#{$status}: var(--#{$name}-#{$base});
-        //     --text-#{$status}-active: var(--#{$name}-#{$active});
-        //     --text-#{$status}-hover: var(--#{$name}-#{$hover});
-        //     --text-#{$status}-active-hover: var(--#{$name}-#{$active-hover});
-        //     --text-#{$status}-disabled: var(--#{$name}-#{$disabled});
-        // }
-
-
-        // @each $status, $color in $semantic-colors {
-        //     $name: list.nth($color, 1);
-        //     $base: list.nth($color, 2);
-        //     $active: list.nth($color, 3);
-        //     $hover: list.nth($color, 4);
-        //     $active-hover: list.nth($color, 5);
-        //     $disabled: list.nth($color, 6);
-
-        //     --#{$status}: var(--#{$name}-#{$base});
-        //     --on-#{$status}: var(--on-#{$name}-#{$base});
-        //     --#{$status}-active: var(--#{$name}-#{$active});
-        //     --on-#{$status}-active: var(--on-#{$name}-#{$active});
-        //     --#{$status}-hover: var(--#{$name}-#{$hover});
-        //     --on-#{$status}-hover: var(--on-#{$name}-#{$hover});
-        //     --#{$status}-active-hover: var(--#{$name}-#{$active-hover});
-        //     --on-#{$status}-active-hover: var(--on-#{$name}-#{$active-hover});
-        //     --#{$status}-disabled: var(--#{$name}-#{$disabled});
-        //     --on-#{$status}-disabled: var(--on-#{$name}-#{$disabled});
-        // }
-
         --color-light:      var(--gray-1);
         --on-color-light:   var(--on-gray-1);
 
