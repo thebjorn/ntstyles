@@ -27,13 +27,19 @@ $color-usage-names: (
 );
 
 
-/** 
- * Name a color with variations (with semantix suffixes, numbers, and alpha versions) 
- * based on another color.
- *
- * @param {string} $name - the name of the color
- * @param {string} $color - the color to name
- */
+/// Name a color with variations (with semantic suffixes, numbers, and alpha versions)
+/// based on another color.
+///
+/// Generates CSS custom properties mapping `--<name>-<usage>`, `--<name>-<number>`,
+/// `--<name>-a<number>`, and corresponding `--on-` contrast variants from an
+/// existing color palette.
+///
+/// @param {String} $name - the target name for the color
+/// @param {String} $color - the source color palette to alias
+/// @group themedefs
+/// @output CSS custom properties for each usage/number/alpha variant of the color
+/// @example scss
+///   @include name-color("accent", "blue");
 @mixin name-color($name, $color) {
     @each $usage, $number in $color-usage-names {
         --#{$name}-#{$usage}: var(--#{$color}-#{$number});
@@ -45,6 +51,15 @@ $color-usage-names: (
     }
 }
 
+/// Create context color aliases from the theme's context-colors map.
+///
+/// Iterates over `colors.context-colors` in the theme and calls `name-color`
+/// for each entry, establishing named color aliases.
+///
+/// @param {Map} $theme - the theme configuration map
+/// @group themedefs
+/// @output CSS custom properties for each context color
+/// @require {mixin} name-color
 @mixin create-context-colors($theme) {
     $context-colors: map.get($theme, "colors", "context-colors");
     @each $name, $color in $context-colors {
@@ -53,6 +68,18 @@ $color-usage-names: (
 }
 
 
+/// Map numbered color custom properties (1–12) from one color palette to another name.
+///
+/// Similar to `name-color`, but uses a simple numeric loop (1–12) instead of
+/// semantic usage names. Includes both regular and alpha (`a`) variants with
+/// their `--on-` contrast counterparts.
+///
+/// @param {String} $name - the target name for the color
+/// @param {String} $color - the source color palette to alias
+/// @group themedefs
+/// @output CSS custom properties `--<name>-1` through `--<name>-12` and alpha variants
+/// @example scss
+///   @include color-name-number("secondary", "violet");
 @mixin color-name-number($name, $color) {
     @for $i from 1 through 12 {
         --#{$name}-#{$i}: var(--#{$color}-#{$i});
@@ -63,8 +90,13 @@ $color-usage-names: (
 }
 
 
-// get key from map, or return default if key is not found
-
+/// Get a value from a map by key, returning a default if the key is not found.
+///
+/// @param {Map} $map - the map to look up
+/// @param {String} $key - the key to search for
+/// @param {*} $default [null] - the fallback value if the key is not found
+/// @return {*} the value for `$key` in `$map`, or `$default`
+/// @group themedefs
 @function get-default($map, $key, $default: null) {
     $res: map.get($map, $key);
     @if $res == null {
@@ -76,8 +108,15 @@ $color-usage-names: (
 }
 
 
-// validate that the theme has all required elements
-// FIXME: (and fill in missing elements with defaults...?)
+/// Validate that a theme map has all required elements.
+///
+/// Checks for the presence of `colors.theme-color`, `colors.neutral-color`,
+/// and `fonts`. Throws an `@error` if any are missing.
+///
+/// @param {Map} $theme - the theme configuration map to validate
+/// @group themedefs
+/// @throw Error if theme-color, neutral-color, or fonts are not defined
+/// @todo Fill in missing elements with defaults
 @mixin validate-theme($theme) {
     $theme-colors: map.get($theme, "colors");
     $theme-color: map.get($theme-colors, "theme-color");
@@ -98,10 +137,19 @@ $color-usage-names: (
 
 
 
-/** 
- *   set standard color names suffixes for theme, accent, neutral, 
- *   selected, hover, primary, secondary, tertiary
- */
+/// Set standard color name aliases for theme, accent, neutral, selected,
+/// hover, primary, secondary, and tertiary color roles.
+///
+/// Reads color role assignments from the theme's `colors` map and creates
+/// named aliases using `name-color`. Also generates `::after` pseudo-elements
+/// on `.accent-name`, `.neutral-name`, etc. to display the underlying color name.
+///
+/// @param {Map} $theme - the theme configuration map
+/// @group themedefs
+/// @output CSS custom properties for standard color roles and helper classes
+/// @require {mixin} name-color
+/// @require {mixin} color-name-number
+/// @require {function} get-default
 @mixin std-color-names($theme) {
     $theme-colors: map.get($theme, "colors");
     $theme-color: map.get($theme-colors, "theme-color");
@@ -157,7 +205,16 @@ $color-usage-names: (
 }
 
 
-/** set font variables for regular text for theme */
+/// Set font CSS custom properties for regular body text.
+///
+/// Reads the `fonts.text` entry from the theme and generates `--font-family-text`,
+/// `--font-size-text`, `--font-weight-text`, and `--font-lineheight-text` custom
+/// properties. Also applies these as concrete font declarations.
+///
+/// @param {Map} $theme - the theme configuration map
+/// @group themedefs
+/// @output CSS custom properties and declarations for body text typography
+/// @require {function} get-default
 @mixin theme-fonts-text($theme) {
     $theme-fonts: map.get($theme, "fonts");
 
@@ -176,7 +233,15 @@ $color-usage-names: (
     line-height: var(--font-lineheight-text);
 }
 
-/** set font variables for headings for theme */
+/// Set font CSS custom properties for headings (h1–h6).
+///
+/// Reads the `fonts.headings` entry from the theme and generates
+/// `--font-family-headings` and per-heading `--font-family-h1` through `--font-family-h6`.
+/// Supports two sizing modes: a `scale` (exponential) or explicit `size` map.
+///
+/// @param {Map} $theme - the theme configuration map
+/// @group themedefs
+/// @output CSS custom properties for heading font family and sizes
 @mixin theme-fonts-headings($theme) {
     $theme-fonts: map.get($theme, "fonts");
 
@@ -210,7 +275,14 @@ $color-usage-names: (
     }
 }
 
-/** set basic color variables for theme */
+/// Set basic color variables for a theme.
+///
+/// Reads the `colors.background` value from the theme to establish the
+/// `--background-color` custom property.
+///
+/// @param {Map} $theme - the theme configuration map
+/// @group themedefs
+/// @output CSS custom property for the theme background color
 @mixin theme-basics($theme) {
     $theme-colors: map.get($theme, "colors");
     $theme-color: map.get($theme, "colors", "theme-color");
@@ -218,7 +290,16 @@ $color-usage-names: (
     $background-color: get-default($theme-colors, "background", "theme-base");
 }
 
-/** set semantic color variables for theme */
+/// Set semantic color variables (success, warning, danger, etc.) for a theme.
+///
+/// Iterates over `colors.semantic-colors` in the theme map, creating base,
+/// active, and hover variants for each semantic name. Also generates
+/// `.{name}-name::after` helper classes displaying the underlying color name.
+///
+/// @param {Map} $theme - the theme configuration map
+/// @group themedefs
+/// @output CSS custom properties for semantic colors and helper classes
+/// @require {mixin} name-color
 @mixin theme-semantic-colors($theme) {
     $semantic-colors: map.get($theme, "colors","semantic-colors");
     @each $name, $color in $semantic-colors {
@@ -244,17 +325,36 @@ $color-usage-names: (
     }
 }
 
-/** 
- * Create --<name>-1 through --<name>-n 
- * corresponding to --<$color>-<$start> through --<$color>-<$end>
- */
+/// Create a numbered range of color custom properties from a source palette.
+///
+/// Maps `--<name>-1` through `--<name>-n` to `--<color>-<start>` through
+/// `--<color>-<end>`, where n = end - start + 1.
+///
+/// @param {String} $name - the target name prefix
+/// @param {String} $color - the source color palette
+/// @param {Number} $start - the starting index in the source palette
+/// @param {Number} $end - the ending index in the source palette
+/// @group themedefs
+/// @output CSS custom properties `--<name>-1` through `--<name>-<end - start + 1>`
+/// @example scss
+///   @include named-color-range("primary", "blue", 1, 12);
 @mixin named-color-range($name, $color, $start, $end) {
     @for $i from $start through $end {
         --#{$name}-#{$i - $start + 1}: var(--#{$color}-#{$i});
     }
 }
 
-/** set colors for theme */
+/// Set core color custom properties for a theme.
+///
+/// Establishes `--background-color`, `--text-color`, `--heading-color`,
+/// `--hover-color`, `--accent-color`, and numbered primary/secondary/tertiary
+/// ranges. Also creates surface and container color ranges and applies
+/// concrete background, text, and heading color declarations.
+///
+/// @param {Map} $theme - the theme configuration map
+/// @group themedefs
+/// @output CSS custom properties and declarations for theme colors
+/// @require {mixin} named-color-range
 @mixin set-colors($theme) {
     $theme-colors: map.get($theme, "colors");
     $primary-color: map.get($theme-colors, "primary-color");
@@ -293,7 +393,14 @@ $color-usage-names: (
     }
 }
 
-/** set container colors for theme */
+/// Set container color custom properties for a theme.
+///
+/// Iterates over `$theme-containers` and creates `--container-<name>-color`
+/// custom properties for each container type.
+///
+/// @param {Map} $theme - the theme configuration map
+/// @group themedefs
+/// @output CSS custom properties for container colors
 @mixin container-colors($theme) {
     $theme-colors: map.get($theme, "colors");
     $theme-primary-color: map.get($theme-colors, "primary-color");
@@ -306,7 +413,15 @@ $color-usage-names: (
     }
 }
 
-/** set border variables for theme */
+/// Set border CSS custom properties for a theme.
+///
+/// Reads `border.color`, `border.width`, and `border.radius` from the theme
+/// and generates `--border-color`, `--border-width`, `--border-radius`,
+/// `--border-solid`, and related shorthand properties.
+///
+/// @param {Map} $theme - the theme configuration map
+/// @group themedefs
+/// @output CSS custom properties for border styling
 @mixin set-border($theme) {
     $theme-border: map.get($theme, "border");
     --border-color: var(--#{map.get($theme, "border", "color")});
@@ -319,14 +434,24 @@ $color-usage-names: (
     --border: var(--border-solid);
 }
 
-/** set focus ring variables for theme 
-    to disable, set theme config to:
-    "focus": (
-        "outline-color": none,
-        "outline-width": 0,
-        "outline-offset": 0,
-    ),
-*/
+/// Set focus ring CSS custom properties for a theme.
+///
+/// Reads the optional `focus` map from the theme to generate
+/// `--focus-outline-color`, `--focus-outline-width`, and `--focus-outline-offset`.
+/// Falls back to accent-based defaults if no focus config is provided.
+///
+/// To disable focus rings, set the theme config to:
+/// ```scss
+/// "focus": (
+///     "outline-color": none,
+///     "outline-width": 0,
+///     "outline-offset": 0,
+/// )
+/// ```
+///
+/// @param {Map} $theme - the theme configuration map
+/// @group themedefs
+/// @output CSS custom properties for focus ring styling
 @mixin set-focus($theme) {
     $theme-focus: map.get($theme, "focus");
     @if $theme-focus != null {
@@ -341,7 +466,16 @@ $color-usage-names: (
     }
 }
 
-/** set gradient variables for theme */
+/// Set gradient CSS custom properties for a theme.
+///
+/// Reads `colors.gradients` from the theme. If present, generates
+/// `--gradient-<name>` and `--on-gradient-<name>` for each entry.
+/// Falls back to a set of six default primary/secondary/tertiary gradients
+/// if no gradients are defined.
+///
+/// @param {Map} $theme - the theme configuration map
+/// @group themedefs
+/// @output CSS custom properties for gradient backgrounds and their text colors
 @mixin theme-gradients($theme) {
     $theme-gradients: map.get($theme, "colors", "gradients");
     @if $theme-gradients != null {
@@ -372,7 +506,14 @@ $color-usage-names: (
 
 }
 
-/** set layout variables for theme */
+/// Set layout spacing CSS custom properties for a theme.
+///
+/// Reads `layout.space` from the theme and generates `--theme-space-<name>`
+/// custom properties for each spacing token.
+///
+/// @param {Map} $theme - the theme configuration map
+/// @group themedefs
+/// @output CSS custom properties for layout spacing
 @mixin create-layout($theme) {
     $theme-space: map.get($theme, "layout", "space");
     @if $theme-space != null {
@@ -386,6 +527,16 @@ $color-usage-names: (
     // }
 }
 
+/// Set button CSS custom properties for a theme.
+///
+/// Reads `layout.button` from the theme and generates custom properties for
+/// button font (`--theme-btn-font-*`), border radius (`--theme-btn-border-radius`),
+/// padding (`--theme-btn-padding-*`), gradients (`--theme-btn-gradient-*`),
+/// shadows (`--theme-btn-shadow-*`), and backgrounds (`--theme-btn-background-*`).
+///
+/// @param {Map} $theme - the theme configuration map
+/// @group themedefs
+/// @output CSS custom properties for button styling
 @mixin create-button($theme) {
     $theme-button-font: map.get($theme, "layout", "button", "font");
     @if $theme-button-font != null {
@@ -436,6 +587,17 @@ $color-usage-names: (
     }
 }
 
+/// Set background and panel CSS custom properties for a theme.
+///
+/// Reads `colors.backgrounds` from the theme. If a `background` entry exists,
+/// sets `--background-color`. If a `panel` entry exists, sets panel-related
+/// properties including `--panel-background`, `--on-panel-background`,
+/// `--panel-padding`, `--panel-margin`, `--panel-hover`, `--panel-active`,
+/// and `--panel-link-color`.
+///
+/// @param {Map} $theme - the theme configuration map
+/// @group themedefs
+/// @output CSS custom properties for background and panel styling
 @mixin theme-backgrounds($theme) {
     $theme-backgrounds: map.get($theme, "colors", "backgrounds");
     @if $theme-backgrounds != null {
@@ -456,6 +618,33 @@ $color-usage-names: (
     }
 }
 
+/// Generate all CSS custom properties and declarations for a complete theme.
+///
+/// This is the main entry point for theme generation. It validates the theme,
+/// then delegates to all sub-mixins to create color names, semantic colors,
+/// context colors, fonts, borders, focus rings, layout, gradients, buttons,
+/// and backgrounds.
+///
+/// @param {Map} $theme - the complete theme configuration map
+/// @group themedefs
+/// @output Complete set of CSS custom properties and declarations for a theme
+/// @require {mixin} validate-theme
+/// @require {mixin} std-color-names
+/// @require {mixin} set-colors
+/// @require {mixin} theme-semantic-colors
+/// @require {mixin} create-context-colors
+/// @require {mixin} theme-fonts-text
+/// @require {mixin} theme-fonts-headings
+/// @require {mixin} set-border
+/// @require {mixin} set-focus
+/// @require {mixin} create-layout
+/// @require {mixin} theme-gradients
+/// @require {mixin} create-button
+/// @require {mixin} theme-backgrounds
+/// @example scss
+///   .theme-blue {
+///       @include make-theme($blue-theme);
+///   }
 @mixin make-theme($theme) {
     @include validate-theme($theme);
 
